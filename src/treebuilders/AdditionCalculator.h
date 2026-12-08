@@ -26,6 +26,7 @@
 #pragma once
 
 #include "TreeCalculator.h"
+#include "mv/Multivector.h"
 #include "trees/FunctionTreeVector.h"
 
 namespace mrcpp {
@@ -54,6 +55,13 @@ private:
             if constexpr (std::is_same<T, ComplexDouble>::value) {
                 if (func_i.conjugate() xor conj) {
                     for (int j = 0; j < n_coefs; j++) { coefs_o[j] += c_i * std::conj(coefs_i[j]); }
+                } else {
+                    for (int j = 0; j < n_coefs; j++) { coefs_o[j] += c_i * coefs_i[j]; }
+                }
+            } else if constexpr (std::is_base_of_v<mv::MultivectorTag, T>) {
+                if (mv::is_scalar_only(c_i)) { // real coefficient: plain scaling instead of a geometric product
+                    const double s = c_i[0];
+                    for (int j = 0; j < n_coefs; j++) { coefs_o[j] += s * coefs_i[j]; }
                 } else {
                     for (int j = 0; j < n_coefs; j++) { coefs_o[j] += c_i * coefs_i[j]; }
                 }

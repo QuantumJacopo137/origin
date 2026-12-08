@@ -34,6 +34,7 @@
 #include "trees/FunctionTreeVector.h"
 #include "utils/Printer.h"
 #include "utils/Timer.h"
+#include "mv/Multivector.h"
 
 namespace mrcpp {
 
@@ -167,13 +168,35 @@ template void add<3, ComplexDouble>(double prec,
                                     int maxIter,
                                     bool absPrec,
                                     bool conjugate);
+template void add<3, mrcpp::mv::Biquaternion>(double prec,
+                                    FunctionTree<3, mrcpp::mv::Biquaternion> &out,
+                                    mrcpp::mv::Biquaternion a,
+                                    FunctionTree<3, mrcpp::mv::Biquaternion> &tree_a,
+                                    mrcpp::mv::Biquaternion b,
+                                    FunctionTree<3, mrcpp::mv::Biquaternion> &tree_b,
+                                    int maxIter,
+                                    bool absPrec,
+                                    bool conjugate);
+template void add<3, mrcpp::mv::Quaternion>(double prec,
+                                    FunctionTree<3, mrcpp::mv::Quaternion> &out,
+                                    mrcpp::mv::Quaternion a,
+                                    FunctionTree<3, mrcpp::mv::Quaternion> &tree_a,
+                                    mrcpp::mv::Quaternion b,
+                                    FunctionTree<3, mrcpp::mv::Quaternion> &tree_b,
+                                    int maxIter,
+                                    bool absPrec,
+                                    bool conjugate);
 
 template void add<1, ComplexDouble>(double prec, FunctionTree<1, ComplexDouble> &out, FunctionTreeVector<1, ComplexDouble> &inp, int maxIter, bool absPrec, bool conjugate);
 template void add<2, ComplexDouble>(double prec, FunctionTree<2, ComplexDouble> &out, FunctionTreeVector<2, ComplexDouble> &inp, int maxIter, bool absPrec, bool conjugate);
 template void add<3, ComplexDouble>(double prec, FunctionTree<3, ComplexDouble> &out, FunctionTreeVector<3, ComplexDouble> &inp, int maxIter, bool absPrec, bool conjugate);
+template void add<3, mrcpp::mv::Biquaternion>(double prec, FunctionTree<3, mrcpp::mv::Biquaternion> &out, FunctionTreeVector<3, mrcpp::mv::Biquaternion> &inp, int maxIter, bool absPrec, bool conjugate);
+template void add<3, mrcpp::mv::Quaternion>(double prec, FunctionTree<3, mrcpp::mv::Quaternion> &out, FunctionTreeVector<3, mrcpp::mv::Quaternion> &inp, int maxIter, bool absPrec, bool conjugate);
 
 template void add<1, ComplexDouble>(double prec, FunctionTree<1, ComplexDouble> &out, std::vector<FunctionTree<1, ComplexDouble> *> &inp, int maxIter, bool absPrec, bool conjugate);
 template void add<2, ComplexDouble>(double prec, FunctionTree<2, ComplexDouble> &out, std::vector<FunctionTree<2, ComplexDouble> *> &inp, int maxIter, bool absPrec, bool conjugate);
 template void add<3, ComplexDouble>(double prec, FunctionTree<3, ComplexDouble> &out, std::vector<FunctionTree<3, ComplexDouble> *> &inp, int maxIter, bool absPrec, bool conjugate);
+template void add<3, mrcpp::mv::Biquaternion>(double prec, FunctionTree<3, mrcpp::mv::Biquaternion> &out, std::vector<FunctionTree<3, mrcpp::mv::Biquaternion> *> &inp, int maxIter, bool absPrec, bool conjugate);
+template void add<3, mrcpp::mv::Quaternion>(double prec, FunctionTree<3, mrcpp::mv::Quaternion> &out, std::vector<FunctionTree<3, mrcpp::mv::Quaternion> *> &inp, int maxIter, bool absPrec, bool conjugate);
 
 } // namespace mrcpp

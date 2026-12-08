@@ -30,6 +30,8 @@
 #include "MRCPP/constants.h"
 #include "Printer.h"
 #include "math_utils.h"
+#include "mv/Multivector.h"
+#include "mv/mv_kernels.h"
 
 #ifdef HAVE_BLAS
 extern "C" {
@@ -189,6 +191,10 @@ template <typename T> void math_utils::apply_filter(T *out, T *in, const MatrixX
         } else {
             g.noalias() += f.transpose() * filter;
         }
+    } else if constexpr (std::is_base_of<mv::MultivectorTag, T>::value) {
+        // Multivector coefficients are stored as N contiguous doubles; the filter is real and acts on all channels at once
+        // (direct kernel on the interleaved data, mv_kernels.h). fac < MachineZero: overwrite, else accumulate.
+        mv::directional_pass<T::N>(reinterpret_cast<const double *>(in), kp1, kp1_dm1, filter.data(), reinterpret_cast<double *>(out), fac >= MachineZero);
     } else
         NOT_IMPLEMENTED_ABORT;
 }
@@ -336,6 +342,8 @@ template <class T> std::vector<std::vector<T>> math_utils::cartesian_product(std
 
 template void math_utils::apply_filter<double>(double *out, double *in, const Eigen::MatrixXd &filter, int kp1, int kp1_dm1, double fac);
 template void math_utils::apply_filter<ComplexDouble>(ComplexDouble *out, ComplexDouble *in, const Eigen::MatrixXd &filter, int kp1, int kp1_dm1, double fac);
+template void math_utils::apply_filter<mrcpp::mv::Biquaternion>(mrcpp::mv::Biquaternion *out, mrcpp::mv::Biquaternion *in, const Eigen::MatrixXd &filter, int kp1, int kp1_dm1, double fac);
+template void math_utils::apply_filter<mrcpp::mv::Quaternion>(mrcpp::mv::Quaternion *out, mrcpp::mv::Quaternion *in, const Eigen::MatrixXd &filter, int kp1, int kp1_dm1, double fac);
 
 template double math_utils::calc_distance<1>(const Coord<1> &a, const Coord<1> &b);
 template double math_utils::calc_distance<2>(const Coord<2> &a, const Coord<2> &b);

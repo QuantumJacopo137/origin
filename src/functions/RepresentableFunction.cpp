@@ -35,6 +35,7 @@
 
 #include "RepresentableFunction.h"
 #include "utils/Printer.h"
+#include "mv/Multivector.h"
 
 namespace mrcpp {
 
@@ -117,5 +118,7 @@ template class RepresentableFunction<3, double>;
 template class RepresentableFunction<1, ComplexDouble>;
 template class RepresentableFunction<2, ComplexDouble>;
 template class RepresentableFunction<3, ComplexDouble>;
+template class RepresentableFunction<3, mrcpp::mv::Biquaternion>;
+template class RepresentableFunction<3, mrcpp::mv::Quaternion>;
 
 } // namespace mrcpp

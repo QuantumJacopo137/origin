@@ -37,6 +37,8 @@ public:
 
     MWNodeVector<D, T> *getInitialWorkVector(MWTree<D, T> &tree) const override;
     void calcNode(MWNode<D, T> &fNode, MWNode<D, T> &gNode);
+    /// Banded version used by the tree builder; public so that a fused calculator (src/mv/DiracCalculator.h) can call it on scratch nodes
+    void calcNode(MWNode<D, T> &node) override;
 
 private:
     int applyDir;
@@ -54,7 +56,6 @@ private:
     void clearTimers();
     void printTimers() const;
 
-    void calcNode(MWNode<D, T> &node) override;
     void postProcess() override {
         printTimers();
         clearTimers();

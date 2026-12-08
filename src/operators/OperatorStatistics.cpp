@@ -25,6 +25,7 @@
 
 #include "OperatorStatistics.h"
 #include "trees/MWNode.h"
+#include "mv/Multivector.h"
 
 using namespace Eigen;
 
@@ -111,11 +112,15 @@ template void OperatorStatistics::incrementFNodeCounters<3, double>(const MWNode
 template void OperatorStatistics::incrementFNodeCounters<1, ComplexDouble>(const MWNode<1, ComplexDouble> &fNode, int ft, int gt);
 template void OperatorStatistics::incrementFNodeCounters<2, ComplexDouble>(const MWNode<2, ComplexDouble> &fNode, int ft, int gt);
 template void OperatorStatistics::incrementFNodeCounters<3, ComplexDouble>(const MWNode<3, ComplexDouble> &fNode, int ft, int gt);
+template void OperatorStatistics::incrementFNodeCounters<3, mrcpp::mv::Biquaternion>(const MWNode<3, mrcpp::mv::Biquaternion> &fNode, int ft, int gt);
+template void OperatorStatistics::incrementFNodeCounters<3, mrcpp::mv::Quaternion>(const MWNode<3, mrcpp::mv::Quaternion> &fNode, int ft, int gt);
 template void OperatorStatistics::incrementGNodeCounters<1, double>(const MWNode<1, double> &gNode);
 template void OperatorStatistics::incrementGNodeCounters<2, double>(const MWNode<2, double> &gNode);
 template void OperatorStatistics::incrementGNodeCounters<3, double>(const MWNode<3, double> &gNode);
 template void OperatorStatistics::incrementGNodeCounters<1, ComplexDouble>(const MWNode<1, ComplexDouble> &gNode);
 template void OperatorStatistics::incrementGNodeCounters<2, ComplexDouble>(const MWNode<2, ComplexDouble> &gNode);
 template void OperatorStatistics::incrementGNodeCounters<3, ComplexDouble>(const MWNode<3, ComplexDouble> &gNode);
+template void OperatorStatistics::incrementGNodeCounters<3, mrcpp::mv::Biquaternion>(const MWNode<3, mrcpp::mv::Biquaternion> &gNode);
+template void OperatorStatistics::incrementGNodeCounters<3, mrcpp::mv::Quaternion>(const MWNode<3, mrcpp::mv::Quaternion> &gNode);
 
 } // namespace mrcpp

@@ -24,6 +24,7 @@
  */
 
 #include "mpi_utils.h"
+#include "mv/Multivector.h"
 #include "Printer.h"
 #include "Timer.h"
 #include "trees/FunctionTree.h"
@@ -220,6 +221,8 @@ template <int D, typename T> void share_tree(FunctionTree<D, T> &tree, int src, 
 }
 template class SharedMemory<double>;
 template class SharedMemory<ComplexDouble>;
+template class SharedMemory<mrcpp::mv::Biquaternion>;
+template class SharedMemory<mrcpp::mv::Quaternion>;
 
 template void send_tree<1>(FunctionTree<1, double> &tree, int dst, int tag, mrcpp::mpi_comm comm, int nChunks, bool coeff);
 template void send_tree<2>(FunctionTree<2, double> &tree, int dst, int tag, mrcpp::mpi_comm comm, int nChunks, bool coeff);

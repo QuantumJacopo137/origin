@@ -35,6 +35,7 @@
 #include "functions/Gaussian.h"
 #include "functions/function_utils.h"
 #include "utils/Printer.h"
+#include "mv/Multivector.h"
 
 namespace mrcpp {
 
@@ -390,38 +391,62 @@ template int refine_grid<3, double>(FunctionTree<3, double> &out, const Represen
 template void build_grid<1, ComplexDouble>(FunctionTree<1, ComplexDouble> &out, int scales);
 template void build_grid<2, ComplexDouble>(FunctionTree<2, ComplexDouble> &out, int scales);
 template void build_grid<3, ComplexDouble>(FunctionTree<3, ComplexDouble> &out, int scales);
+template void build_grid<3, mrcpp::mv::Biquaternion>(FunctionTree<3, mrcpp::mv::Biquaternion> &out, int scales);
+template void build_grid<3, mrcpp::mv::Quaternion>(FunctionTree<3, mrcpp::mv::Quaternion> &out, int scales);
 template void build_grid<1, ComplexDouble>(FunctionTree<1, ComplexDouble> &out, const RepresentableFunction<1, ComplexDouble> &inp, int maxIter);
 template void build_grid<2, ComplexDouble>(FunctionTree<2, ComplexDouble> &out, const RepresentableFunction<2, ComplexDouble> &inp, int maxIter);
 template void build_grid<3, ComplexDouble>(FunctionTree<3, ComplexDouble> &out, const RepresentableFunction<3, ComplexDouble> &inp, int maxIter);
+template void build_grid<3, mrcpp::mv::Biquaternion>(FunctionTree<3, mrcpp::mv::Biquaternion> &out, const RepresentableFunction<3, mrcpp::mv::Biquaternion> &inp, int maxIter);
+template void build_grid<3, mrcpp::mv::Quaternion>(FunctionTree<3, mrcpp::mv::Quaternion> &out, const RepresentableFunction<3, mrcpp::mv::Quaternion> &inp, int maxIter);
 template void build_grid<1, ComplexDouble>(FunctionTree<1, ComplexDouble> &out, FunctionTree<1, ComplexDouble> &inp, int maxIter);
 template void build_grid<2, ComplexDouble>(FunctionTree<2, ComplexDouble> &out, FunctionTree<2, ComplexDouble> &inp, int maxIter);
 template void build_grid<3, ComplexDouble>(FunctionTree<3, ComplexDouble> &out, FunctionTree<3, ComplexDouble> &inp, int maxIter);
+template void build_grid<3, mrcpp::mv::Biquaternion>(FunctionTree<3, mrcpp::mv::Biquaternion> &out, FunctionTree<3, mrcpp::mv::Biquaternion> &inp, int maxIter);
+template void build_grid<3, mrcpp::mv::Quaternion>(FunctionTree<3, mrcpp::mv::Quaternion> &out, FunctionTree<3, mrcpp::mv::Quaternion> &inp, int maxIter);
 template void build_grid<1, ComplexDouble>(FunctionTree<1, ComplexDouble> &out, FunctionTreeVector<1, ComplexDouble> &inp, int maxIter);
 template void build_grid<2, ComplexDouble>(FunctionTree<2, ComplexDouble> &out, FunctionTreeVector<2, ComplexDouble> &inp, int maxIter);
 template void build_grid<3, ComplexDouble>(FunctionTree<3, ComplexDouble> &out, FunctionTreeVector<3, ComplexDouble> &inp, int maxIter);
+template void build_grid<3, mrcpp::mv::Biquaternion>(FunctionTree<3, mrcpp::mv::Biquaternion> &out, FunctionTreeVector<3, mrcpp::mv::Biquaternion> &inp, int maxIter);
+template void build_grid<3, mrcpp::mv::Quaternion>(FunctionTree<3, mrcpp::mv::Quaternion> &out, FunctionTreeVector<3, mrcpp::mv::Quaternion> &inp, int maxIter);
 template void build_grid<1, ComplexDouble>(FunctionTree<1, ComplexDouble> &out, std::vector<FunctionTree<1, ComplexDouble> *> &inp, int maxIter);
 template void build_grid<2, ComplexDouble>(FunctionTree<2, ComplexDouble> &out, std::vector<FunctionTree<2, ComplexDouble> *> &inp, int maxIter);
 template void build_grid<3, ComplexDouble>(FunctionTree<3, ComplexDouble> &out, std::vector<FunctionTree<3, ComplexDouble> *> &inp, int maxIter);
+template void build_grid<3, mrcpp::mv::Biquaternion>(FunctionTree<3, mrcpp::mv::Biquaternion> &out, std::vector<FunctionTree<3, mrcpp::mv::Biquaternion> *> &inp, int maxIter);
+template void build_grid<3, mrcpp::mv::Quaternion>(FunctionTree<3, mrcpp::mv::Quaternion> &out, std::vector<FunctionTree<3, mrcpp::mv::Quaternion> *> &inp, int maxIter);
 template void copy_func<1, ComplexDouble>(FunctionTree<1, ComplexDouble> &out, FunctionTree<1, ComplexDouble> &inp);
 template void copy_func<2, ComplexDouble>(FunctionTree<2, ComplexDouble> &out, FunctionTree<2, ComplexDouble> &inp);
 template void copy_func<3, ComplexDouble>(FunctionTree<3, ComplexDouble> &out, FunctionTree<3, ComplexDouble> &inp);
+template void copy_func<3, mrcpp::mv::Biquaternion>(FunctionTree<3, mrcpp::mv::Biquaternion> &out, FunctionTree<3, mrcpp::mv::Biquaternion> &inp);
+template void copy_func<3, mrcpp::mv::Quaternion>(FunctionTree<3, mrcpp::mv::Quaternion> &out, FunctionTree<3, mrcpp::mv::Quaternion> &inp);
 template void copy_grid<1, ComplexDouble>(FunctionTree<1, ComplexDouble> &out, FunctionTree<1, ComplexDouble> &inp);
 template void copy_grid<2, ComplexDouble>(FunctionTree<2, ComplexDouble> &out, FunctionTree<2, ComplexDouble> &inp);
 template void copy_grid<3, ComplexDouble>(FunctionTree<3, ComplexDouble> &out, FunctionTree<3, ComplexDouble> &inp);
+template void copy_grid<3, mrcpp::mv::Biquaternion>(FunctionTree<3, mrcpp::mv::Biquaternion> &out, FunctionTree<3, mrcpp::mv::Biquaternion> &inp);
+template void copy_grid<3, mrcpp::mv::Quaternion>(FunctionTree<3, mrcpp::mv::Quaternion> &out, FunctionTree<3, mrcpp::mv::Quaternion> &inp);
 template void clear_grid<1, ComplexDouble>(FunctionTree<1, ComplexDouble> &out);
 template void clear_grid<2, ComplexDouble>(FunctionTree<2, ComplexDouble> &out);
 template void clear_grid<3, ComplexDouble>(FunctionTree<3, ComplexDouble> &out);
+template void clear_grid<3, mrcpp::mv::Biquaternion>(FunctionTree<3, mrcpp::mv::Biquaternion> &out);
+template void clear_grid<3, mrcpp::mv::Quaternion>(FunctionTree<3, mrcpp::mv::Quaternion> &out);
 template int refine_grid<1, ComplexDouble>(FunctionTree<1, ComplexDouble> &out, int scales);
 template int refine_grid<2, ComplexDouble>(FunctionTree<2, ComplexDouble> &out, int scales);
 template int refine_grid<3, ComplexDouble>(FunctionTree<3, ComplexDouble> &out, int scales);
+template int refine_grid<3, mrcpp::mv::Biquaternion>(FunctionTree<3, mrcpp::mv::Biquaternion> &out, int scales);
+template int refine_grid<3, mrcpp::mv::Quaternion>(FunctionTree<3, mrcpp::mv::Quaternion> &out, int scales);
 template int refine_grid<1, ComplexDouble>(FunctionTree<1, ComplexDouble> &out, double prec, bool absPrec);
 template int refine_grid<2, ComplexDouble>(FunctionTree<2, ComplexDouble> &out, double prec, bool absPrec);
 template int refine_grid<3, ComplexDouble>(FunctionTree<3, ComplexDouble> &out, double prec, bool absPrec);
+template int refine_grid<3, mrcpp::mv::Biquaternion>(FunctionTree<3, mrcpp::mv::Biquaternion> &out, double prec, bool absPrec);
+template int refine_grid<3, mrcpp::mv::Quaternion>(FunctionTree<3, mrcpp::mv::Quaternion> &out, double prec, bool absPrec);
 template int refine_grid<1, ComplexDouble>(FunctionTree<1, ComplexDouble> &out, FunctionTree<1, ComplexDouble> &inp);
 template int refine_grid<2, ComplexDouble>(FunctionTree<2, ComplexDouble> &out, FunctionTree<2, ComplexDouble> &inp);
 template int refine_grid<3, ComplexDouble>(FunctionTree<3, ComplexDouble> &out, FunctionTree<3, ComplexDouble> &inp);
+template int refine_grid<3, mrcpp::mv::Biquaternion>(FunctionTree<3, mrcpp::mv::Biquaternion> &out, FunctionTree<3, mrcpp::mv::Biquaternion> &inp);
+template int refine_grid<3, mrcpp::mv::Quaternion>(FunctionTree<3, mrcpp::mv::Quaternion> &out, FunctionTree<3, mrcpp::mv::Quaternion> &inp);
 template int refine_grid<1, ComplexDouble>(FunctionTree<1, ComplexDouble> &out, const RepresentableFunction<1, ComplexDouble> &inp);
 template int refine_grid<2, ComplexDouble>(FunctionTree<2, ComplexDouble> &out, const RepresentableFunction<2, ComplexDouble> &inp);
 template int refine_grid<3, ComplexDouble>(FunctionTree<3, ComplexDouble> &out, const RepresentableFunction<3, ComplexDouble> &inp);
+template int refine_grid<3, mrcpp::mv::Biquaternion>(FunctionTree<3, mrcpp::mv::Biquaternion> &out, const RepresentableFunction<3, mrcpp::mv::Biquaternion> &inp);
+template int refine_grid<3, mrcpp::mv::Quaternion>(FunctionTree<3, mrcpp::mv::Quaternion> &out, const RepresentableFunction<3, mrcpp::mv::Quaternion> &inp);
 
 } // namespace mrcpp

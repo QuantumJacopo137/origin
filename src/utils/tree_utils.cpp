@@ -36,6 +36,7 @@
 #include "trees/MWNode.h"
 #include "trees/MWTree.h"
 #include "trees/TreeIterator.h"
+#include "mv/Multivector.h"
 
 namespace mrcpp {
 
@@ -323,21 +324,31 @@ template void tree_utils::mw_transform_back<double>(MWTree<3, double> &tree, dou
 template void tree_utils::make_node_table<1, ComplexDouble>(MWTree<1, ComplexDouble> &tree, MWNodeVector<1, ComplexDouble> &table);
 template void tree_utils::make_node_table<2, ComplexDouble>(MWTree<2, ComplexDouble> &tree, MWNodeVector<2, ComplexDouble> &table);
 template void tree_utils::make_node_table<3, ComplexDouble>(MWTree<3, ComplexDouble> &tree, MWNodeVector<3, ComplexDouble> &table);
+template void tree_utils::make_node_table<3, mrcpp::mv::Biquaternion>(MWTree<3, mrcpp::mv::Biquaternion> &tree, MWNodeVector<3, mrcpp::mv::Biquaternion> &table);
+template void tree_utils::make_node_table<3, mrcpp::mv::Quaternion>(MWTree<3, mrcpp::mv::Quaternion> &tree, MWNodeVector<3, mrcpp::mv::Quaternion> &table);
 
 template void tree_utils::make_node_table<1, ComplexDouble>(MWTree<1, ComplexDouble> &tree, std::vector<MWNodeVector<1, ComplexDouble>> &table);
 template void tree_utils::make_node_table<2, ComplexDouble>(MWTree<2, ComplexDouble> &tree, std::vector<MWNodeVector<2, ComplexDouble>> &table);
 template void tree_utils::make_node_table<3, ComplexDouble>(MWTree<3, ComplexDouble> &tree, std::vector<MWNodeVector<3, ComplexDouble>> &table);
+template void tree_utils::make_node_table<3, mrcpp::mv::Biquaternion>(MWTree<3, mrcpp::mv::Biquaternion> &tree, std::vector<MWNodeVector<3, mrcpp::mv::Biquaternion>> &table);
+template void tree_utils::make_node_table<3, mrcpp::mv::Quaternion>(MWTree<3, mrcpp::mv::Quaternion> &tree, std::vector<MWNodeVector<3, mrcpp::mv::Quaternion>> &table);
 
 template bool tree_utils::split_check<1, ComplexDouble>(const MWNode<1, ComplexDouble> &node, double prec, double split_fac, bool abs_prec);
 template bool tree_utils::split_check<2, ComplexDouble>(const MWNode<2, ComplexDouble> &node, double prec, double split_fac, bool abs_prec);
 template bool tree_utils::split_check<3, ComplexDouble>(const MWNode<3, ComplexDouble> &node, double prec, double split_fac, bool abs_prec);
+template bool tree_utils::split_check<3, mrcpp::mv::Biquaternion>(const MWNode<3, mrcpp::mv::Biquaternion> &node, double prec, double split_fac, bool abs_prec);
+template bool tree_utils::split_check<3, mrcpp::mv::Quaternion>(const MWNode<3, mrcpp::mv::Quaternion> &node, double prec, double split_fac, bool abs_prec);
 
 template void tree_utils::mw_transform<1, ComplexDouble>(const MWTree<1, ComplexDouble> &tree, ComplexDouble *coeff_in, ComplexDouble *coeff_out, bool readOnlyScaling, int stride, bool b_overwrite);
 template void tree_utils::mw_transform<2, ComplexDouble>(const MWTree<2, ComplexDouble> &tree, ComplexDouble *coeff_in, ComplexDouble *coeff_out, bool readOnlyScaling, int stride, bool b_overwrite);
 template void tree_utils::mw_transform<3, ComplexDouble>(const MWTree<3, ComplexDouble> &tree, ComplexDouble *coeff_in, ComplexDouble *coeff_out, bool readOnlyScaling, int stride, bool b_overwrite);
+template void tree_utils::mw_transform<3, mrcpp::mv::Biquaternion>(const MWTree<3, mrcpp::mv::Biquaternion> &tree, mrcpp::mv::Biquaternion *coeff_in, mrcpp::mv::Biquaternion *coeff_out, bool readOnlyScaling, int stride, bool b_overwrite);
+template void tree_utils::mw_transform<3, mrcpp::mv::Quaternion>(const MWTree<3, mrcpp::mv::Quaternion> &tree, mrcpp::mv::Quaternion *coeff_in, mrcpp::mv::Quaternion *coeff_out, bool readOnlyScaling, int stride, bool b_overwrite);
 
 // template void tree_utils::mw_transform_back<1, ComplexDouble>(MWTree<1, ComplexDouble &tree, ComplexDouble *coeff_in, ComplexDouble *coeff_out, int stride);
 // template void tree_utils::mw_transform_back<2, ComplexDouble>(MWTree<2, ComplexDouble &tree, ComplexDouble *coeff_in, ComplexDouble *coeff_out, int stride);
 template void tree_utils::mw_transform_back<ComplexDouble>(MWTree<3, ComplexDouble> &tree, ComplexDouble *coeff_in, ComplexDouble *coeff_out, int stride);
+template void tree_utils::mw_transform_back<mrcpp::mv::Biquaternion>(MWTree<3, mrcpp::mv::Biquaternion> &tree, mrcpp::mv::Biquaternion *coeff_in, mrcpp::mv::Biquaternion *coeff_out, int stride);
+template void tree_utils::mw_transform_back<mrcpp::mv::Quaternion>(MWTree<3, mrcpp::mv::Quaternion> &tree, mrcpp::mv::Quaternion *coeff_in, mrcpp::mv::Quaternion *coeff_out, int stride);
 
 } // namespace mrcpp

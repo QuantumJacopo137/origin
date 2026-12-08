@@ -26,6 +26,7 @@
 #include "CopyAdaptor.h"
 
 #include <tuple>
+#include "mv/Multivector.h"
 
 namespace mrcpp {
 
@@ -78,5 +79,7 @@ template class CopyAdaptor<3, double>;
 template class CopyAdaptor<1, ComplexDouble>;
 template class CopyAdaptor<2, ComplexDouble>;
 template class CopyAdaptor<3, ComplexDouble>;
+template class CopyAdaptor<3, mrcpp::mv::Biquaternion>;
+template class CopyAdaptor<3, mrcpp::mv::Quaternion>;
 
 } // namespace mrcpp

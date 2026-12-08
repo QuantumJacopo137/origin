@@ -24,6 +24,11 @@
  */
 
 #include "ConvolutionCalculator.h"
+#include "mv/Multivector.h"
+#include "utils/scalar_ops.h"
+#include "mv/mv_kernels.h"
+
+#include <vector>
 
 #include <type_traits>
 #include "operators/ConvolutionOperator.h"
@@ -374,6 +379,18 @@ template <int D, typename T> void ConvolutionCalculator<D, T>::tensorApplyOperCo
     }
 #else
     */
+    if constexpr (not is_scalar_coef_v<T>) {
+        // Multivector coefficients: the operator is real and acts on every channel separately. A mixed Multivector x double Eigen
+        // product is very slow, so de-interleave each channel into a contiguous real buffer and use the real product.
+        // Direct kernel on the interleaved data (mv_kernels.h): inner loop over the N channels, no de-interleave, no Eigen packing.
+        constexpr int N = T::N;
+        for (int i = 0; i < D; i++) {
+            const bool last = (i == D - 1); // Last dir: Add up into g
+            if (oData_cplx[i] != nullptr) NOT_REACHED_ABORT;
+            mv::directional_pass<N>(reinterpret_cast<const double *>(aux[i]), os.kp1, os.kp1_dm1, oData[i], reinterpret_cast<double *>(aux[i + 1]), last);
+        }
+        return;
+    }
     for (int i = 0; i < D; i++) {
         Eigen::Map<Eigen::Matrix<T, Eigen::Dynamic, Eigen::Dynamic>> f(aux[i], os.kp1, os.kp1_dm1);
         Eigen::Map<Eigen::Matrix<T, Eigen::Dynamic, Eigen::Dynamic>> g(aux[i + 1], os.kp1_dm1, os.kp1);
@@ -437,5 +454,7 @@ template class ConvolutionCalculator<3, double>;
 template class ConvolutionCalculator<1, ComplexDouble>;
 template class ConvolutionCalculator<2, ComplexDouble>;
 template class ConvolutionCalculator<3, ComplexDouble>;
+template class ConvolutionCalculator<3, mrcpp::mv::Biquaternion>;
+template class ConvolutionCalculator<3, mrcpp::mv::Quaternion>;
 
 } // namespace mrcpp

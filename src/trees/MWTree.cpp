@@ -35,6 +35,8 @@
 #include "utils/math_utils.h"
 #include "utils/periodic_utils.h"
 #include "utils/tree_utils.h"
+#include "mv/Multivector.h"
+#include "utils/scalar_ops.h"
 
 using namespace Eigen;
 
@@ -560,11 +562,15 @@ template <int D, typename T> int MWTree<D, T>::getIx(NodeIndex<D> nIdx) {
 }
 
 template <int D, typename T> void MWTree<D, T>::getNodeCoeff(NodeIndex<D> nIdx, T *data) {
+    if constexpr (is_scalar_coef_v<T>) {
     assert(this->isLocal);
     int size = (1 << D) * kp1_d;
     int id = 0;
     for (int i = 0; i < D; i++) id += std::abs(nIdx.getTranslation(i));
     this->NodesCoeff->get_data(id, size, data);
+    } else {
+        NOT_IMPLEMENTED_ABORT;
+    }
 }
 
 template class MWTree<1, double>;
@@ -574,5 +580,7 @@ template class MWTree<3, double>;
 template class MWTree<1, ComplexDouble>;
 template class MWTree<2, ComplexDouble>;
 template class MWTree<3, ComplexDouble>;
+template class MWTree<3, mrcpp::mv::Biquaternion>;
+template class MWTree<3, mrcpp::mv::Quaternion>;
 
 } // namespace mrcpp

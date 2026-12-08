@@ -25,6 +25,8 @@
 
 #pragma once
 
+#include "mv/Multivector.h"
+
 #include <Eigen/Core>
 
 #include "FunctionTree.h"
@@ -90,5 +92,10 @@ template <int D> ComplexDouble dot_wavelet(const FunctionNode<D, ComplexDouble> 
 
 template <int D> ComplexDouble dot_scaling(const FunctionNode<D, double> &bra, const FunctionNode<D, ComplexDouble> &ket);
 template <int D> ComplexDouble dot_wavelet(const FunctionNode<D, double> &bra, const FunctionNode<D, ComplexDouble> &ket);
+
+template <int D> mv::Biquaternion dot_scaling(const FunctionNode<D, mv::Biquaternion> &bra, const FunctionNode<D, mv::Biquaternion> &ket);
+template <int D> mv::Quaternion dot_scaling(const FunctionNode<D, mv::Quaternion> &bra, const FunctionNode<D, mv::Quaternion> &ket);
+template <int D> mv::Biquaternion dot_wavelet(const FunctionNode<D, mv::Biquaternion> &bra, const FunctionNode<D, mv::Biquaternion> &ket);
+template <int D> mv::Quaternion dot_wavelet(const FunctionNode<D, mv::Quaternion> &bra, const FunctionNode<D, mv::Quaternion> &ket);
 
 } // namespace mrcpp

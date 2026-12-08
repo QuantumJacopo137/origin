@@ -26,6 +26,7 @@
 #include "TreeIterator.h"
 #include "MWNode.h"
 #include "utils/Printer.h"
+#include "mv/Multivector.h"
 
 namespace mrcpp {
 
@@ -228,5 +229,7 @@ template class TreeIterator<3, double>;
 template class TreeIterator<1, ComplexDouble>;
 template class TreeIterator<2, ComplexDouble>;
 template class TreeIterator<3, ComplexDouble>;
+template class TreeIterator<3, mrcpp::mv::Biquaternion>;
+template class TreeIterator<3, mrcpp::mv::Quaternion>;
 
 } // namespace mrcpp

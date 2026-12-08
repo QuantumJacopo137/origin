@@ -31,6 +31,8 @@
 #include "utils/math_utils.h"
 #include "utils/periodic_utils.h"
 #include "utils/tree_utils.h"
+#include "mv/Multivector.h"
+#include "utils/scalar_ops.h"
 
 #ifdef HAVE_BLAS
 extern "C" {
@@ -246,7 +248,7 @@ template <int D, typename T> void FunctionNode<D, T>::getAbsCoefs(T *absCoefs) {
     this->coefs = absCoefs;                                            // swap coefs
     this->mwTransform(Reconstruction);
     this->cvTransform(Forward);
-    for (int i = 0; i < this->n_coefs; i++) this->coefs[i] = std::norm(this->coefs[i]);
+    for (int i = 0; i < this->n_coefs; i++) this->coefs[i] = sqnorm(this->coefs[i]);
     this->cvTransform(Backward);
     this->mwTransform(Compression);
     this->coefs = coefsTmp; // restore original array (same address)
@@ -656,6 +658,8 @@ template class FunctionNode<3, double>;
 template class FunctionNode<1, ComplexDouble>;
 template class FunctionNode<2, ComplexDouble>;
 template class FunctionNode<3, ComplexDouble>;
+template class FunctionNode<3, mrcpp::mv::Biquaternion>;
+template class FunctionNode<3, mrcpp::mv::Quaternion>;
 
 template ComplexDouble dot_scaling(const FunctionNode<1, ComplexDouble> &bra, const FunctionNode<1, ComplexDouble> &ket);
 template ComplexDouble dot_scaling(const FunctionNode<2, ComplexDouble> &bra, const FunctionNode<2, ComplexDouble> &ket);
@@ -663,6 +667,58 @@ template ComplexDouble dot_scaling(const FunctionNode<3, ComplexDouble> &bra, co
 template ComplexDouble dot_wavelet(const FunctionNode<1, ComplexDouble> &bra, const FunctionNode<1, ComplexDouble> &ket);
 template ComplexDouble dot_wavelet(const FunctionNode<2, ComplexDouble> &bra, const FunctionNode<2, ComplexDouble> &ket);
 template ComplexDouble dot_wavelet(const FunctionNode<3, ComplexDouble> &bra, const FunctionNode<3, ComplexDouble> &ket);
+
+/** Inner product of multivector-valued nodes: sum of conj(a) * b, with conj the Hermitian conjugate of the algebra.
+ * The result is a multivector (for Even13, its scalar part is the sum of channel products, its B part the imaginary part). */
+template <int D> mv::Biquaternion dot_scaling(const FunctionNode<D, mv::Biquaternion> &bra, const FunctionNode<D, mv::Biquaternion> &ket) {
+    assert(bra.hasCoefs());
+    assert(ket.hasCoefs());
+    const mv::Biquaternion *a = bra.getCoefs();
+    const mv::Biquaternion *b = ket.getCoefs();
+    int size = bra.getKp1_d();
+    mv::Biquaternion result;
+    for (int i = 0; i < size; i++) result += mv::conj(a[i]) * b[i];
+    return result;
+}
+template <int D> mv::Quaternion dot_scaling(const FunctionNode<D, mv::Quaternion> &bra, const FunctionNode<D, mv::Quaternion> &ket) {
+    assert(bra.hasCoefs());
+    assert(ket.hasCoefs());
+    const mv::Quaternion *a = bra.getCoefs();
+    const mv::Quaternion *b = ket.getCoefs();
+    int size = bra.getKp1_d();
+    mv::Quaternion result;
+    for (int i = 0; i < size; i++) result += mv::conj(a[i]) * b[i];
+    return result;
+}
+
+template <int D> mv::Biquaternion dot_wavelet(const FunctionNode<D, mv::Biquaternion> &bra, const FunctionNode<D, mv::Biquaternion> &ket) {
+    if (bra.isGenNode() or ket.isGenNode()) return mv::Biquaternion(0.0);
+    assert(bra.hasCoefs());
+    assert(ket.hasCoefs());
+    const mv::Biquaternion *a = bra.getCoefs();
+    const mv::Biquaternion *b = ket.getCoefs();
+    int start = bra.getKp1_d();
+    int size = (bra.getTDim() - 1) * start;
+    mv::Biquaternion result;
+    for (int i = 0; i < size; i++) result += mv::conj(a[start + i]) * b[start + i];
+    return result;
+}
+template <int D> mv::Quaternion dot_wavelet(const FunctionNode<D, mv::Quaternion> &bra, const FunctionNode<D, mv::Quaternion> &ket) {
+    if (bra.isGenNode() or ket.isGenNode()) return mv::Quaternion(0.0);
+    assert(bra.hasCoefs());
+    assert(ket.hasCoefs());
+    const mv::Quaternion *a = bra.getCoefs();
+    const mv::Quaternion *b = ket.getCoefs();
+    int start = bra.getKp1_d();
+    int size = (bra.getTDim() - 1) * start;
+    mv::Quaternion result;
+    for (int i = 0; i < size; i++) result += mv::conj(a[start + i]) * b[start + i];
+    return result;
+}
+template mv::Biquaternion dot_scaling(const FunctionNode<3, mv::Biquaternion> &bra, const FunctionNode<3, mv::Biquaternion> &ket);
+template mv::Quaternion dot_scaling(const FunctionNode<3, mv::Quaternion> &bra, const FunctionNode<3, mv::Quaternion> &ket);
+template mv::Biquaternion dot_wavelet(const FunctionNode<3, mv::Biquaternion> &bra, const FunctionNode<3, mv::Biquaternion> &ket);
+template mv::Quaternion dot_wavelet(const FunctionNode<3, mv::Quaternion> &bra, const FunctionNode<3, mv::Quaternion> &ket);
 
 template ComplexDouble dot_scaling(const FunctionNode<1, double> &bra, const FunctionNode<1, ComplexDouble> &ket);
 template ComplexDouble dot_scaling(const FunctionNode<2, double> &bra, const FunctionNode<2, ComplexDouble> &ket);

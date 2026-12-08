@@ -41,6 +41,7 @@
 #include "utils/Printer.h"
 #include "utils/Timer.h"
 #include <optional>
+#include "mv/Multivector.h"
 
 namespace mrcpp {
 
@@ -597,6 +598,8 @@ template FunctionTreeVector<3, double> gradient<3>(DerivativeOperator<3> &oper, 
 template void apply<1, ComplexDouble>(double prec, FunctionTree<1, ComplexDouble> &out, ConvolutionOperator<1> &oper, FunctionTree<1, ComplexDouble> &inp, int maxIter, bool absPrec);
 template void apply<2, ComplexDouble>(double prec, FunctionTree<2, ComplexDouble> &out, ConvolutionOperator<2> &oper, FunctionTree<2, ComplexDouble> &inp, int maxIter, bool absPrec);
 template void apply<3, ComplexDouble>(double prec, FunctionTree<3, ComplexDouble> &out, ConvolutionOperator<3> &oper, FunctionTree<3, ComplexDouble> &inp, int maxIter, bool absPrec);
+template void apply<3, mrcpp::mv::Biquaternion>(double prec, FunctionTree<3, mrcpp::mv::Biquaternion> &out, ConvolutionOperator<3> &oper, FunctionTree<3, mrcpp::mv::Biquaternion> &inp, int maxIter, bool absPrec);
+template void apply<3, mrcpp::mv::Quaternion>(double prec, FunctionTree<3, mrcpp::mv::Quaternion> &out, ConvolutionOperator<3> &oper, FunctionTree<3, mrcpp::mv::Quaternion> &inp, int maxIter, bool absPrec);
 
 template void apply<1, ComplexDouble>(double prec,
                                       FunctionTree<1, ComplexDouble> &out,
@@ -619,21 +622,45 @@ template void apply<3, ComplexDouble>(double prec,
                                       FunctionTreeVector<3, ComplexDouble> &precTrees,
                                       int maxIter,
                                       bool absPrec);
+template void apply<3, mrcpp::mv::Biquaternion>(double prec,
+                                      FunctionTree<3, mrcpp::mv::Biquaternion> &out,
+                                      ConvolutionOperator<3> &oper,
+                                      FunctionTree<3, mrcpp::mv::Biquaternion> &inp,
+                                      FunctionTreeVector<3, mrcpp::mv::Biquaternion> &precTrees,
+                                      int maxIter,
+                                      bool absPrec);
+template void apply<3, mrcpp::mv::Quaternion>(double prec,
+                                      FunctionTree<3, mrcpp::mv::Quaternion> &out,
+                                      ConvolutionOperator<3> &oper,
+                                      FunctionTree<3, mrcpp::mv::Quaternion> &inp,
+                                      FunctionTreeVector<3, mrcpp::mv::Quaternion> &precTrees,
+                                      int maxIter,
+                                      bool absPrec);
 template void apply_far_field<1, ComplexDouble>(double prec, FunctionTree<1, ComplexDouble> &out, ConvolutionOperator<1> &oper, FunctionTree<1, ComplexDouble> &inp, int maxIter, bool absPrec);
 template void apply_far_field<2, ComplexDouble>(double prec, FunctionTree<2, ComplexDouble> &out, ConvolutionOperator<2> &oper, FunctionTree<2, ComplexDouble> &inp, int maxIter, bool absPrec);
 template void apply_far_field<3, ComplexDouble>(double prec, FunctionTree<3, ComplexDouble> &out, ConvolutionOperator<3> &oper, FunctionTree<3, ComplexDouble> &inp, int maxIter, bool absPrec);
+template void apply_far_field<3, mrcpp::mv::Biquaternion>(double prec, FunctionTree<3, mrcpp::mv::Biquaternion> &out, ConvolutionOperator<3> &oper, FunctionTree<3, mrcpp::mv::Biquaternion> &inp, int maxIter, bool absPrec);
+template void apply_far_field<3, mrcpp::mv::Quaternion>(double prec, FunctionTree<3, mrcpp::mv::Quaternion> &out, ConvolutionOperator<3> &oper, FunctionTree<3, mrcpp::mv::Quaternion> &inp, int maxIter, bool absPrec);
 template void apply_near_field<1, ComplexDouble>(double prec, FunctionTree<1, ComplexDouble> &out, ConvolutionOperator<1> &oper, FunctionTree<1, ComplexDouble> &inp, int maxIter, bool absPrec);
 template void apply_near_field<2, ComplexDouble>(double prec, FunctionTree<2, ComplexDouble> &out, ConvolutionOperator<2> &oper, FunctionTree<2, ComplexDouble> &inp, int maxIter, bool absPrec);
 template void apply_near_field<3, ComplexDouble>(double prec, FunctionTree<3, ComplexDouble> &out, ConvolutionOperator<3> &oper, FunctionTree<3, ComplexDouble> &inp, int maxIter, bool absPrec);
+template void apply_near_field<3, mrcpp::mv::Biquaternion>(double prec, FunctionTree<3, mrcpp::mv::Biquaternion> &out, ConvolutionOperator<3> &oper, FunctionTree<3, mrcpp::mv::Biquaternion> &inp, int maxIter, bool absPrec);
+template void apply_near_field<3, mrcpp::mv::Quaternion>(double prec, FunctionTree<3, mrcpp::mv::Quaternion> &out, ConvolutionOperator<3> &oper, FunctionTree<3, mrcpp::mv::Quaternion> &inp, int maxIter, bool absPrec);
 template void apply<1, ComplexDouble>(FunctionTree<1, ComplexDouble> &out, DerivativeOperator<1> &oper, FunctionTree<1, ComplexDouble> &inp, int dir);
 template void apply<2, ComplexDouble>(FunctionTree<2, ComplexDouble> &out, DerivativeOperator<2> &oper, FunctionTree<2, ComplexDouble> &inp, int dir);
 template void apply<3, ComplexDouble>(FunctionTree<3, ComplexDouble> &out, DerivativeOperator<3> &oper, FunctionTree<3, ComplexDouble> &inp, int dir);
+template void apply<3, mrcpp::mv::Biquaternion>(FunctionTree<3, mrcpp::mv::Biquaternion> &out, DerivativeOperator<3> &oper, FunctionTree<3, mrcpp::mv::Biquaternion> &inp, int dir);
+template void apply<3, mrcpp::mv::Quaternion>(FunctionTree<3, mrcpp::mv::Quaternion> &out, DerivativeOperator<3> &oper, FunctionTree<3, mrcpp::mv::Quaternion> &inp, int dir);
 template void divergence<1, ComplexDouble>(FunctionTree<1, ComplexDouble> &out, DerivativeOperator<1> &oper, FunctionTreeVector<1, ComplexDouble> &inp);
 template void divergence<2, ComplexDouble>(FunctionTree<2, ComplexDouble> &out, DerivativeOperator<2> &oper, FunctionTreeVector<2, ComplexDouble> &inp);
 template void divergence<3, ComplexDouble>(FunctionTree<3, ComplexDouble> &out, DerivativeOperator<3> &oper, FunctionTreeVector<3, ComplexDouble> &inp);
+template void divergence<3, mrcpp::mv::Biquaternion>(FunctionTree<3, mrcpp::mv::Biquaternion> &out, DerivativeOperator<3> &oper, FunctionTreeVector<3, mrcpp::mv::Biquaternion> &inp);
+template void divergence<3, mrcpp::mv::Quaternion>(FunctionTree<3, mrcpp::mv::Quaternion> &out, DerivativeOperator<3> &oper, FunctionTreeVector<3, mrcpp::mv::Quaternion> &inp);
 template void divergence<1, ComplexDouble>(FunctionTree<1, ComplexDouble> &out, DerivativeOperator<1> &oper, std::vector<FunctionTree<1, ComplexDouble> *> &inp);
 template void divergence<2, ComplexDouble>(FunctionTree<2, ComplexDouble> &out, DerivativeOperator<2> &oper, std::vector<FunctionTree<2, ComplexDouble> *> &inp);
 template void divergence<3, ComplexDouble>(FunctionTree<3, ComplexDouble> &out, DerivativeOperator<3> &oper, std::vector<FunctionTree<3, ComplexDouble> *> &inp);
+template void divergence<3, mrcpp::mv::Biquaternion>(FunctionTree<3, mrcpp::mv::Biquaternion> &out, DerivativeOperator<3> &oper, std::vector<FunctionTree<3, mrcpp::mv::Biquaternion> *> &inp);
+template void divergence<3, mrcpp::mv::Quaternion>(FunctionTree<3, mrcpp::mv::Quaternion> &out, DerivativeOperator<3> &oper, std::vector<FunctionTree<3, mrcpp::mv::Quaternion> *> &inp);
 
 template void apply(CompFunction<3> &out, DerivativeOperator<3> &oper, CompFunction<3> &inp, int dir = -1, const ComplexDouble (*metric)[4]);
 

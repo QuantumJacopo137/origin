@@ -26,6 +26,7 @@
 #include "ProjectionCalculator.h"
 #include "trees/MWNode.h"
 #include <cassert>
+#include "mv/Multivector.h"
 
 using Eigen::MatrixXd;
 
@@ -113,5 +114,7 @@ template class ProjectionCalculator<3, double>;
 template class ProjectionCalculator<1, ComplexDouble>;
 template class ProjectionCalculator<2, ComplexDouble>;
 template class ProjectionCalculator<3, ComplexDouble>;
+template class ProjectionCalculator<3, mrcpp::mv::Biquaternion>;
+template class ProjectionCalculator<3, mrcpp::mv::Quaternion>;
 
 } // namespace mrcpp

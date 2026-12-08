@@ -36,6 +36,8 @@
 #include "utils/math_utils.h"
 #include "utils/parallel.h"
 #include "utils/tree_utils.h"
+#include "mv/Multivector.h"
+#include "utils/scalar_ops.h"
 
 using namespace Eigen;
 
@@ -190,7 +192,7 @@ template <int D, typename T> void MWNode<D, T>::allocCoefs(int n_blocks, int blo
     if (not this->isLooseNode()) MSG_ABORT("Only loose nodes here!");
 
     this->n_coefs = n_blocks * block_size;
-    this->coefs = new T[this->n_coefs];
+    this->coefs = coef_new<T>(this->n_coefs);
 
     this->clearHasCoefs();
     this->setIsAllocated();
@@ -205,7 +207,7 @@ template <int D, typename T> void MWNode<D, T>::allocCoefs(int n_blocks, int blo
 template <int D, typename T> void MWNode<D, T>::freeCoefs() {
     if (not this->isLooseNode()) MSG_ABORT("Only loose nodes here!");
 
-    if (this->coefs != nullptr) delete[] this->coefs;
+    if (this->coefs != nullptr) coef_delete<T>(this->coefs);
 
     this->coefs = nullptr;
     this->n_coefs = 0;
@@ -454,6 +456,27 @@ template <int D, typename T> void MWNode<D, T>::cvTransform(int operation, bool 
 
     auto sb = this->getMWTree().getMRA().getScalingBasis();
     const MatrixXd &S = sb.getCVMap(operation);
+    if constexpr (std::is_base_of_v<mv::MultivectorTag, T>) {
+        if (sb.getScalingType() == Interpol and not firstchild) {
+            // The Interpolating cv map is diagonal: every direction is a scaling of its own index, so the whole transform is
+            // one multiplication per coefficient by d[i]*d[j]*...*two_fac (no GEMMs, no scratch)
+            double sf_prod_d = 1.0;
+            for (const auto &sfac : this->getMWTree().getMRA().getWorldBox().getScalingFactors()) sf_prod_d *= sfac;
+            if (sf_prod_d <= MachineZero) sf_prod_d = 1.0;
+            double tf = std::pow(2.0, D * (getScale() + 1)) / sf_prod_d;
+            tf = (operation == Backward) ? std::sqrt(1.0 / tf) : std::sqrt(tf);
+            std::vector<double> w(kp1_d, tf);
+            for (int j = 0; j < kp1_d; j++) {
+                int r = j;
+                for (int d = 0; d < D; d++) { w[j] *= S(r % kp1, r % kp1); r /= kp1; }
+            }
+            for (int t = 0; t < this->getTDim(); t++) {
+                T *blk = this->coefs + t * kp1_d;
+                for (int j = 0; j < kp1_d; j++) blk[j] *= w[j];
+            }
+            return;
+        }
+    }
     std::vector<T> o_vec(nCoefs);
     T *out_vec = o_vec.data();
     T *in_vec = this->coefs;
@@ -651,7 +674,7 @@ template <int D, typename T> double MWNode<D, T>::calcComponentNorm(int i) const
     int start = i * size;
 
     double sq_norm = 0.0;
-    for (int i = start; i < start + size; i++) { sq_norm += std::norm(c[i]); }
+    for (int i = start; i < start + size; i++) { sq_norm += sqnorm(c[i]); }
     return std::sqrt(sq_norm);
 }
 
@@ -1290,5 +1313,7 @@ template class MWNode<3, double>;
 template class MWNode<1, ComplexDouble>;
 template class MWNode<2, ComplexDouble>;
 template class MWNode<3, ComplexDouble>;
+template class MWNode<3, mrcpp::mv::Biquaternion>;
+template class MWNode<3, mrcpp::mv::Quaternion>;
 
 } // namespace mrcpp

@@ -48,6 +48,9 @@ void multiply(double prec,
               bool useMaxNorms = false,
               bool conjugate = false);
 
+/// out = s * f with s a REAL tree and f a multivector tree (channel-wise product, N instead of N*N multiplications per point)
+template <int D, typename T> void multiply_real(double prec, FunctionTree<D, T> &out, FunctionTree<D, double> &s, FunctionTree<D, T> &f, int maxIter = -1, bool absPrec = false);
+
 template <int D, typename T>
 void multiply(double prec, FunctionTree<D, T> &out, std::vector<FunctionTree<D, T> *> &inp, int maxIter = -1, bool absPrec = false, bool useMaxNorms = false, bool conjugate = false);
 

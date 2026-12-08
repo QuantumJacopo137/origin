@@ -25,6 +25,8 @@
 
 #pragma once
 
+#include "utils/scalar_ops.h"
+
 #include "TreeCalculator.h"
 
 namespace mrcpp {
@@ -48,7 +50,7 @@ private:
         node_i.mwTransform(Reconstruction);
         node_i.cvTransform(Forward);
         const T *coefs_i = node_i.getCoefs();
-        for (int j = 0; j < n_coefs; j++) { coefs_o[j] = std::pow(coefs_i[j], this->power); }
+        for (int j = 0; j < n_coefs; j++) { if constexpr (is_scalar_coef_v<T>) coefs_o[j] = std::pow(coefs_i[j], this->power); else NOT_IMPLEMENTED_ABORT; }
         node_o.cvTransform(Backward);
         node_o.mwTransform(Compression);
         node_o.setHasCoefs();

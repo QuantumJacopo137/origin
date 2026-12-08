@@ -32,6 +32,7 @@
 #include "utils/Printer.h"
 #include "utils/Timer.h"
 #include "utils/tree_utils.h"
+#include "mv/Multivector.h"
 
 namespace mrcpp {
 
@@ -172,5 +173,7 @@ template class TreeBuilder<3, double>;
 template class TreeBuilder<1, ComplexDouble>;
 template class TreeBuilder<2, ComplexDouble>;
 template class TreeBuilder<3, ComplexDouble>;
+template class TreeBuilder<3, mrcpp::mv::Biquaternion>;
+template class TreeBuilder<3, mrcpp::mv::Quaternion>;
 
 } // namespace mrcpp

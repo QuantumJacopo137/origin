@@ -38,6 +38,8 @@
 #include "utils/mpi_utils.h"
 #include "utils/periodic_utils.h"
 #include "utils/tree_utils.h"
+#include "mv/Multivector.h"
+#include "utils/scalar_ops.h"
 
 using namespace Eigen;
 
@@ -231,7 +233,7 @@ template <int D, typename T> void FunctionTree<D, T>::loadTreeTXT(const std::str
             }
         }
         values += c_ix * ncoefs;                                  // repoint to the right child position (ncoefs is for one child only)
-        for (int i = 0; i < ncoefs; i++) in >> values[mapMRC[i]]; // the indice i is mapped
+        for (int i = 0; i < ncoefs; i++) { if constexpr (is_scalar_coef_v<T>) in >> values[mapMRC[i]]; else NOT_IMPLEMENTED_ABORT; } // the indice i is mapped
         mp[node->getSerialIx()]++;                                // counts the number of children included
         nmax = std::max(nmax, n_in);                              // deepest scale in TXT
         if (mp[node->getSerialIx()] == 1) NodeTable[n_in].push_back(node);
@@ -630,7 +632,7 @@ template <int D, typename T> void FunctionTree<D, T>::power(double p) {
             node.mwTransform(Reconstruction);
             node.cvTransform(Forward);
             T *coefs = node.getCoefs();
-            for (int i = 0; i < nCoefs; i++) { coefs[i] = std::pow(coefs[i], p); }
+            for (int i = 0; i < nCoefs; i++) { if constexpr (is_scalar_coef_v<T>) coefs[i] = std::pow(coefs[i], p); else NOT_IMPLEMENTED_ABORT; }
             node.cvTransform(Backward);
             node.mwTransform(Compression);
             node.calcNorms();
@@ -659,7 +661,16 @@ template <int D, typename T> void FunctionTree<D, T>::rescale(T c) {
             MWNode<D, T> &node = *this->endNodeTable[i];
             if (not node.hasCoefs()) MSG_ABORT("No coefs");
             T *coefs = node.getCoefs();
-            for (int j = 0; j < nCoefs; j++) { coefs[j] *= c; }
+            if constexpr (std::is_base_of_v<mv::MultivectorTag, T>) {
+                if (mv::is_scalar_only(c)) { // real factor: plain scaling
+                    const double s = c[0];
+                    for (int j = 0; j < nCoefs; j++) { coefs[j] *= s; }
+                } else {
+                    for (int j = 0; j < nCoefs; j++) { coefs[j] *= c; }
+                }
+            } else {
+                for (int j = 0; j < nCoefs; j++) { coefs[j] *= c; }
+            }
             node.calcNorms();
         }
     }
@@ -759,7 +770,7 @@ template <int D, typename T> void FunctionTree<D, T>::absadd(T c, FunctionTree<D
             inp_node.cvTransform(Forward);
             T *out_coefs = out_node.getCoefs();
             const T *inp_coefs = inp_node.getCoefs();
-            for (int i = 0; i < inp_node.getNCoefs(); i++) { out_coefs[i] = std::norm(out_coefs[i]) + std::norm(c * inp_coefs[i]); }
+            for (int i = 0; i < inp_node.getNCoefs(); i++) { out_coefs[i] = sqnorm(out_coefs[i]) + sqnorm(c * inp_coefs[i]); }
             out_node.cvTransform(Backward);
             out_node.mwTransform(Compression);
             out_node.calcNorms();
@@ -910,6 +921,7 @@ void FunctionTree<D, T>::makeCoeffVector(std::vector<T *> &coefs,
                                          int &max_index,
                                          MWTree<D, double> &refTree,
                                          std::vector<MWNode<D, double> *> *refNodes) {
+    if constexpr (is_scalar_coef_v<T>) {
     coefs.clear();
     indices.clear();
     parent_indices.clear();
@@ -948,6 +960,9 @@ void FunctionTree<D, T>::makeCoeffVector(std::vector<T *> &coefs,
             }
         }
     }
+    } else {
+        NOT_IMPLEMENTED_ABORT;
+    }
 }
 
 /** Traverse tree using DFS and reconstruct it using node info from the
@@ -955,6 +970,7 @@ void FunctionTree<D, T>::makeCoeffVector(std::vector<T *> &coefs,
  * It is the reference tree (refTree) which is traversed, but one does not descend
  * into children if the norm of the tree is smaller than absPrec. */
 template <int D, typename T> void FunctionTree<D, T>::makeTreefromCoeff(MWTree<D, double> &refTree, std::vector<T *> coefpVec, std::map<int, int> &ix2coef, double absPrec, const std::string &mode) {
+    if constexpr (is_scalar_coef_v<T>) {
     std::vector<MWNode<D, double> *> stack;
     std::map<int, MWNode<D, T> *> ix2node; // gives the nodes in this tree for a given ix
     int sizecoef = (1 << this->getDim()) * this->getKp1_d();
@@ -1048,12 +1064,16 @@ template <int D, typename T> void FunctionTree<D, T>::makeTreefromCoeff(MWTree<D
             this->squareNorm += node->getSquareNorm();
         }
     }
+    } else {
+        NOT_IMPLEMENTED_ABORT;
+    }
 }
 
 /** Traverse tree using DFS and append same nodes as another tree, without coefficients
  *  Note that we do not use coefficients, so it does not matter what is real or complex
  */
 template <int D, typename T> void FunctionTree<D, T>::appendTreeNoCoeff(MWTree<D, double> &inTree) {
+    if constexpr (is_scalar_coef_v<T>) {
     std::vector<MWNode<D, double> *> instack; // node from inTree
     std::vector<MWNode<D, T> *> thisstack;    // node from this Tree
     this->clearEndNodeTable();
@@ -1089,10 +1109,14 @@ template <int D, typename T> void FunctionTree<D, T>::appendTreeNoCoeff(MWTree<D
             }
         }
     }
+    } else {
+        NOT_IMPLEMENTED_ABORT;
+    }
 }
 
 /** Traverse tree using DFS and append same nodes as another tree, without coefficients */
 template <int D, typename T> void FunctionTree<D, T>::appendTreeNoCoeff(MWTree<D, ComplexDouble> &inTree) {
+    if constexpr (is_scalar_coef_v<T>) {
     std::vector<MWNode<D, ComplexDouble> *> instack; // node from inTree
     std::vector<MWNode<D, T> *> thisstack;           // node from this Tree
     this->clearEndNodeTable();
@@ -1127,6 +1151,9 @@ template <int D, typename T> void FunctionTree<D, T>::appendTreeNoCoeff(MWTree<D
                     this->endNodeTable.push_back(branchNode);
             }
         }
+    }
+    } else {
+        NOT_IMPLEMENTED_ABORT;
     }
 }
 
@@ -1193,6 +1220,7 @@ template <int D, typename T> void FunctionTree<D, T>::deep_copy(FunctionTree<D, 
 /**  @brief New tree with only real part
  */
 template <int D, typename T> FunctionTree<D, double> *FunctionTree<D, T>::Real() {
+    if constexpr (is_scalar_coef_v<T>) {
     FunctionTree<D, double> *out = new FunctionTree<D, double>(this->getMRA(), this->getName());
     out->setZero();
     // TODO: why does the omp parallelism not always work here?
@@ -1213,11 +1241,15 @@ template <int D, typename T> FunctionTree<D, double> *FunctionTree<D, T>::Real()
     out->mwTransform(BottomUp);
     out->calcSquareNorm();
     return out;
+    } else {
+        NOT_IMPLEMENTED_ABORT;
+    }
 }
 
 /**  @brief New tree with only imaginary part
  */
 template <int D, typename T> FunctionTree<D, double> *FunctionTree<D, T>::Imag() {
+    if constexpr (is_scalar_coef_v<T>) {
     FunctionTree<D, double> *out = new FunctionTree<D, double>(this->getMRA(), this->getName());
     out->setZero();
     //#pragma omp parallel num_threads(mrcpp_get_num_threads())
@@ -1237,6 +1269,9 @@ template <int D, typename T> FunctionTree<D, double> *FunctionTree<D, T>::Imag()
     out->mwTransform(BottomUp);
     out->calcSquareNorm();
     return out;
+    } else {
+        NOT_IMPLEMENTED_ABORT;
+    }
 }
 
 /*
@@ -1332,6 +1367,8 @@ template class FunctionTree<3, double>;
 template class FunctionTree<1, ComplexDouble>;
 template class FunctionTree<2, ComplexDouble>;
 template class FunctionTree<3, ComplexDouble>;
+template class FunctionTree<3, mrcpp::mv::Biquaternion>;
+template class FunctionTree<3, mrcpp::mv::Quaternion>;
 
 template FunctionTree<1, ComplexDouble>* FunctionTree<1, double>::CopyTreeToComplex<double, void>();
 template FunctionTree<2, ComplexDouble>* FunctionTree<2, double>::CopyTreeToComplex<double, void>();

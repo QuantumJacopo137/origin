@@ -33,6 +33,7 @@
 
 #include "utils/Printer.h"
 #include "utils/Timer.h"
+#include "mv/Multivector.h"
 
 namespace mrcpp {
 
@@ -140,12 +141,18 @@ template void project<3, double>(double prec, FunctionTreeVector<3, double> &out
 template void project<1, ComplexDouble>(double prec, FunctionTree<1, ComplexDouble> &out, RepresentableFunction<1, ComplexDouble> &inp, int maxIter, bool absPrec);
 template void project<2, ComplexDouble>(double prec, FunctionTree<2, ComplexDouble> &out, RepresentableFunction<2, ComplexDouble> &inp, int maxIter, bool absPrec);
 template void project<3, ComplexDouble>(double prec, FunctionTree<3, ComplexDouble> &out, RepresentableFunction<3, ComplexDouble> &inp, int maxIter, bool absPrec);
+template void project<3, mrcpp::mv::Biquaternion>(double prec, FunctionTree<3, mrcpp::mv::Biquaternion> &out, RepresentableFunction<3, mrcpp::mv::Biquaternion> &inp, int maxIter, bool absPrec);
+template void project<3, mrcpp::mv::Quaternion>(double prec, FunctionTree<3, mrcpp::mv::Quaternion> &out, RepresentableFunction<3, mrcpp::mv::Quaternion> &inp, int maxIter, bool absPrec);
 
 template void project<1, ComplexDouble>(double prec, FunctionTree<1, ComplexDouble> &out, std::function<ComplexDouble(const Coord<1> &r)> func, int maxIter, bool absPrec);
 template void project<2, ComplexDouble>(double prec, FunctionTree<2, ComplexDouble> &out, std::function<ComplexDouble(const Coord<2> &r)> func, int maxIter, bool absPrec);
 template void project<3, ComplexDouble>(double prec, FunctionTree<3, ComplexDouble> &out, std::function<ComplexDouble(const Coord<3> &r)> func, int maxIter, bool absPrec);
+template void project<3, mrcpp::mv::Biquaternion>(double prec, FunctionTree<3, mrcpp::mv::Biquaternion> &out, std::function<mrcpp::mv::Biquaternion(const Coord<3> &r)> func, int maxIter, bool absPrec);
+template void project<3, mrcpp::mv::Quaternion>(double prec, FunctionTree<3, mrcpp::mv::Quaternion> &out, std::function<mrcpp::mv::Quaternion(const Coord<3> &r)> func, int maxIter, bool absPrec);
 template void project<1, ComplexDouble>(double prec, FunctionTreeVector<1, ComplexDouble> &out, std::vector<std::function<ComplexDouble(const Coord<1> &r)>> inp, int maxIter, bool absPrec);
 template void project<2, ComplexDouble>(double prec, FunctionTreeVector<2, ComplexDouble> &out, std::vector<std::function<ComplexDouble(const Coord<2> &r)>> inp, int maxIter, bool absPrec);
 template void project<3, ComplexDouble>(double prec, FunctionTreeVector<3, ComplexDouble> &out, std::vector<std::function<ComplexDouble(const Coord<3> &r)>> inp, int maxIter, bool absPrec);
+template void project<3, mrcpp::mv::Biquaternion>(double prec, FunctionTreeVector<3, mrcpp::mv::Biquaternion> &out, std::vector<std::function<mrcpp::mv::Biquaternion(const Coord<3> &r)>> inp, int maxIter, bool absPrec);
+template void project<3, mrcpp::mv::Quaternion>(double prec, FunctionTreeVector<3, mrcpp::mv::Quaternion> &out, std::vector<std::function<mrcpp::mv::Quaternion(const Coord<3> &r)>> inp, int maxIter, bool absPrec);
 
 } // namespace mrcpp

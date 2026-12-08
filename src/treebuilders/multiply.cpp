@@ -26,6 +26,7 @@
 #include <Eigen/Core>
 
 #include "MultiplicationAdaptor.h"
+#include "MixedProductCalculator.h"
 #include "MultiplicationCalculator.h"
 #include "PowerCalculator.h"
 #include "SquareCalculator.h"
@@ -41,6 +42,8 @@
 
 #include "utils/Printer.h"
 #include "utils/Timer.h"
+#include "mv/Multivector.h"
+#include "utils/scalar_ops.h"
 
 namespace mrcpp {
 
@@ -139,6 +142,24 @@ template <int D, typename T> void multiply(double prec, FunctionTree<D, T> &out,
     FunctionTreeVector<D, T> inp_vec;
     for (auto &t : inp) inp_vec.push_back({1.0, t});
     multiply(prec, out, inp_vec, maxIter, absPrec, useMaxNorms, conjugate);
+}
+
+/** @brief Product of a real tree and a multivector tree, adaptive grid
+ *
+ * @details Same algorithm as multiply(), but the first factor is a `FunctionTree<D, double>`. Used for scalar potentials and
+ * densities acting on multivector (spinor) trees.
+ */
+template <int D, typename T> void multiply_real(double prec, FunctionTree<D, T> &out, FunctionTree<D, double> &s, FunctionTree<D, T> &f, int maxIter, bool absPrec) {
+    if (out.getMRA() != s.getMRA() or out.getMRA() != f.getMRA()) MSG_ABORT("Incompatible MRA");
+    int maxScale = out.getMRA().getMaxScale();
+    TreeBuilder<D, T> builder;
+    MixedProductCalculator<D, T> calculator(s, f);
+    WaveletAdaptor<D, T> adaptor(prec, maxScale, absPrec);
+    builder.build(out, calculator, adaptor, maxIter);
+    out.mwTransform(BottomUp);
+    out.calcSquareNorm();
+    s.deleteGenerated();
+    f.deleteGenerated();
 }
 
 /** @brief Out-of-place square of MW function representations, adaptive grid
@@ -347,7 +368,7 @@ template <int D, typename T> double node_norm_dot(FunctionTree<D, T> &bra, Funct
             if (mwNode == nullptr) MSG_ABORT("Trees must have same grid");
             node.getAbsCoefs(valA.data());
             mwNode->getAbsCoefs(valB.data());
-            for (int i = 0; i < ncoef; i++) result += std::norm(valA[i] * valB[i]);
+            for (int i = 0; i < ncoef; i++) result += sqnorm(valA[i] * valB[i]);
         } else {
             // approximate by product of node norms
             int rIdx = ket.getRootBox().getBoxIndex(idx);
@@ -412,9 +433,29 @@ template void multiply<3, ComplexDouble>(double prec,
                                          bool absPrec,
                                          bool useMaxNorms,
                                          bool conjugate);
+template void multiply<3, mrcpp::mv::Biquaternion>(double prec,
+                                         FunctionTree<3, mrcpp::mv::Biquaternion> &out,
+                                         mrcpp::mv::Biquaternion c,
+                                         FunctionTree<3, mrcpp::mv::Biquaternion> &tree_a,
+                                         FunctionTree<3, mrcpp::mv::Biquaternion> &tree_b,
+                                         int maxIter,
+                                         bool absPrec,
+                                         bool useMaxNorms,
+                                         bool conjugate);
+template void multiply<3, mrcpp::mv::Quaternion>(double prec,
+                                         FunctionTree<3, mrcpp::mv::Quaternion> &out,
+                                         mrcpp::mv::Quaternion c,
+                                         FunctionTree<3, mrcpp::mv::Quaternion> &tree_a,
+                                         FunctionTree<3, mrcpp::mv::Quaternion> &tree_b,
+                                         int maxIter,
+                                         bool absPrec,
+                                         bool useMaxNorms,
+                                         bool conjugate);
 template void multiply<1, ComplexDouble>(double prec, FunctionTree<1, ComplexDouble> &out, FunctionTreeVector<1, ComplexDouble> &inp, int maxIter, bool absPrec, bool useMaxNorms, bool conjugate);
 template void multiply<2, ComplexDouble>(double prec, FunctionTree<2, ComplexDouble> &out, FunctionTreeVector<2, ComplexDouble> &inp, int maxIter, bool absPrec, bool useMaxNorms, bool conjugate);
 template void multiply<3, ComplexDouble>(double prec, FunctionTree<3, ComplexDouble> &out, FunctionTreeVector<3, ComplexDouble> &inp, int maxIter, bool absPrec, bool useMaxNorms, bool conjugate);
+template void multiply<3, mrcpp::mv::Biquaternion>(double prec, FunctionTree<3, mrcpp::mv::Biquaternion> &out, FunctionTreeVector<3, mrcpp::mv::Biquaternion> &inp, int maxIter, bool absPrec, bool useMaxNorms, bool conjugate);
+template void multiply<3, mrcpp::mv::Quaternion>(double prec, FunctionTree<3, mrcpp::mv::Quaternion> &out, FunctionTreeVector<3, mrcpp::mv::Quaternion> &inp, int maxIter, bool absPrec, bool useMaxNorms, bool conjugate);
 template void
 multiply<1, ComplexDouble>(double prec, FunctionTree<1, ComplexDouble> &out, std::vector<FunctionTree<1, ComplexDouble> *> &inp, int maxIter, bool absPrec, bool useMaxNorms, bool conjugate);
 template void
@@ -424,9 +465,13 @@ multiply<3, ComplexDouble>(double prec, FunctionTree<3, ComplexDouble> &out, std
 template void power<1, ComplexDouble>(double prec, FunctionTree<1, ComplexDouble> &out, FunctionTree<1, ComplexDouble> &tree, double pow, int maxIter, bool absPrec);
 template void power<2, ComplexDouble>(double prec, FunctionTree<2, ComplexDouble> &out, FunctionTree<2, ComplexDouble> &tree, double pow, int maxIter, bool absPrec);
 template void power<3, ComplexDouble>(double prec, FunctionTree<3, ComplexDouble> &out, FunctionTree<3, ComplexDouble> &tree, double pow, int maxIter, bool absPrec);
+template void power<3, mrcpp::mv::Biquaternion>(double prec, FunctionTree<3, mrcpp::mv::Biquaternion> &out, FunctionTree<3, mrcpp::mv::Biquaternion> &tree, double pow, int maxIter, bool absPrec);
+template void power<3, mrcpp::mv::Quaternion>(double prec, FunctionTree<3, mrcpp::mv::Quaternion> &out, FunctionTree<3, mrcpp::mv::Quaternion> &tree, double pow, int maxIter, bool absPrec);
 template void square<1, ComplexDouble>(double prec, FunctionTree<1, ComplexDouble> &out, FunctionTree<1, ComplexDouble> &tree, int maxIter, bool absPrec, bool conjugate);
 template void square<2, ComplexDouble>(double prec, FunctionTree<2, ComplexDouble> &out, FunctionTree<2, ComplexDouble> &tree, int maxIter, bool absPrec, bool conjugate);
 template void square<3, ComplexDouble>(double prec, FunctionTree<3, ComplexDouble> &out, FunctionTree<3, ComplexDouble> &tree, int maxIter, bool absPrec, bool conjugate);
+template void square<3, mrcpp::mv::Biquaternion>(double prec, FunctionTree<3, mrcpp::mv::Biquaternion> &out, FunctionTree<3, mrcpp::mv::Biquaternion> &tree, int maxIter, bool absPrec, bool conjugate);
+template void square<3, mrcpp::mv::Quaternion>(double prec, FunctionTree<3, mrcpp::mv::Quaternion> &out, FunctionTree<3, mrcpp::mv::Quaternion> &tree, int maxIter, bool absPrec, bool conjugate);
 template void dot<1, ComplexDouble>(double prec,
                                     FunctionTree<1, ComplexDouble> &out,
                                     FunctionTreeVector<1, ComplexDouble> &inp_a,
@@ -445,6 +490,18 @@ template void dot<3, ComplexDouble>(double prec,
                                     FunctionTreeVector<3, ComplexDouble> &inp_b,
                                     int maxIter,
                                     bool absPrec);
+template void dot<3, mrcpp::mv::Biquaternion>(double prec,
+                                    FunctionTree<3, mrcpp::mv::Biquaternion> &out,
+                                    FunctionTreeVector<3, mrcpp::mv::Biquaternion> &inp_a,
+                                    FunctionTreeVector<3, mrcpp::mv::Biquaternion> &inp_b,
+                                    int maxIter,
+                                    bool absPrec);
+template void dot<3, mrcpp::mv::Quaternion>(double prec,
+                                    FunctionTree<3, mrcpp::mv::Quaternion> &out,
+                                    FunctionTreeVector<3, mrcpp::mv::Quaternion> &inp_a,
+                                    FunctionTreeVector<3, mrcpp::mv::Quaternion> &inp_b,
+                                    int maxIter,
+                                    bool absPrec);
 
 template double dot<1, double, double>(FunctionTree<1, double> &bra, FunctionTree<1, double> &ket);
 template double dot<2, double, double>(FunctionTree<2, double> &bra, FunctionTree<2, double> &ket);
@@ -458,9 +515,16 @@ template ComplexDouble dot<3, double, ComplexDouble>(FunctionTree<3, double> &br
 template ComplexDouble dot<1, ComplexDouble, ComplexDouble>(FunctionTree<1, ComplexDouble> &bra, FunctionTree<1, ComplexDouble> &ket);
 template ComplexDouble dot<2, ComplexDouble, ComplexDouble>(FunctionTree<2, ComplexDouble> &bra, FunctionTree<2, ComplexDouble> &ket);
 template ComplexDouble dot<3, ComplexDouble, ComplexDouble>(FunctionTree<3, ComplexDouble> &bra, FunctionTree<3, ComplexDouble> &ket);
+template mrcpp::mv::Biquaternion dot<3, mrcpp::mv::Biquaternion, mrcpp::mv::Biquaternion>(FunctionTree<3, mrcpp::mv::Biquaternion> &bra, FunctionTree<3, mrcpp::mv::Biquaternion> &ket);
+template mrcpp::mv::Quaternion dot<3, mrcpp::mv::Quaternion, mrcpp::mv::Quaternion>(FunctionTree<3, mrcpp::mv::Quaternion> &bra, FunctionTree<3, mrcpp::mv::Quaternion> &ket);
 
 template double node_norm_dot<1, ComplexDouble>(FunctionTree<1, ComplexDouble> &bra, FunctionTree<1, ComplexDouble> &ket, bool exact);
 template double node_norm_dot<2, ComplexDouble>(FunctionTree<2, ComplexDouble> &bra, FunctionTree<2, ComplexDouble> &ket, bool exact);
 template double node_norm_dot<3, ComplexDouble>(FunctionTree<3, ComplexDouble> &bra, FunctionTree<3, ComplexDouble> &ket, bool exact);
+template double node_norm_dot<3, mrcpp::mv::Biquaternion>(FunctionTree<3, mrcpp::mv::Biquaternion> &bra, FunctionTree<3, mrcpp::mv::Biquaternion> &ket, bool exact);
+template double node_norm_dot<3, mrcpp::mv::Quaternion>(FunctionTree<3, mrcpp::mv::Quaternion> &bra, FunctionTree<3, mrcpp::mv::Quaternion> &ket, bool exact);
+
+template void multiply_real<3, mrcpp::mv::Biquaternion>(double prec, FunctionTree<3, mrcpp::mv::Biquaternion> &out, FunctionTree<3, double> &s, FunctionTree<3, mrcpp::mv::Biquaternion> &f, int maxIter, bool absPrec);
+template void multiply_real<3, mrcpp::mv::Quaternion>(double prec, FunctionTree<3, mrcpp::mv::Quaternion> &out, FunctionTree<3, double> &s, FunctionTree<3, mrcpp::mv::Quaternion> &f, int maxIter, bool absPrec);
 
 } // namespace mrcpp

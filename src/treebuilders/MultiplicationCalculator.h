@@ -26,6 +26,7 @@
 #pragma once
 
 #include "TreeCalculator.h"
+#include "mv/Multivector.h"
 #include "trees/FunctionTreeVector.h"
 
 namespace mrcpp {
@@ -58,6 +59,14 @@ private:
                     for (int j = 0; j < n_coefs; j++) { coefs_o[j] *= c_i * std::conj(coefs_i[j]); }
                 } else {
                     for (int j = 0; j < n_coefs; j++) { coefs_o[j] *= c_i * coefs_i[j]; }
+                }
+            } else if constexpr (std::is_base_of_v<mv::MultivectorTag, T>) {
+                // first factor is assigned (no product with the initial 1); a real coefficient is a plain scaling
+                const bool sc = mv::is_scalar_only(c_i);
+                for (int j = 0; j < n_coefs; j++) {
+                    T x = sc ? coefs_i[j] * c_i[0] : c_i * coefs_i[j];
+                    if (i == 0) coefs_o[j] = x;
+                    else coefs_o[j] *= x;
                 }
             } else {
                 for (int j = 0; j < n_coefs; j++) { coefs_o[j] *= c_i * coefs_i[j]; }

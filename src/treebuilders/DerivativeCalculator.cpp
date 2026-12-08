@@ -31,6 +31,11 @@
 #include "trees/OperatorNode.h"
 #include "utils/Printer.h"
 #include "utils/Timer.h"
+#include "mv/Multivector.h"
+#include "utils/scalar_ops.h"
+#include "mv/mv_kernels.h"
+
+#include <vector>
 
 #ifdef HAVE_BLAS
 extern "C" {
@@ -253,6 +258,13 @@ operator component to a f-node in a n-dimensional tensor space. */
 template <int D, typename T> void DerivativeCalculator<D, T>::tensorApplyOperComp(OperatorState<D, T> &os) {
     T **aux = os.getAuxData();
     double **oData = os.getOperData();
+    if constexpr (not is_scalar_coef_v<T>) {
+        // Multivector coefficients: real operator on each channel; avoid the slow mixed Multivector x double Eigen product.
+        // Direct kernel on the interleaved data (see mv_kernels.h)
+        constexpr int N = T::N;
+        for (int i = 0; i < D; i++) mv::directional_pass<N>(reinterpret_cast<const double *>(aux[i]), os.kp1, os.kp1_dm1, oData[i], reinterpret_cast<double *>(aux[i + 1]), i == D - 1);
+        return;
+    }
     for (int i = 0; i < D; i++) {
         Eigen::Map<Eigen::Matrix<T, Eigen::Dynamic, Eigen::Dynamic>> f(aux[i], os.kp1, os.kp1_dm1);
         Eigen::Map<Eigen::Matrix<T, Eigen::Dynamic, Eigen::Dynamic>> g(aux[i + 1], os.kp1_dm1, os.kp1);
@@ -285,5 +297,7 @@ template class DerivativeCalculator<3, double>;
 template class DerivativeCalculator<1, ComplexDouble>;
 template class DerivativeCalculator<2, ComplexDouble>;
 template class DerivativeCalculator<3, ComplexDouble>;
+template class DerivativeCalculator<3, mrcpp::mv::Biquaternion>;
+template class DerivativeCalculator<3, mrcpp::mv::Quaternion>;
 
 } // namespace mrcpp

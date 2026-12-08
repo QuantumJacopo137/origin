@@ -33,6 +33,7 @@
 #include "NodeBox.h"
 #include "MWNode.h"
 #include "utils/Printer.h"
+#include "mv/Multivector.h"
 
 namespace mrcpp {
 
@@ -132,5 +133,7 @@ template class NodeBox<3, double>;
 template class NodeBox<1, ComplexDouble>;
 template class NodeBox<2, ComplexDouble>;
 template class NodeBox<3, ComplexDouble>;
+template class NodeBox<3, mrcpp::mv::Biquaternion>;
+template class NodeBox<3, mrcpp::mv::Quaternion>;
 
 } // namespace mrcpp
