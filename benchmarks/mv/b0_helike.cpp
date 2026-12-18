@@ -27,7 +27,7 @@
 // Four ComplexDouble trees per orbital (Dirac ordering: L-up, L-down, S-up, S-down).
 // Build: see benchmarks/mv/build.sh. Run through tools/run_capped.sh.
 
-#include "SpinorOps.h"
+#include "StartGuess.h"
 
 #include "trees/FunctionTree.h"
 #include "trees/FunctionTreeVector.h"
@@ -163,6 +163,7 @@ static Spinor kramers(double prec, Spinor &a, const MultiResolutionAnalysis<3> &
 }
 
 int main(int argc, char **argv) {
+    bench::init_logging();
     const double Z = (argc > 1) ? std::atof(argv[1]) : 2.0;
     const double prec = (argc > 2) ? std::atof(argv[2]) : 1.0e-4;
     const int k = (argc > 3) ? std::atoi(argv[3]) : 7;
@@ -257,6 +258,6 @@ int main(int argc, char **argv) {
     }
     std::printf("RESULT 4c-He Z=%g prec=%g k=%d  eps=%.8f  Etot(shifted)=%.8f  nodes=%d  sizeKB=%ld\n", Z, prec, k, eps, etot, nodes(a), sizeKB(a));
     for (auto &kv : stats) std::printf("STAGE %-10s %8.3f s\n", kv.first.c_str(), kv.second.seconds);
-    bench::write_row("helike", "4c", Z, prec, k, iters, eps, etot, nodes(a), (long)sizeKB(a), conv ? "ok" : "fail", conv ? "" : "maxit");
+    bench::write_row_4t("helike", "b0_helike", Z, prec, k, iters, eps, etot, nodes(a), (long)sizeKB(a), conv ? "ok" : "fail", conv ? "" : "maxit");
     return 0;
 }

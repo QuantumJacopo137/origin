@@ -1,0 +1,240 @@
+Review of P0: 21 cells in manifest, 21 with rows; clean rows 84; v3.csv rows 233 -> 229 after dedup
+Duplicated keys: hlike 2q Z1 0.0001 r1, hlike 1B Z1 0.0001 r1, hlike CF-4c Z10 0.0001 r1, hlike 1H Z10 0.0001 r1
+
+(1) completeness / status
+  all P-set jobs present with status ok
+
+(2,3) energy and iterations vs CF-4c  |dE|/(prec|E|) (flag >1), d_iters (flag >2)
+system    Z   prec | dE/(prec|E|) 2q 1B 1H              | iters 4c/2q/1B/1H          | flags
+belike    4 0.0001 | 0.0000 0.0202 0.0202               | 15/15/15/15                | 
+belike   10 0.0001 | 0.0002 0.0550 0.0550               | 18/18/18/18                | 
+belike   36 0.0001 | 0.0033 0.4141 0.4141               | 18/18/18/18                | 
+belike   80 0.0001 | 0.1716 0.0325 0.0325               | 16/16/16/16                | 
+helike    2 0.0001 | 0.0000 0.0046 0.0046               | 14/14/14/14                | 
+helike   10 0.0001 | 0.0003 0.0483 0.0483               | 16/16/16/16                | 
+helike   18 0.0001 | 0.0024 0.1296 0.1296               | 15/15/15/15                | 
+helike   36 0.0001 | 0.0022 0.5157 0.5157               | 15/15/15/15                | 
+helike   54 0.0001 | 0.0136 0.3826 0.3826               | 14/14/14/14                | 
+helike   80 0.0001 | 0.1183 0.1288 0.1288               | 15/15/15/15                | 
+hgh      80 0.0001 | 0.1071 0.0982 0.0982               | 19/16/14/14                | it:2q-3 it:1B-5 it:1H-5
+hlike     1 0.0001 | 0.0000 0.0012 0.0012               | 11/11/11/11                | 
+hlike    10 0.0001 | 0.0001 0.0482 0.0482               | 11/11/11/11                | 
+hlike    18 0.0001 | 0.0016 0.1301 0.1301               | 11/11/11/11                | 
+hlike    36 0.0001 | 0.0001 0.5334 0.5334               | 11/11/11/11                | 
+hlike    54 0.0001 | 0.0102 0.5509 0.5509               | 12/11/12/12                | 
+hlike    80 0.0001 | 0.1209 0.1018 0.1018               | 14/14/14/14                | 
+lih       3 0.0001 | 0.0001 0.0057 0.0057               | 27/27/27/27                | 
+belike   80  1e-05 | 0.0787 0.9905 0.9905               | 21/21/21/21                | 
+hgh      80  1e-05 | 0.0152 0.8954 0.8954               | 20/20/20/20                | 
+lih       3  1e-05 | 0.0002 0.0039 0.0039               | 32/33/32/32                | 
+
+(4) ratios CF-4c/type per cell (T=wall_s, Ti=wall_per_iter, M=rss_peak, Mn=rss_net, S=stored_kb)
+system    Z   prec | T 2q/1B/1H           | Ti 2q/1B/1H          | M 2q/1B/1H           | Mn 2q/1B/1H          | S 2q/1B/1H          
+belike    4 0.0001 | 1.77/2.30/2.30       | 1.77/2.30/2.30       | 2.98/2.89/2.88       | 3.23/3.37/3.36       | 0.78/0.84/0.84      
+belike   10 0.0001 | 1.72/2.18/2.18       | 1.72/2.18/2.18       | 2.74/2.66/2.67       | 3.05/3.32/3.33       | 0.77/0.77/0.77      
+belike   36 0.0001 | 3.17/3.82/3.81       | 3.17/3.82/3.81       | 3.63/3.28/3.30       | 4.19/4.32/4.35       | 0.76/0.74/0.74      
+belike   80 0.0001 | 3.56/4.25/4.25       | 3.56/4.25/4.25       | 3.81/3.33/3.28       | 4.46/4.46/4.37       | 0.75/0.76/0.76      
+helike    2 0.0001 | 0.91/1.25/1.23       | 0.91/1.25/1.23       | 2.77/2.82/2.82       | 3.06/3.36/3.37       | 0.78/0.85/0.85      
+helike   10 0.0001 | 0.91/1.19/1.17       | 0.91/1.19/1.17       | 2.98/2.95/2.95       | 3.36/3.73/3.73       | 0.77/0.73/0.73      
+helike   18 0.0001 | 0.90/1.16/1.14       | 0.90/1.16/1.14       | 2.71/2.78/2.78       | 3.06/3.61/3.61       | 0.77/0.73/0.73      
+helike   36 0.0001 | 0.90/1.14/1.14       | 0.90/1.14/1.14       | 2.83/2.74/2.74       | 3.22/3.57/3.58       | 0.75/0.75/0.75      
+helike   54 0.0001 | 0.90/1.14/1.13       | 0.90/1.14/1.13       | 3.01/2.98/2.98       | 3.46/4.00/4.00       | 0.72/0.75/0.75      
+helike   80 0.0001 | 0.90/1.13/1.07       | 0.90/1.13/1.07       | 3.16/3.24/3.24       | 3.65/4.48/4.48       | 0.74/0.77/0.77      
+hgh      80 0.0001 | 3.35/4.59/4.40       | 2.82/3.38/3.24       | 3.38/2.99/2.96       | 3.97/4.06/4.00       | 2.15/2.19/2.19      
+hlike     1 0.0001 | 0.95/1.34/1.42       | 0.95/1.34/1.42       | 2.88/3.00/2.99       | 3.15/3.53/3.53       | 0.78/0.88/0.88      
+hlike    10 0.0001 | 0.90/1.20/1.14       | 0.90/1.20/1.14       | 2.75/2.67/2.67       | 3.12/3.42/3.42       | 0.77/0.73/0.73      
+hlike    18 0.0001 | 0.88/1.15/1.16       | 0.88/1.15/1.16       | 2.66/2.63/2.63       | 3.02/3.42/3.43       | 0.77/0.73/0.73      
+hlike    36 0.0001 | 0.87/1.12/1.11       | 0.87/1.12/1.11       | 2.68/2.52/2.52       | 3.07/3.30/3.30       | 0.75/0.75/0.75      
+hlike    54 0.0001 | 0.95/1.12/1.12       | 0.88/1.12/1.12       | 2.91/2.77/2.77       | 3.37/3.72/3.72       | 0.72/0.75/0.75      
+hlike    80 0.0001 | 0.83/1.11/1.11       | 0.83/1.11/1.11       | 3.19/3.15/3.15       | 3.75/4.40/4.40       | 0.74/0.77/0.77      
+lih       3 0.0001 | 1.32/1.78/1.77       | 1.32/1.78/1.77       | 1.64/1.57/1.59       | 1.71/1.72/1.75       | 1.53/1.78/1.78      
+belike   80  1e-05 | 4.02/4.94/4.95       | 4.02/4.94/4.95       | 4.86/4.71/4.68       | 5.44/5.93/5.88       | 0.77/0.89/0.89      
+hgh      80  1e-05 | 9.22/11.34/11.51     | 9.22/11.34/11.51     | 3.74/3.78/3.75       | 4.18/4.84/4.79       | 2.34/2.70/2.70      
+lih       3  1e-05 | 1.25/1.73/1.74       | 1.29/1.73/1.74       | 1.44/1.37/1.37       | 1.48/1.49/1.49       | 1.53/1.68/1.68      
+
+Summary per type (gmean | median | min | max | fraction >1 | n)
+  2q    T   gmean  1.436  median  0.952  min  0.831  max  9.221  frac>1 0.43  n=21
+  2q    Ti  gmean  1.421  median  0.912  min  0.831  max  9.221  frac>1 0.43  n=21
+  2q    M   gmean  2.900  median  2.906  min  1.436  max  4.859  frac>1 1.00  n=21
+  2q    Mn  gmean  3.266  median  3.232  min  1.485  max  5.445  frac>1 1.00  n=21
+  2q    S   gmean  0.899  median  0.768  min  0.723  max  2.341  frac>1 0.19  n=21
+        subset prec 1e-05: T gmean 3.596, M gmean 2.965 (n=3)
+        subset prec 0.0001: T gmean 1.233, M gmean 2.889 (n=18)
+  1B    T   gmean  1.852  median  1.247  min  1.111  max 11.337  frac>1 1.00  n=21
+  1B    Ti  gmean  1.825  median  1.247  min  1.111  max 11.337  frac>1 1.00  n=21
+  1B    M   gmean  2.813  median  2.886  min  1.369  max  4.707  frac>1 1.00  n=21
+  1B    Mn  gmean  3.575  median  3.609  min  1.490  max  5.928  frac>1 1.00  n=21
+  1B    S   gmean  0.933  median  0.769  min  0.726  max  2.701  frac>1 0.19  n=21
+        subset prec 1e-05: T gmean 4.597, M gmean 2.899 (n=3)
+        subset prec 0.0001: T gmean 1.592, M gmean 2.799 (n=18)
+  1H    T   gmean  1.841  median  1.226  min  1.074  max 11.510  frac>1 1.00  n=21
+  1H    Ti  gmean  1.815  median  1.226  min  1.074  max 11.510  frac>1 1.00  n=21
+  1H    M   gmean  2.811  median  2.876  min  1.371  max  4.677  frac>1 1.00  n=21
+  1H    Mn  gmean  3.571  median  3.606  min  1.491  max  5.877  frac>1 1.00  n=21
+  1H    S   gmean  0.933  median  0.769  min  0.726  max  2.701  frac>1 0.19  n=21
+        subset prec 1e-05: T gmean 4.630, M gmean 2.886 (n=3)
+        subset prec 0.0001: T gmean 1.579, M gmean 2.798 (n=18)
+
+Headline rule (plan section 7), PRELIMINARY: one repeat only, so no medians and no 'abnormal' repeats (gmean(2) = gmean(1))
+  2q  T: fail (gmean 1.44, frac 0.43)   M: PASS (peak gmean 2.90 frac 1.00; net gmean 3.27 frac 1.00)
+  1B  T: PASS (gmean 1.85, frac 1.00)   M: PASS (peak gmean 2.81 frac 1.00; net gmean 3.57 frac 1.00)
+  1H  T: PASS (gmean 1.84, frac 1.00)   M: PASS (peak gmean 2.81 frac 1.00; net gmean 3.57 frac 1.00)
+
+CF-4c grid growth >2x during the SCF (max nodes / first-iterate nodes from v3_logs; 'S' = log truncated, flagged by stored ratio >2): belike Z4 0.0001 (3.4x), belike Z10 0.0001 (3.7x), belike Z80 1e-05 (3.1x), hgh Z80 0.0001 (3.2x), hgh Z80 1e-05 (3.3x), lih Z3 1e-05 (2.0x)
+  CF-4c log truncated or missing (growth unknown): helike Z2 0.0001, helike Z10 0.0001, helike Z18 0.0001, helike Z54 0.0001, helike Z80 0.0001, hlike Z1 0.0001, hlike Z10 0.0001, hlike Z18 0.0001, hlike Z36 0.0001, hlike Z54 0.0001, hlike Z80 0.0001, lih Z3 0.0001
+Ratio gmeans per precision / system, without the CF-4c grid-growth cells in brackets [..] (T | M | S):
+  2q  prec 1e-05   n= 3  T  3.60 M  2.96 S  1.40   [n= 0  T   nan M   nan S   nan]
+  2q  prec 0.0001  n=18  T  1.23 M  2.89 S  0.83   [n=15  T  1.10 M  2.86 S  0.79]
+  2q  sys belike   n= 5  T  2.68 M  3.53 S  0.76   [n= 2  T  3.36 M  3.72 S  0.75]
+  2q  sys helike   n= 6  T  0.90 M  2.90 S  0.75   [n= 6  T  0.90 M  2.90 S  0.75]
+  2q  sys hgh      n= 2  T  5.56 M  3.55 S  2.24   [n= 0  T   nan M   nan S   nan]
+  2q  sys hlike    n= 6  T  0.90 M  2.84 S  0.76   [n= 6  T  0.90 M  2.84 S  0.76]
+  2q  sys lih      n= 2  T  1.28 M  1.53 S  1.53   [n= 1  T  1.32 M  1.64 S  1.53]
+  1B  prec 1e-05   n= 3  T  4.60 M  2.90 S  1.59   [n= 0  T   nan M   nan S   nan]
+  1B  prec 0.0001  n=18  T  1.59 M  2.80 S  0.85   [n=15  T  1.42 M  2.79 S  0.81]
+  1B  sys belike   n= 5  T  3.32 M  3.31 S  0.80   [n= 2  T  4.03 M  3.31 S  0.75]
+  1B  sys helike   n= 6  T  1.17 M  2.91 S  0.76   [n= 6  T  1.17 M  2.91 S  0.76]
+  1B  sys hgh      n= 2  T  7.21 M  3.36 S  2.43   [n= 0  T   nan M   nan S   nan]
+  1B  sys hlike    n= 6  T  1.17 M  2.78 S  0.77   [n= 6  T  1.17 M  2.78 S  0.77]
+  1B  sys lih      n= 2  T  1.76 M  1.46 S  1.73   [n= 1  T  1.78 M  1.57 S  1.78]
+  1H  prec 1e-05   n= 3  T  4.63 M  2.89 S  1.59   [n= 0  T   nan M   nan S   nan]
+  1H  prec 0.0001  n=18  T  1.58 M  2.80 S  0.85   [n=15  T  1.41 M  2.79 S  0.81]
+  1H  sys belike   n= 5  T  3.32 M  3.30 S  0.80   [n= 2  T  4.03 M  3.29 S  0.75]
+  1H  sys helike   n= 6  T  1.15 M  2.91 S  0.76   [n= 6  T  1.15 M  2.91 S  0.76]
+  1H  sys hgh      n= 2  T  7.12 M  3.33 S  2.43   [n= 0  T   nan M   nan S   nan]
+  1H  sys hlike    n= 6  T  1.17 M  2.78 S  0.77   [n= 6  T  1.17 M  2.78 S  0.77]
+  1H  sys lih      n= 2  T  1.76 M  1.48 S  1.73   [n= 1  T  1.77 M  1.59 S  1.78]
+Headline rule without the CF-4c grid-growth cells (PRELIMINARY):
+  2q  n=15  T fail (gmean 1.10 frac 0.20)   M PASS (gmean 2.86 frac 1.00)   Mn PASS (gmean 3.25 frac 1.00)
+  1B  n=15  T PASS (gmean 1.42 frac 1.00)   M PASS (gmean 2.79 frac 1.00)   Mn PASS (gmean 3.59 frac 1.00)
+  1H  n=15  T PASS (gmean 1.41 frac 1.00)   M PASS (gmean 2.79 frac 1.00)   Mn PASS (gmean 3.59 frac 1.00)
+
+(4b) precision scans (all clean ok rows, repeat 1, real c; P0 gives 1e-4): slope = d log10(y) / d log10(1/prec), least squares
+system    Z type   | wall_s 1e-3/1e-4/1e-5    | rss_peak_mb              | stored_kb                | slopes T/M/S
+belike    4 1B     | -/141/330                | -/2401/3041              | -/184320/266240          |  0.37  0.10  0.16
+belike    4 1H     | -/141/319                | -/2409/3044              | -/184320/266240          |  0.36  0.10  0.16
+belike   10 CF-4c  | 233/459/964              | 6644/6547/5702           | 425984/204800/253952     |  0.31 -0.03 -0.11
+belike   10 2q     | 131/267/570              | 2010/2386/2881           | 208896/266240/331776     |  0.32  0.08  0.10
+belike   10 1B     | 104/210/458              | 2155/2459/3254           | 217088/266240/348160     |  0.32  0.09  0.10
+belike   10 1H     | 104/211/457              | 2158/2453/3263           | 217088/266240/348160     |  0.32  0.09  0.10
+belike   36 CF-4c  | 215/1024/2016            | 5175/8886/10884          | 229376/270336/315392     |  0.49  0.16  0.07
+belike   36 2q     | 138/324/695              | 2128/2446/3204           | 299008/356352/421888     |  0.35  0.09  0.07
+belike   36 1B     | 126/268/564              | 2278/2708/3498           | 315392/364544/413696     |  0.33  0.09  0.06
+belike   36 1H     | 127/269/576              | 2280/2694/3545           | 315392/364544/413696     |  0.33  0.10  0.06
+belike   80 CF-4c  | 518/1188/2884            | 6021/9742/20346          | 278528/327680/425984     |  0.37  0.26  0.09
+belike   80 2q     | -/334/718                | -/2557/4187              | -/438272/552960          |  0.33  0.21  0.10
+belike   80 1B     | 153/280/583              | 2391/2926/4322           | 380928/430080/479232     |  0.29  0.13  0.05
+belike   80 1H     | 152/280/582              | 2394/2966/4350           | 380928/430080/479232     |  0.29  0.13  0.05
+helike    2 CF-4c  | 34/57/126                | 2227/3416/4019           | 75776/71680/96256        |  0.28  0.13  0.05
+helike    2 2q     | 24/63/140                | 1105/1231/1690           | 59392/92160/124928       |  0.39  0.09  0.16
+helike    2 1B     | 17/46/105                | 1116/1213/1724           | 51200/83968/116736       |  0.39  0.09  0.18
+helike    2 1H     | 16/47/105                | 1117/1212/1723           | 51200/83968/116736       |  0.40  0.09  0.18
+helike   10 CF-4c  | 42/90/1133               | 3342/4062/9633           | 83968/108544/464896      |  0.72  0.23  0.37
+helike   10 2q     | 45/99/201                | 1129/1364/1773           | 108544/141312/174080     |  0.33  0.10  0.10
+helike   10 1B     | 30/75/157                | 1074/1377/1878           | 116736/149504/182272     |  0.36  0.12  0.10
+helike   10 1H     | 30/76/159                | 1074/1377/1871           | 116736/149504/182272     |  0.36  0.12  0.10
+helike   18 CF-4c  | 39/91/624                | 3462/3795/13177          | 100352/120832/145408     |  0.60  0.29  0.08
+helike   18 2q     | 43/101/217               | 1142/1401/1908           | 133120/157696/190464     |  0.35  0.11  0.08
+helike   18 1B     | 32/78/170                | 1092/1365/1953           | 133120/165888/198656     |  0.36  0.13  0.09
+helike   18 1H     | 31/79/170                | 1092/1366/1954           | 133120/165888/198656     |  0.37  0.13  0.09
+helike   36 CF-4c  | 48/98/373                | 3609/4204/12232          | 120832/137216/165888     |  0.45  0.27  0.07
+helike   36 2q     | 53/109/222               | 1177/1486/2015           | 157696/182272/223232     |  0.31  0.12  0.08
+helike   36 1B     | 38/86/175                | 1144/1533/1922           | 165888/182272/215040     |  0.33  0.11  0.06
+helike   36 1H     | 38/86/177                | 1144/1532/1924           | 165888/182272/215040     |  0.33  0.11  0.06
+helike   54 CF-4c  | 53/98/2990               | 4052/4379/12972          | 133120/149504/628736     |  0.87  0.25  0.34
+helike   54 2q     | 59/108/237               | 1217/1457/2457           | 174080/206848/239616     |  0.30  0.15  0.07
+helike   54 1B     | 52/86/184                | 1147/1470/2094           | 182272/198656/231424     |  0.27  0.13  0.05
+helike   54 1H     | 52/86/183                | 1147/1471/2095           | 182272/198656/231424     |  0.27  0.13  0.05
+helike   80 CF-4c  | 62/111/233               | 3820/4809/5474           | 141312/165888/247808     |  0.29  0.08  0.12
+helike   80 2q     | 68/123/250               | 1231/1524/2626           | 190464/223232/313344     |  0.28  0.16  0.11
+helike   80 1B     | 52/99/196                | 1203/1485/2410           | 198656/215040/247808     |  0.29  0.15  0.05
+helike   80 1H     | 52/103/196               | 1203/1486/2413           | 198656/215040/247808     |  0.29  0.15  0.05
+hgh      80 CF-4c  | -/1129/6495              | -/8714/16274             | -/942080/1294336         |  0.76  0.27  0.14
+hgh      80 2q     | -/337/704                | -/2578/4356              | -/438272/552960          |  0.32  0.23  0.10
+hgh      80 1B     | -/246/573                | -/2913/4305              | -/430080/479232          |  0.37  0.17  0.05
+hgh      80 1H     | -/257/564                | -/2944/4339              | -/430080/479232          |  0.34  0.17  0.05
+hlike     1 CF-4c  | 19/33/84                 | 1991/3361/3599           | 34816/59392/83968        |  0.32  0.13  0.19
+hlike     1 2q     | 21/35/96                 | 1031/1169/1464           | 43008/75776/108544       |  0.34  0.08  0.20
+hlike     1 1B     | 14/25/74                 | 1026/1122/1558           | 34816/67584/100352       |  0.36  0.09  0.23
+hlike     1 1H     | 14/23/74                 | 1025/1123/1559           | 34816/67584/100352       |  0.36  0.09  0.23
+hlike    10 CF-4c  | 30/49/108                | 3334/3459/3991           | 83968/108544/133120      |  0.28  0.04  0.10
+hlike    10 2q     | 35/55/126                | 1088/1260/1666           | 108544/141312/174080     |  0.28  0.09  0.10
+hlike    10 1B     | 26/41/98                 | 1039/1296/1804           | 116736/149504/182272     |  0.29  0.12  0.10
+hlike    10 1H     | 25/43/98                 | 1038/1294/1805           | 116736/149504/182272     |  0.30  0.12  0.10
+hlike    18 CF-4c  | 33/52/684                | 3429/3512/12216          | 100352/120832/145408     |  0.66  0.28  0.08
+hlike    18 2q     | 39/59/135                | 1089/1322/1746           | 133120/157696/190464     |  0.27  0.10  0.08
+hlike    18 1B     | 28/46/104                | 1091/1337/1867           | 133120/165888/198656     |  0.28  0.12  0.09
+hlike    18 1H     | 29/45/105                | 1091/1336/1867           | 133120/165888/198656     |  0.28  0.12  0.09
+hlike    36 CF-4c  | 30/59/141                | 3367/3764/4869           | 120832/137216/165888     |  0.34  0.08  0.07
+hlike    36 2q     | 36/68/158                | 1130/1406/1847           | 157696/182272/223232     |  0.32  0.11  0.08
+hlike    36 1B     | 25/53/122                | 1108/1492/1826           | 165888/182272/215040     |  0.35  0.11  0.06
+hlike    36 1H     | 24/53/121                | 1108/1493/1823           | 165888/182272/215040     |  0.35  0.11  0.06
+hlike    54 CF-4c  | 32/70/2205               | 3325/4057/13587          | 133120/149504/632832     |  0.92  0.31  0.34
+hlike    54 2q     | 40/73/165                | 1143/1396/2003           | 174080/206848/239616     |  0.31  0.12  0.07
+hlike    54 1B     | 29/62/125                | 1119/1464/1996           | 182272/198656/231424     |  0.32  0.13  0.05
+hlike    54 1H     | 27/62/126                | 1119/1463/1980           | 182272/198656/231424     |  0.34  0.12  0.05
+hlike    80 CF-4c  | 48/92/177                | 3540/4540/5201           | 149504/165888/247808     |  0.29  0.08  0.11
+hlike    80 2q     | 66/110/225               | 1152/1421/2296           | 198656/223232/313344     |  0.27  0.15  0.10
+hlike    80 1B     | 55/82/152                | 1168/1443/2283           | 198656/215040/247808     |  0.22  0.15  0.05
+hlike    80 1H     | 56/83/152                | 1168/1443/2281           | 198656/215040/247808     |  0.22  0.15  0.05
+lih       3 CF-4c  | 233/425/1022             | 3950/5517/6634           | 180224/313344/475136     |  0.32  0.11  0.21
+lih       3 2q     | 168/323/815              | 2462/3362/4621           | 143360/204800/311296     |  0.34  0.14  0.17
+lih       3 1B     | 124/239/590              | 2519/3524/4845           | 126976/176128/282624     |  0.34  0.14  0.17
+lih       3 1H     | 125/240/587              | 2542/3465/4840           | 126976/176128/282624     |  0.34  0.14  0.17
+Median slope per type over full 3-point scans (T / M / S):
+  CF-4c  n=16   0.37  0.16  0.10
+  2q     n=15   0.32  0.11  0.10
+  1B     n=16   0.33  0.12  0.09
+  1H     n=16   0.33  0.12  0.09
+
+H-like energy error vs radial Dirac reference (results/reference.csv): |E-Eref|/(prec|Eref|) at 1e-3/1e-4/1e-5, signed E-Eref (Ha) at 1e-5, order = d log|err| / d log prec
+  Z= 1 CF-4c  17.72/2.59/1.47       dE(1e-5) -7.364e-06  order  1.54
+  Z= 1 2q     17.72/2.59/1.47       dE(1e-5) -7.364e-06  order  1.54
+  Z= 1 1B     17.72/2.59/1.47       dE(1e-5) -7.364e-06  order  1.54
+  Z= 1 1H     17.72/2.59/1.47       dE(1e-5) -7.364e-06  order  1.54
+  Z=10 CF-4c  4.30/1.20/0.10        dE(1e-5) +5.046e-05  order  1.81
+  Z=10 2q     4.30/1.20/0.10        dE(1e-5) +5.199e-05  order  1.81
+  Z=10 1B     4.23/1.15/0.11        dE(1e-5) +5.305e-05  order  1.80
+  Z=10 1H     4.23/1.15/0.11        dE(1e-5) +5.305e-05  order  1.80
+  Z=18 CF-4c  3.52/0.61/0.22        dE(1e-5) -3.586e-04  order  1.60
+  Z=18 2q     3.53/0.61/0.21        dE(1e-5) -3.459e-04  order  1.61
+  Z=18 1B     3.36/0.48/0.22        dE(1e-5) -3.508e-04  order  1.60
+  Z=18 1H     3.36/0.48/0.22        dE(1e-5) -3.508e-04  order  1.60
+  Z=36 CF-4c  0.51/1.25/4.53        dE(1e-5) +2.990e-02  order  0.52
+  Z=36 2q     0.50/1.25/4.56        dE(1e-5) +3.009e-02  order  0.52
+  Z=36 1B     0.47/0.72/4.63        dE(1e-5) +3.051e-02  order  0.51
+  Z=36 1H     0.47/0.72/4.63        dE(1e-5) +3.051e-02  order  0.51
+  Z=54 CF-4c  0.25/0.44/12.32       dE(1e-5) +1.872e-01  order  0.16
+  Z=54 2q     0.23/0.45/12.30       dE(1e-5) +1.868e-01  order  0.14
+  Z=54 1B     0.26/0.99/12.47       dE(1e-5) +1.895e-01  order  0.16
+  Z=54 1H     0.26/0.99/12.47       dE(1e-5) +1.895e-01  order  0.16
+  Z=80 CF-4c  0.04/10.33/10.00      dE(1e-5) +3.532e-01  order -0.21
+  Z=80 2q     0.09/10.45/10.24      dE(1e-5) +3.615e-01  order -0.02
+  Z=80 1B     0.32/10.23/10.58      dE(1e-5) +3.734e-01  order  0.24
+  Z=80 1H     0.32/10.23/10.58      dE(1e-5) +3.734e-01  order  0.24
+
+(5) anomalies
+  hgh CF-4c Z80 1e-05: log has 6 ITER lines for 20 iterations (truncated log; CSV row is fine)
+  hlike CF-4c Z1 0.0001: log has 1 ITER lines for 11 iterations (truncated log; CSV row is fine)
+  hlike 2q Z1 0.0001: log has 0 ITER lines for 11 iterations (truncated log; CSV row is fine)
+  hlike 1B Z1 0.0001: log has 0 ITER lines for 11 iterations (truncated log; CSV row is fine)
+  hlike 1H Z1 0.0001: log has 1 ITER lines for 11 iterations (truncated log; CSV row is fine)
+  hlike CF-4c Z10 0.0001: log has 0 ITER lines for 11 iterations (truncated log; CSV row is fine)
+  hlike 2q Z10 0.0001: log has 1 ITER lines for 11 iterations (truncated log; CSV row is fine)
+  hlike 1H Z10 0.0001: log has 0 ITER lines for 11 iterations (truncated log; CSV row is fine)
+  hlike CF-4c Z18 0.0001: log has 1 ITER lines for 11 iterations (truncated log; CSV row is fine)
+  hlike 2q Z18 0.0001: log has 1 ITER lines for 11 iterations (truncated log; CSV row is fine)
+  hlike CF-4c Z36 0.0001: log has 1 ITER lines for 11 iterations (truncated log; CSV row is fine)
+  hlike CF-4c Z54 0.0001: log has 1 ITER lines for 12 iterations (truncated log; CSV row is fine)
+  hlike CF-4c Z80 0.0001: log has 1 ITER lines for 14 iterations (truncated log; CSV row is fine)
+  helike CF-4c Z2 0.0001: log has 1 ITER lines for 14 iterations (truncated log; CSV row is fine)
+  helike 2q Z2 0.0001: log has 1 ITER lines for 14 iterations (truncated log; CSV row is fine)
+  helike 1H Z2 0.0001: log has 1 ITER lines for 14 iterations (truncated log; CSV row is fine)
+  helike CF-4c Z10 0.0001: log has 1 ITER lines for 16 iterations (truncated log; CSV row is fine)
+  helike CF-4c Z18 0.0001: log has 1 ITER lines for 15 iterations (truncated log; CSV row is fine)
+  helike CF-4c Z54 0.0001: log has 1 ITER lines for 14 iterations (truncated log; CSV row is fine)
+  helike CF-4c Z80 0.0001: log has 1 ITER lines for 15 iterations (truncated log; CSV row is fine)
+  lih CF-4c Z3 0.0001: log has 1 ITER lines for 27 iterations (truncated log; CSV row is fine)
+  lih 1B Z3 0.0001: log has 1 ITER lines for 27 iterations (truncated log; CSV row is fine)
+
+Builds/hashes in P0: [('a735501-dirty', '7314c377')]

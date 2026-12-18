@@ -1,0 +1,93 @@
+# jobs_e123.txt: referee measurements E1 (per-component nodes), E3 (Poisson formation vs solve) and E2-lite (whole-orbital-norm control of 4c).
+# One run per line:  PRIO system type Z prec repeat [ENV=VAL ...]   (same format as jobs_v3.txt; runner: run_e123.sh; MAXPRIO=P2 runs P0..P2)
+# Every run writes the probe trace results/e123_trace/<key>.csv (E123_TRACE) and one row into results/e123.csv. E2_WHOLE_NORM=2 marks the E2 control (4c only).
+# Estimated wall = v3 median of the same cell and type (4 threads); the sum per priority is in E123_README.md. Chosen cells: see the comment above each block.
+# Estimated wall: P0 0.2 h, P1 1.2 h, P2 2.9 h, P3 1.2 h (P0..P3 = 5.5 h), P4 4.6 h (optional, heavy 4c-only growth cells); everything 10.0 h. 63 runs.
+# E1 non-growth control (referee H-like MW3: 4c total = 4x the 1H count)
+P0 hlike CF-4c 1 1e-3 1
+P0 hlike 2q 1 1e-3 1
+P0 hlike 1H 1 1e-3 1
+# E1+E3 growth cell Ne6+ MW3, cheapest four-electron cell
+P0 belike CF-4c 10 1e-3 1
+P0 belike 2q 10 1e-3 1
+P0 belike 1H 10 1e-3 1
+# E2 non-growth cell
+P0 hlike CF-4c 1 1e-3 1 E2_WHOLE_NORM=2
+# E2 growth cell
+P0 belike CF-4c 10 1e-3 1 E2_WHOLE_NORM=2
+# E3 key cell Kr32+ MW4 (Poisson 704 s vs 68 s), repeat 1
+P1 belike CF-4c 36 1e-4 1
+P1 belike 2q 36 1e-4 1
+P1 belike 1H 36 1e-4 1
+# E1+E3 growth cell Be MW4
+P1 belike CF-4c 4 1e-4 1
+P1 belike 2q 4 1e-4 1
+P1 belike 1H 4 1e-4 1
+# E1+E3 growth cell Ne6+ MW4
+P1 belike CF-4c 10 1e-4 1
+P1 belike 2q 10 1e-4 1
+P1 belike 1H 10 1e-4 1
+# E2 four-electron non-growth cell, with E3 split
+P1 belike CF-4c 36 1e-4 1 E2_WHOLE_NORM=2
+# E1 one-electron growth cell Ar17+ MW5 (cleanest: no exchange)
+P2 hlike CF-4c 18 1e-5 1
+P2 hlike 2q 18 1e-5 1
+P2 hlike 1H 18 1e-5 1
+# E1 non-growth but exactly 4x the 1H count (Hg79+ MW5)
+P2 hlike CF-4c 80 1e-5 1
+P2 hlike 2q 80 1e-5 1
+P2 hlike 1H 80 1e-5 1
+# E1 non-growth but exactly 4x the 1H count (Hg78+ MW5)
+P2 helike CF-4c 80 1e-5 1
+P2 helike 2q 80 1e-5 1
+P2 helike 1H 80 1e-5 1
+# E1 He MW3 (more than 5x the 1H count)
+P2 helike CF-4c 2 1e-3 1
+P2 helike 2q 2 1e-3 1
+P2 helike 1H 2 1e-3 1
+# E1 growth cell Ne8+ MW5
+P2 helike CF-4c 10 1e-5 1
+P2 helike 2q 10 1e-5 1
+P2 helike 1H 10 1e-5 1
+# E1 growth cell Ar16+ MW5
+P2 helike CF-4c 18 1e-5 1
+P2 helike 2q 18 1e-5 1
+P2 helike 1H 18 1e-5 1
+# E1 growth cell Kr34+ MW5
+P2 helike CF-4c 36 1e-5 1
+P2 helike 2q 36 1e-5 1
+P2 helike 1H 36 1e-5 1
+# E1 growth cell HgH77+ MW4
+P2 hgh CF-4c 80 1e-4 1
+P2 hgh 2q 80 1e-4 1
+P2 hgh 1H 80 1e-4 1
+# E1 growth cell LiH MW5 (about 2x, and 2x even without growth)
+P2 lih CF-4c 3 1e-5 1
+P2 lih 2q 3 1e-5 1
+P2 lih 1H 3 1e-5 1
+# E2 growth cell, one electron
+P2 hlike CF-4c 18 1e-5 1 E2_WHOLE_NORM=2
+# E3 key cell, repeats 2 and 3 (timing split)
+P3 belike CF-4c 36 1e-4 2
+P3 belike 2q 36 1e-4 2
+P3 belike 1H 36 1e-4 2
+P3 belike CF-4c 36 1e-4 3
+P3 belike 2q 36 1e-4 3
+P3 belike 1H 36 1e-4 3
+# E3 cheap four-electron cell, repeats 2 and 3 (timing split)
+P3 belike CF-4c 10 1e-3 2
+P3 belike 2q 10 1e-3 2
+P3 belike 1H 10 1e-3 2
+P3 belike CF-4c 10 1e-3 3
+P3 belike 2q 10 1e-3 3
+P3 belike 1H 10 1e-3 3
+# E1 heavy growth cell, 4c only
+P4 hlike CF-4c 54 1e-5 1
+# E1 heavy growth cell, 4c only
+P4 belike CF-4c 36 1e-5 1
+# E1 heavy growth cell, 4c only
+P4 helike CF-4c 54 1e-5 1
+# E1 heavy growth cell, 4c only
+P4 belike CF-4c 80 1e-5 1
+# E1 heaviest growth cell HgH77+ MW5, 4c only (about 1.8 h)
+P4 hgh CF-4c 80 1e-5 1

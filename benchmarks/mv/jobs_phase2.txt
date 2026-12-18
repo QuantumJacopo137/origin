@@ -1,0 +1,13 @@
+# phase 2: precision 1e-4
+hlike 4c,2q,1bq 1 1e-4
+helike 4c,2q,1bq 2 1e-4
+hlike 4c,2q,1bq 10 1e-4
+helike 4c,2q,1bq 10 1e-4
+hlike 4c,2q,1bq 18 1e-4
+helike 4c,2q,1bq 18 1e-4
+hlike 4c,2q,1bq 36 1e-4
+helike 4c,2q,1bq 36 1e-4
+hlike 4c,2q,1bq 54 1e-4
+helike 4c,2q,1bq 54 1e-4
+hlike 4c,2q,1bq 80 1e-4
+helike 4c,2q,1bq 80 1e-4

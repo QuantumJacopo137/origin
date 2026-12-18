@@ -1,0 +1,7 @@
+# phase 3: precision 1e-5, light nuclei first
+hlike 4c,2q,1bq 1 1e-5
+helike 4c,2q,1bq 2 1e-5
+hlike 4c,2q,1bq 10 1e-5
+helike 4c,2q,1bq 10 1e-5
+hlike 4c,2q,1bq 18 1e-5
+helike 4c,2q,1bq 18 1e-5

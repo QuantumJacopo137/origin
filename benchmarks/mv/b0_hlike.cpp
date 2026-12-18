@@ -27,7 +27,7 @@
 // Four ComplexDouble trees per orbital (Dirac ordering: L-up, L-down, S-up, S-down).
 // Build: see benchmarks/mv/build.sh. Run through tools/run_capped.sh.
 
-#include "SpinorOps.h"
+#include "StartGuess.h"
 
 #include "trees/FunctionTree.h"
 #include "trees/FunctionTreeVector.h"
@@ -128,6 +128,7 @@ static void apply_h0_plus(double prec, Spinor &out, Spinor &in, std::array<Spino
 }
 
 int main(int argc, char **argv) {
+    bench::init_logging();
     const double Z = (argc > 1) ? std::atof(argv[1]) : 1.0;
     const double prec = (argc > 2) ? std::atof(argv[2]) : 1.0e-4;
     const int k = (argc > 3) ? std::atoi(argv[3]) : 7;
@@ -203,6 +204,6 @@ int main(int argc, char **argv) {
     double ref = bench::dirac_1s_shifted(Z, c);
     std::printf("RESULT Z=%g prec=%g k=%d  eps=%.10f  analytic=%.10f  err=%.2e  err/prec=%.2f  nodes=%d  sizeKB=%ld\n", Z, prec, k, eps, ref, std::abs(eps - ref), std::abs(eps - ref) / prec, nodes(phi), sizeKB(phi));
     for (auto &kv : stats) std::printf("STAGE %-10s %8.3f s\n", kv.first.c_str(), kv.second.seconds);
-    bench::write_row("hlike", "4c", Z, prec, k, iters, eps, 0.0, nodes(phi), (long)sizeKB(phi), conv ? "ok" : "fail", conv ? "" : "maxit");
+    bench::write_row_4t("hlike", "b0_hlike", Z, prec, k, iters, eps, eps, nodes(phi), (long)sizeKB(phi), conv ? "ok" : "fail", conv ? "" : "maxit");
     return 0;
 }

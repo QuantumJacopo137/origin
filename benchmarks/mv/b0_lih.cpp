@@ -27,7 +27,7 @@
 // Four ComplexDouble trees per orbital (Dirac ordering: L-up, L-down, S-up, S-down).
 // Build: see benchmarks/mv/build.sh. Run through tools/run_capped.sh.
 
-#include "SpinorOps.h"
+#include "StartGuess.h"
 
 #include "trees/FunctionTree.h"
 #include "trees/FunctionTreeVector.h"
@@ -200,6 +200,7 @@ static inline double nucg(double Z, double r) { const double rms = 2.444 * 1.889
 static inline double lih_pot(const mrcpp::Coord<3> &r) { return nucg(3.0, rLi(r)) + nucg(1.0, rH(r)); }
 
 int main(int argc, char **argv) {
+    bench::init_logging();
     const double Z = (argc > 1) ? std::atof(argv[1]) : 4.0;
     const double prec = (argc > 2) ? std::atof(argv[2]) : 1.0e-3;
     const int k = (argc > 3) ? std::atoi(argv[3]) : 7;
@@ -372,6 +373,6 @@ int main(int argc, char **argv) {
     }
     std::printf("RESULT 4c-LiH Z=%g prec=%g k=%d  eps1s=%.8f eps2s=%.8f Etot(shifted)=%.8f  nodes=%d  sizeKB=%ld  cpu=%.1f s  peakRSS=%.0f MB  %s\n", Z, prec, k, eps[0], eps[1], etot, nn, sz, cpu_now() - cpu_total0, peak_mb(), conv ? "converged" : "NOT converged");
     for (auto &kv : stats) std::printf("STAGE %-14s %8.3f s\n", kv.first.c_str(), kv.second.seconds);
-    bench::write_row("lih", "4c", Z, prec, k, iters, eps[0], etot, nn, sz, conv ? "ok" : "fail", conv ? "" : "maxit");
+    bench::write_row_4t("lih", "b0_lih", Z, prec, k, iters, eps[0], etot, nn, sz, conv ? "ok" : "fail", conv ? "" : "maxit");
     return 0;
 }

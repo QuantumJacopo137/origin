@@ -1,14 +1,20 @@
-// Be-like (and He-like) Dirac-Coulomb Hartree-Fock on ONE FunctionTree<3, Biquaternion> per Kramers pair, optimised pieces ("1H").
-// Closed shell, N representatives U_a (NPAIR, default 2: 1s^2 2s^2); the partner T U_a is never stored.
-// Built only from src/mv: perm_add (lazy permutations), dot_density, pair_density, module_product, hdot/Lowdin/canonicalize.
+// Dirac-Coulomb Hartree-Fock on ONE FunctionTree<3, Biquaternion> per Kramers pair, optimised pieces ("1H", and "1B" with PACKING=biquat). v3 recipe.
+// Closed shell, N representatives U_a (SYSTEM sets N); the partner T U_a is never stored.
+// Built only from src/mv: perm_add (lazy permutations), dot_density, pair_density, module_product, apply_dirac (fused, default), hdot/Lowdin/canonicalize.
 //   S_i = (V + 2 sum_b C[n_b] - C[n_i]) U_i - sum_{b != i} U_b (x) C[k(U_b, U_i)]       (theory_hestenes.md section 6)
-// SYSTEM=hgh: HgH with 4 electrons (Z is the metal charge, normally 80) with the H nucleus at z = 3.337 bohr; Be-like start guess on the metal.
-// SAVE_TREES=<dir> writes the final representatives (Biquaternion trees) as <dir>/<system>_U<a>.tree (FunctionTree::saveTree).
-// Usage: b_mv2_belike Z prec k maxit        env: NPAIR=1|2|3  ROT_TEST=<iteration>  FUSED=1 (fused Dirac operator)  STAGE_LOG=1
-//   PACKING=biquat: biquaternion packing (physical i = central I, "1B"/"1Bf" in the result rows) instead of the default Hestenes packing ("1H"/"1Hf");
-//   the start guess is projected on the large column, X -> (X + beta X)/2 (the scalar guess is a large small component in that packing).
+// SYSTEM = hlike | helike | belike | lih | hgh | hgh1e (StartGuess.h; legacy: NPAIR=1 with SYSTEM unset gives He-like). Same nuclear model, start guess
+// (embedded with Pk::pack), Loewdin step and convergence test (BenchCommon.h) as b4c_cf.cpp and b_qq_gen.cpp.
+// SAVE_PACKED=<dir> (packed covariants Pi, plotting only) and SAVE_TREES=<dir> (spinor representatives) write trees and a JSON sidecar for CONVERGED runs only, see save_outputs().
+// Usage: b_mv2_belike Z prec k maxit        env: SYSTEM  RESULT_CSV  REPEAT  CLIGHT  FUSED=0 (unfused reference Dirac operator, default 1)  ROT_TEST=<iteration>  STAGE_LOG=1
+//   PACKING=biquat: biquaternion packing (physical i = central I, type "1B") instead of the default Hestenes packing ("1H").
 #include "HestenesCommon.h"
 
+#include "BenchCommon.h"
+#include "E123Trace.h"
+#include "Sidecar.h"
+#include "StartGuess.h"
+
+#include "mv/KramersGauge.h"
 #include "mv/biquat.h"
 
 #include <algorithm>
@@ -16,34 +22,87 @@
 #include <random>
 #include <string>
 #include <type_traits>
+#include <unistd.h>
 
 using namespace hbench;
 
-// LiH: Li (Z=3) at the origin, H (Z=1) at z = 3.015 bohr, finite Gaussian nuclei (same potential as b_mv_lih.cpp). Total E = shifted electronic E + 3/3.015.
-static inline double rLi(const Coord<3> &r) { return std::sqrt(r[0] * r[0] + r[1] * r[1] + r[2] * r[2]); }
-static double g_zH = 3.015; // position of the H nucleus on the z axis (3.337 for SYSTEM=hgh)
-static inline double rH(const Coord<3> &r) { return std::sqrt(r[0] * r[0] + r[1] * r[1] + (r[2] - g_zH) * (r[2] - g_zH)); }
-static inline double nucg(double Z, double r) {
-    const double rms = 2.444 * 1.8897261246e-5; // Li-7 rms charge radius, assumed; H from the table
-    const double zeta = (Z > 2.5 && Z < 3.5) ? 1.5 / (rms * rms) : bench::nuclear_zeta(Z);
-    const double sz = std::sqrt(zeta);
-    return (r < 1e-12) ? -Z * 2.0 * sz / std::sqrt(M_PI) : -Z * std::erf(sz * r) / r;
+// Saved output, only for CONVERGED runs and after the timing (the row is written first):
+//   SAVE_PACKED=<dir>: one packed-covariant tree Pi per Kramers pair (covariant_pack of the gauge-fixed representative, built at PACK_PREC, default 0.1 prec): <stem>_P<a>.tree
+//   SAVE_TREES=<dir>:  the representatives as they are (not gauge-fixed; cov_maps fixes the gauge on load): <stem>_U<a>.tree. The Kramers partner is never saved.
+// stem = <system>_Z<Z>_p<prec>_c<c>_<type>. Each directory gets one sidecar <stem>.json (settings, energies, status, gauge, files) and one line per kind in manifest.csv.
+static std::string wf_stem(const bench::System &sys, double prec, double c, const std::string &type) {
+    char buf[256];
+    std::snprintf(buf, sizeof(buf), "%s_Z%g_p%g_c%g_%s", sys.name.c_str(), sys.Z, prec, c, type.c_str());
+    return buf;
+}
+static void write_manifest(const std::string &dir, const std::string &stem, const char *kind, const bench::SaveInfo &I, double size_mb, long nodes) {
+    const std::string path = dir + "/manifest.csv";
+    const bool fresh = (std::FILE *)nullptr == std::fopen(path.c_str(), "r");
+    std::FILE *f = std::fopen(path.c_str(), "a");
+    if (f == nullptr) return;
+    if (fresh) std::fprintf(f, "stem,kind,system,Z,prec,c_light,type,npairs,nodes,size_mb,jz_after,converged,git_hash,run_key\n");
+    std::string jz;
+    for (size_t a = 0; a < I.gauge.size(); a++) jz += (a ? ";" : "") + std::to_string(I.gauge[a].jz_after);
+    const char *rk = std::getenv("RUN_KEY");
+    std::fprintf(f, "%s,%s,%s,%g,%g,%.12g,%s,%d,%ld,%.2f,%s,%d,%s,%s\n", stem.c_str(), kind, I.sys->name.c_str(), I.sys->Z, I.prec, I.c, I.type.c_str(), I.sys->N, nodes, size_mb, jz.c_str(), I.converged ? 1 : 0, BENCH_GIT_HASH, rk != nullptr ? rk : "");
+    std::fflush(f);
+    fsync(fileno(f));
+    std::fclose(f);
+}
+template <class Pk> static void save_outputs(const char *dir_pack, const char *dir_spin, double prec, DerivativeOperator<3> &D, std::vector<std::unique_ptr<Tree>> &U, bench::SaveInfo &I) {
+    const std::string stem = wf_stem(*I.sys, I.prec, I.c, I.type);
+    const double t0 = bench::wall_seconds();
+    if (dir_pack != nullptr) {
+        std::vector<Tree *> ptr;
+        for (auto &u : U) ptr.push_back(u.get());
+        std::vector<std::unique_ptr<Tree>> fixed = mv::fix_kramers_gauge<Pk>(prec, D, ptr, &I.gauge);
+        std::vector<std::string> files;
+        long nodes = 0;
+        double kb = 0.0;
+        for (size_t a = 0; a < fixed.size(); a++) {
+            Tree Pi(fixed[a]->getMRA());
+            mv::covariant_pack<Pk>(I.pack_prec, Pi, *fixed[a]);
+            files.push_back(stem + "_P" + std::to_string(a) + ".tree");
+            Pi.saveTree(std::string(dir_pack) + "/" + files.back());
+            nodes += Pi.getNNodes();
+            kb += Pi.getSizeNodes();
+        }
+        bench::write_sidecar(dir_pack, stem, I, files, {});
+        write_manifest(dir_pack, stem, "pack", I, kb / 1024.0, nodes);
+        std::fprintf(stderr, "saved %zu packed covariant trees to %s/%s_P*.tree\n", files.size(), dir_pack, stem.c_str());
+    }
+    if (dir_spin != nullptr) {
+        std::vector<std::string> files;
+        long nodes = 0;
+        double kb = 0.0;
+        for (size_t a = 0; a < U.size(); a++) {
+            files.push_back(stem + "_U" + std::to_string(a) + ".tree");
+            U[a]->saveTree(std::string(dir_spin) + "/" + files.back());
+            nodes += U[a]->getNNodes();
+            kb += U[a]->getSizeNodes();
+        }
+        bench::write_sidecar(dir_spin, stem, I, {}, files);
+        write_manifest(dir_spin, stem, "spinor", I, kb / 1024.0, nodes);
+        std::fprintf(stderr, "saved %zu representatives to %s/%s_U*.tree\n", files.size(), dir_spin, stem.c_str());
+    }
+    std::printf("PACK_TIME %.2f s\n", bench::wall_seconds() - t0);
+    std::fflush(stdout);
 }
 
 template <class Pk> static int run(int argc, char **argv) {
-    const bool is_hestenes = std::is_same<Pk, hs::HestenesPacking>::value;
     const double Z = (argc > 1) ? std::atof(argv[1]) : 4.0;
     const double prec = (argc > 2) ? std::atof(argv[2]) : 1.0e-3;
     const int k = (argc > 3) ? std::atoi(argv[3]) : 7;
-    const int maxit = (argc > 4) ? std::atoi(argv[4]) : 25;
-    const bool hl = std::getenv("SYSTEM") != nullptr and std::string(std::getenv("SYSTEM")) == "hlike"; // one electron: no electron-electron terms
-    const int N = hl ? 1 : (std::getenv("NPAIR") ? std::atoi(std::getenv("NPAIR")) : 2);
+    const int maxit = (argc > 4) ? std::atoi(argv[4]) : 60;
+    bench::init_logging();
+    const bool legacy_he = std::getenv("SYSTEM") == nullptr and std::getenv("NPAIR") != nullptr and std::atoi(std::getenv("NPAIR")) == 1;
+    const bench::System sys = legacy_he ? bench::make_system("helike", Z) : bench::system_from_env(Z);
+    const bool hl = not sys.ee; // one electron: no electron-electron terms
+    const int N = sys.N;
     const int rot_it = std::getenv("ROT_TEST") ? std::atoi(std::getenv("ROT_TEST")) : -1;
-    const bool lih = std::getenv("SYSTEM") != nullptr and std::string(std::getenv("SYSTEM")) == "lih";
-    const bool hgh = std::getenv("SYSTEM") != nullptr and std::string(std::getenv("SYSTEM")) == "hgh";
-    if (hgh) g_zH = 3.337;
-    const bool fused = std::getenv("FUSED") != nullptr and std::atoi(std::getenv("FUSED")) != 0;
-    const double c = 137.035999084, M = c * c;
+    const bool fused = std::getenv("FUSED") == nullptr or std::atoi(std::getenv("FUSED")) != 0; // v3: the fused Dirac operator is the default
+    const double c = bench::light_speed(), M = c * c;
+    const std::string type = Pk::label;
     Printer::init(0);
 
     BoundingBox<3> box(-4, {-1, -1, -1}, {2, 2, 2});
@@ -54,7 +113,7 @@ template <class Pk> static int run(int argc, char **argv) {
 
     RTree V(mra);
     {
-        AnalyticFunction<3, double> f([Z, prec, lih, hgh](const Coord<3> &r) { return lih ? nucg(3.0, rLi(r)) + nucg(1.0, rH(r)) : hgh ? nucg(Z, rLi(r)) + nucg(1.0, rH(r)) : bench::nuc_potential(Z, prec, std::sqrt(r[0] * r[0] + r[1] * r[1] + r[2] * r[2])); });
+        AnalyticFunction<3, double> f([&sys](const Coord<3> &r) { return bench::nuclear_attraction(sys, r); });
         project<3, double>(prec, V, f);
     }
 
@@ -69,22 +128,12 @@ template <class Pk> static int run(int argc, char **argv) {
         }
     };
 
-    // ---- start: hydrogen-like 1s, 2s (scalar channel only), symmetric Loewdin ----
+    // ---- start: the common analytic guess (StartGuess.h) embedded with the packing, then the symmetric Loewdin step ----
     std::vector<std::unique_ptr<Tree>> U;
     for (int a = 0; a < N; a++) {
         U.push_back(std::make_unique<Tree>(mra));
-        const double zeta = (a == 0) ? (hl ? Z : Z - 0.3) : (Z - 2.05) / (a + 1.0);
-        AnalyticFunction<3, BQ> f([zeta, a, lih](const Coord<3> &r) {
-            const double rr = std::sqrt(r[0] * r[0] + r[1] * r[1] + r[2] * r[2]);
-            if (lih) return BQ(a == 0 ? std::exp(-2.7 * rLi(r)) : std::exp(-0.7 * rLi(r)) + 0.5 * std::exp(-1.0 * rH(r)));
-            return BQ(a == 0 ? std::exp(-zeta * rr) : (1.0 - zeta * rr) * std::exp(-zeta * rr));
-        });
+        AnalyticFunction<3, BQ> f([&sys, a](const Coord<3> &r) { return bench::embed_biquaternion<Pk>(bench::start_guess(sys, a, r)); });
         project<3, BQ>(prec, *U[a], f);
-        if constexpr (not std::is_same<Pk, hs::HestenesPacking>::value) { // large-column projector L: X -> (X + beta X) / 2
-            auto Lx = std::make_unique<Tree>(mra);
-            mv::perm_add<BQ>(prec, *Lx, {{0.5, Pk::id_perm, U[a].get()}, {0.5, Pk::beta_perm, U[a].get()}});
-            U[a] = std::move(Lx);
-        }
     }
     auto ptrs = [](std::vector<std::unique_ptr<Tree>> &v) {
         std::vector<Tree *> p;
@@ -103,16 +152,15 @@ template <class Pk> static int run(int argc, char **argv) {
     { double sm = 0.0; orthonormalise(U, &sm); std::fprintf(stderr, "start: %d pairs, smallest overlap eigenvalue %.3e\n", N, sm); }
 
     std::vector<double> eps(N), eps_old(N, 1e9);
-    for (int a = 0; a < N; a++) eps[a] = lih ? (a == 0 ? -4.5 : -0.3) : -0.5 * Z * Z / ((a + 1.0) * (a + 1.0));
+    for (int a = 0; a < N; a++) eps[a] = bench::start_energy(sys, a);
+    bench::Convergence conv_test(prec);
+    double update = 0.0;
+    bench::mark_setup_done();
     double etot = 0.0, etot_old = 0.0;
     int iters = 0, nn = 0;
     long sz = 0;
     bool conv = false;
-    int ok_cnt = 0;
-    const double cpu_total0 = cpu_now();
     for (int it = 0; it < maxit; it++) {
-        const auto t_it = std::chrono::steady_clock::now();
-        const double cpu0 = cpu_now();
 
         // ---- Coulomb: direct densities (real) and pair densities of the off-diagonal pairs (4 channels, one Poisson each) ----
         std::vector<std::unique_ptr<RTree>> n(N), Cd(N);
@@ -121,17 +169,19 @@ template <class Pk> static int run(int argc, char **argv) {
             Stage st("poisson");
             for (int a = 0; a < N and not hl; a++) {
                 n[a] = std::make_unique<RTree>(mra);
-                mv::dot_density(prec, *n[a], *U[a], *U[a]);
+                { e123::Tm tm("t_form_s"); mv::dot_density(prec, *n[a], *U[a], *U[a]); }
                 Cd[a] = std::make_unique<RTree>(mra);
-                apply(prec, *Cd[a], Pois, *n[a]);
+                { e123::Tm tm("t_solve_s"); apply(prec, *Cd[a], Pois, *n[a]); }
+                if (e123::on()) { e123::note("dens_nodes", a, n[a]->getNNodes()); e123::note("pot_nodes", a, Cd[a]->getNNodes()); }
             }
             for (int a = 0; a < N; a++) {
                 Ck[a].resize(N);
                 for (int b = a + 1; b < N; b++) {
                     QTree pd(mra);
-                    mv::pair_density<Pk>(prec, pd, *U[a], *U[b]);
+                    { e123::Tm tm("t_form_s"); mv::pair_density<Pk>(prec, pd, *U[a], *U[b]); }
                     Ck[a][b] = std::make_unique<QTree>(mra);
-                    apply(prec, *Ck[a][b], Pois, pd);
+                    { e123::Tm tm("t_solve_s"); apply(prec, *Ck[a][b], Pois, pd); }
+                    if (e123::on()) { e123::note("pd_nodes", a * 10 + b, pd.getNNodes()); e123::note("pot_nodes", 10 + a * 10 + b, Ck[a][b]->getNNodes()); }
                 }
             }
         }
@@ -183,6 +233,7 @@ template <class Pk> static int run(int argc, char **argv) {
         }
         const Eigen::MatrixXcd F = mv::expand_blocks(Zm, Wm);
         const double asym = (F - F.adjoint()).cwiseAbs().maxCoeff();
+        if (asym > 1.0e-6 * std::max(1.0, F.cwiseAbs().maxCoeff())) std::fprintf(stderr, "warning: Fock matrix asymmetry %.2e\n", asym);
         const mv::Canonical can = mv::canonicalize(F);
 
         std::vector<std::unique_ptr<Tree>> s;
@@ -237,30 +288,72 @@ template <class Pk> static int run(int argc, char **argv) {
             for (int a = 0; a < N; a++) nw[a] = std::move(rot[a]);
             std::fprintf(stderr, "ROT_TEST: rotated the %d pairs at iteration %d\n", N, it);
         }
+        {   // update norm: residual of the new representatives against the old ones and their Kramers partners (phase and representative independent)
+            double worst = 0.0;
+            for (int i = 0; i < N; i++) {
+                double in = 0.0;
+                for (int j = 0; j < N; j++) {
+                    const mv::ZW r = mv::hdot<Pk>(*U[j], *nw[i]);
+                    in += std::norm(r.z) + std::norm(r.w);
+                }
+                worst = std::max(worst, std::sqrt(std::max(0.0, 1.0 - in)));
+            }
+            update = worst;
+        }
         U = std::move(nw);
 
         nn = 0; sz = 0;
         for (int a = 0; a < N; a++) { nn += U[a]->getNNodes(); sz += static_cast<long>(U[a]->getSizeNodes()); }
         iters = it + 1;
-        const double wall = std::chrono::duration<double>(std::chrono::steady_clock::now() - t_it).count(), cpu = cpu_now() - cpu0;
-        std::printf("it %2d  eps =", it);
-        for (int j = 0; j < N; j++) std::printf(" %.6f", eps[j]);
-        std::printf("  E = %.6f  dE = %.2e  (Fock asym %.1e, min S eig %.2e)  nodes = %d\n", etot, etot - etot_old, asym, smallest, nn);
-        std::printf("ITER %d  wall %.1f s  cpu %.1f s  stored %.0f MB  peakRSS %.0f MB\n", it, wall, cpu, sz / 1024.0, peak_mb());
-        std::fflush(stdout);
-        bool small = std::abs(etot - etot_old) < 0.01 * prec * std::abs(etot);
-        for (int j = 0; j < N; j++) small = small and std::abs(eps[j] - eps_old[j]) < 0.01 * prec * std::abs(eps[j]);
-        ok_cnt = small ? ok_cnt + 1 : 0;
-        if (ok_cnt >= 2 and it > 2) { conv = true; break; }
+        bench::iter_log(it, eps, etot, etot - etot_old, update, nn);
+        if (e123::on()) {   // one tree per representative (the single tree has no separable components)
+            for (int a = 0; a < N; a++) {
+                e123::note("orb_nodes", a * 10, U[a]->getNNodes());
+                e123::note("orb_norm2", a * 10, U[a]->getSquareNorm());
+            }
+            e123::flush(it);
+        }
+        if (conv_test.update(it, eps, etot, not hl, update)) { conv = true; break; }
     }
-    if (const char *sd = std::getenv("SAVE_TREES")) {
-        const std::string tag = lih ? "lih" : (hgh ? "hgh" : "belike");
-        for (int a = 0; a < N; a++) U[a]->saveTree(std::string(sd) + "/" + tag + "_U" + std::to_string(a) + ".tree");
-        std::fprintf(stderr, "saved %d trees to %s (%s)\n", N, sd, tag.c_str());
-    }
-    std::printf("RESULT MV2%s-%s Z=%g prec=%g k=%d N=%d  eps1s=%.8f eps2s=%.8f Etot(shifted)=%.8f  nodes=%d  sizeKB=%ld  cpu=%.1f s  peakRSS=%.0f MB  %s\n", is_hestenes ? "" : "B", lih ? "LiH" : (hgh ? "HgH" : "Be"), Z, prec, k, N, eps[0], N > 1 ? eps[1] : 0.0, etot, nn, sz, cpu_now() - cpu_total0, peak_mb(), conv ? "converged" : "NOT converged");
     for (auto &kv : stage_time) std::printf("STAGE %-14s %8.3f s\n", kv.first.c_str(), kv.second);
-    bench::write_row(lih ? "lih" : hgh ? "hgh" : (hl ? "hlike" : (N == 1 ? "helike" : "belike")), (std::string(Pk::label) + (fused ? "f" : "")).c_str(), Z, prec, k, iters, eps[0], etot, nn, sz, conv ? "ok" : "fail", conv ? "" : "maxit");
+    bench::RunRecord rec;
+    rec.system = sys.name;
+    rec.charge = sys.charge();
+    rec.Z = sys.Z;
+    rec.type = type;
+    rec.driver = "b_mv2_belike";
+    rec.prec = prec;
+    rec.k = k;
+    rec.iters = iters;
+    rec.npairs = N;
+    rec.eps1 = eps[0];
+    rec.eps2 = N > 1 ? eps[1] : 0.0;
+    rec.etot = etot;
+    rec.stored_kb = sz;
+    rec.nodes = nn;
+    rec.max_update_norm = conv_test.lastUpdate();
+    rec.status = conv ? "ok" : "fail";
+    rec.note = conv ? "" : "maxit";
+    bench::write_row_v3(rec);
+    // saved output: converged runs only, after the row (so the timing is not affected)
+    const char *dir_pack = std::getenv("SAVE_PACKED"), *dir_spin = std::getenv("SAVE_TREES");
+    if ((dir_pack != nullptr or dir_spin != nullptr) and not conv) std::fprintf(stderr, "run did not converge: nothing saved\n");
+    if ((dir_pack != nullptr or dir_spin != nullptr) and conv) {
+        bench::SaveInfo I;
+        I.sys = &sys;
+        I.prec = prec;
+        I.pack_prec = std::getenv("PACK_PREC") ? std::atof(std::getenv("PACK_PREC")) : 0.1 * prec;
+        I.c = c;
+        I.etot = etot;
+        I.k = k;
+        I.iters = iters;
+        I.nodes = static_cast<int>(nn);
+        I.type = type;
+        I.status = "ok";
+        I.converged = true;
+        I.eps = eps;
+        save_outputs<Pk>(dir_pack, dir_spin, prec, D, U, I);
+    }
     return 0;
 }
 

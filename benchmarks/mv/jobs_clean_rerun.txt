@@ -1,0 +1,34 @@
+# jobs_clean_rerun.txt: subset of v3 re-run from a clean tagged commit (repeat 1, prec 1e-4, 4 types, 8 cells) to confirm that the headline ratios reproduce.
+# format as jobs_v3.txt; run with the v3 runner after the gate (see E123_README.md).
+P0 hlike CF-4c 1 1e-4 1
+P0 hlike 2q 1 1e-4 1
+P0 hlike 1B 1 1e-4 1
+P0 hlike 1H 1 1e-4 1
+P0 hlike CF-4c 36 1e-4 1
+P0 hlike 2q 36 1e-4 1
+P0 hlike 1B 36 1e-4 1
+P0 hlike 1H 36 1e-4 1
+P0 helike CF-4c 10 1e-4 1
+P0 helike 2q 10 1e-4 1
+P0 helike 1B 10 1e-4 1
+P0 helike 1H 10 1e-4 1
+P0 helike CF-4c 54 1e-4 1
+P0 helike 2q 54 1e-4 1
+P0 helike 1B 54 1e-4 1
+P0 helike 1H 54 1e-4 1
+P0 belike CF-4c 10 1e-4 1
+P0 belike 2q 10 1e-4 1
+P0 belike 1B 10 1e-4 1
+P0 belike 1H 10 1e-4 1
+P0 belike CF-4c 36 1e-4 1
+P0 belike 2q 36 1e-4 1
+P0 belike 1B 36 1e-4 1
+P0 belike 1H 36 1e-4 1
+P0 lih CF-4c 3 1e-4 1
+P0 lih 2q 3 1e-4 1
+P0 lih 1B 3 1e-4 1
+P0 lih 1H 3 1e-4 1
+P0 hgh CF-4c 80 1e-4 1
+P0 hgh 2q 80 1e-4 1
+P0 hgh 1B 80 1e-4 1
+P0 hgh 1H 80 1e-4 1

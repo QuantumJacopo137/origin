@@ -1,0 +1,244 @@
+Review of P4: 8 cells in manifest, 8 with rows; clean rows 32; v3.csv rows 705 -> 700 after dedup; runner placeholder rows ignored (real row kept): 0
+Duplicated keys: hlike 2q Z1 0.0001 r1, hlike 1B Z1 0.0001 r1, hlike CF-4c Z10 0.0001 r1, hlike 1H Z10 0.0001 r1, belike CF-4c Z4 0.001 r1
+
+(1) completeness / status
+  ('hgh', 80, '0.001', 1, 137.035999) 2q: fail
+  ('hgh', 80, '0.001', 2, 137.035999) 2q: fail
+  ('hgh', 80, '0.001', 3, 137.035999) 2q: fail
+
+(2,3) energy and iterations vs CF-4c  |dE|/(prec|E|) (flag >1), d_iters (flag >2)
+system    Z   prec | dE/(prec|E|) 2q 1B 1H              | iters 4c/2q/1B/1H          | flags
+hgh      80  0.001 r2 | - 0.7593 0.7593                    | 16/60/14/14                | 
+hgh      80  0.001 r3 | - 0.7593 0.7593                    | 16/60/14/14                | 
+hgh      80  0.001 r1 | - 0.7593 0.7593                    | 16/60/14/14                | 
+belike   80  1e-05 r3 | 0.0787 0.9905 0.9905               | 21/21/21/21                | 
+belike   80  1e-05 r2 | 0.0787 0.9905 0.9905               | 21/21/21/21                | 
+hlike     1  1e-06 r1 | 0.0000 0.0022 0.0022               | 16/16/16/16                | 
+hlike     1  1e-06 r2 | 0.0000 0.0022 0.0022               | 16/16/16/16                | 
+hlike     1  1e-06 r3 | 0.0000 0.0022 0.0022               | 16/16/16/16                | 
+
+(4) ratios CF-4c/type per cell (T=wall_s, Ti=wall_per_iter, M=rss_peak, Mn=rss_net, S=stored_kb)
+system    Z   prec | T 2q/1B/1H           | Ti 2q/1B/1H          | M 2q/1B/1H           | Mn 2q/1B/1H          | S 2q/1B/1H          
+hgh      80  0.001 r2 | -/1.84/1.84          | -/1.61/1.61          | -/2.53/2.53          | -/3.36/3.36          | -/0.73/0.73         
+hgh      80  0.001 r3 | -/1.85/1.85          | -/1.61/1.62          | -/2.56/2.56          | -/3.40/3.40          | -/0.73/0.73         
+hgh      80  0.001 r1 | -/1.89/1.90          | -/1.65/1.66          | -/2.44/2.46          | -/3.22/3.25          | -/0.73/0.73         
+belike   80  1e-05 r3 | 3.91/4.78/4.79       | 3.91/4.78/4.79       | 4.74/4.61/4.69       | 5.30/5.78/5.91       | 0.77/0.89/0.89      
+belike   80  1e-05 r2 | 3.94/4.81/4.79       | 3.94/4.81/4.79       | 4.70/4.66/4.66       | 5.25/5.85/5.86       | 0.77/0.89/0.89      
+hlike     1  1e-06 r1 | 0.90/1.24/1.24       | 0.90/1.24/1.24       | 2.17/1.92/1.92       | 2.32/2.14/2.14       | 0.77/0.72/0.72      
+hlike     1  1e-06 r2 | 0.92/1.25/1.25       | 0.92/1.25/1.25       | 2.19/1.94/1.94       | 2.36/2.17/2.17       | 0.77/0.72/0.72      
+hlike     1  1e-06 r3 | 0.90/1.23/1.18       | 0.90/1.23/1.18       | 2.19/1.94/1.94       | 2.35/2.17/2.17       | 0.77/0.72/0.72      
+
+Summary per type (gmean | median | min | max | fraction >1 | n)
+  2q    T   gmean  1.629  median  0.917  min  0.898  max  3.942  frac>1 0.40  n=5
+  2q    Ti  gmean  1.629  median  0.917  min  0.898  max  3.942  frac>1 0.40  n=5
+  2q    M   gmean  2.974  median  2.195  min  2.168  max  4.742  frac>1 1.00  n=5
+  2q    Mn  gmean  3.241  median  2.355  min  2.324  max  5.297  frac>1 1.00  n=5
+  2q    S   gmean  0.770  median  0.770  min  0.770  max  0.770  frac>1 0.00  n=5
+        subset prec 1e-06: T gmean 0.906, M gmean 2.185 (n=3)
+        subset prec 1e-05: T gmean 3.924, M gmean 4.722 (n=2)
+  1B    T   gmean  2.023  median  1.844  min  1.228  max  4.811  frac>1 1.00  n=8
+  1B    Ti  gmean  1.924  median  1.614  min  1.228  max  4.811  frac>1 1.00  n=8
+  1B    M   gmean  2.652  median  2.485  min  1.917  max  4.655  frac>1 1.00  n=8
+  1B    Mn  gmean  3.253  median  3.291  min  2.143  max  5.855  frac>1 1.00  n=8
+  1B    S   gmean  0.765  median  0.731  min  0.723  max  0.889  frac>1 0.00  n=8
+        subset prec 1e-06: T gmean 1.239, M gmean 1.932 (n=3)
+        subset prec 1e-05: T gmean 4.797, M gmean 4.635 (n=2)
+        subset prec 0.001: T gmean 1.858, M gmean 2.509 (n=3)
+  1H    T   gmean  2.015  median  1.847  min  1.175  max  4.795  frac>1 1.00  n=8
+  1H    Ti  gmean  1.916  median  1.616  min  1.175  max  4.795  frac>1 1.00  n=8
+  1H    M   gmean  2.660  median  2.493  min  1.917  max  4.691  frac>1 1.00  n=8
+  1H    Mn  gmean  3.266  median  3.307  min  2.143  max  5.905  frac>1 1.00  n=8
+  1H    S   gmean  0.765  median  0.731  min  0.723  max  0.889  frac>1 0.00  n=8
+        subset prec 1e-06: T gmean 1.223, M gmean 1.931 (n=3)
+        subset prec 1e-05: T gmean 4.791, M gmean 4.676 (n=2)
+        subset prec 0.001: T gmean 1.863, M gmean 2.515 (n=3)
+
+Headline rule (plan section 7) on PER-RUN rows of this set (no medians; for medians see (6b)), PRELIMINARY (gmean(2) = gmean(1))
+  2q  T: fail (gmean 1.63, frac 0.40)   M: PASS (peak gmean 2.97 frac 1.00; net gmean 3.24 frac 1.00)
+  1B  T: PASS (gmean 2.02, frac 1.00)   M: PASS (peak gmean 2.65 frac 1.00; net gmean 3.25 frac 1.00)
+  1H  T: PASS (gmean 2.01, frac 1.00)   M: PASS (peak gmean 2.66 frac 1.00; net gmean 3.27 frac 1.00)
+
+CF-4c grid growth >2x during the SCF (max nodes / first-iterate nodes from v3_logs; 'S' = log truncated, flagged by stored ratio >2): belike Z80 1e-05 (3.1x), belike Z80 1e-05 (3.1x)
+  CF-4c log truncated or missing (growth unknown): hlike Z1 1e-06, hlike Z1 1e-06
+Ratio gmeans per precision / system, without the CF-4c grid-growth cells in brackets [..] (T | M | S):
+  2q  prec 1e-06   n= 3  T  0.91 M  2.19 S  0.77   [n= 3  T  0.91 M  2.19 S  0.77]
+  2q  prec 1e-05   n= 2  T  3.92 M  4.72 S  0.77   [n= 0  T   nan M   nan S   nan]
+  2q  sys belike   n= 2  T  3.92 M  4.72 S  0.77   [n= 0  T   nan M   nan S   nan]
+  2q  sys hlike    n= 3  T  0.91 M  2.19 S  0.77   [n= 3  T  0.91 M  2.19 S  0.77]
+  1B  prec 1e-06   n= 3  T  1.24 M  1.93 S  0.72   [n= 3  T  1.24 M  1.93 S  0.72]
+  1B  prec 1e-05   n= 2  T  4.80 M  4.63 S  0.89   [n= 0  T   nan M   nan S   nan]
+  1B  prec 0.001   n= 3  T  1.86 M  2.51 S  0.73   [n= 3  T  1.86 M  2.51 S  0.73]
+  1B  sys belike   n= 2  T  4.80 M  4.63 S  0.89   [n= 0  T   nan M   nan S   nan]
+  1B  sys hgh      n= 3  T  1.86 M  2.51 S  0.73   [n= 3  T  1.86 M  2.51 S  0.73]
+  1B  sys hlike    n= 3  T  1.24 M  1.93 S  0.72   [n= 3  T  1.24 M  1.93 S  0.72]
+  1H  prec 1e-06   n= 3  T  1.22 M  1.93 S  0.72   [n= 3  T  1.22 M  1.93 S  0.72]
+  1H  prec 1e-05   n= 2  T  4.79 M  4.68 S  0.89   [n= 0  T   nan M   nan S   nan]
+  1H  prec 0.001   n= 3  T  1.86 M  2.51 S  0.73   [n= 3  T  1.86 M  2.51 S  0.73]
+  1H  sys belike   n= 2  T  4.79 M  4.68 S  0.89   [n= 0  T   nan M   nan S   nan]
+  1H  sys hgh      n= 3  T  1.86 M  2.51 S  0.73   [n= 3  T  1.86 M  2.51 S  0.73]
+  1H  sys hlike    n= 3  T  1.22 M  1.93 S  0.72   [n= 3  T  1.22 M  1.93 S  0.72]
+Headline rule without the CF-4c grid-growth cells (PRELIMINARY):
+  2q  n=3  T fail (gmean 0.91 frac 0.00)   M PASS (gmean 2.19 frac 1.00)   Mn PASS (gmean 2.34 frac 1.00)
+  1B  n=6  T PASS (gmean 1.52 frac 1.00)   M PASS (gmean 2.20 frac 1.00)   Mn PASS (gmean 2.68 frac 1.00)
+  1H  n=6  T PASS (gmean 1.51 frac 1.00)   M PASS (gmean 2.20 frac 1.00)   Mn PASS (gmean 2.68 frac 1.00)
+
+(4b) precision scans (all clean ok rows, repeat 1, real c; P0 gives 1e-4): slope = d log10(y) / d log10(1/prec), least squares
+system    Z type   | wall_s 1e-3/1e-4/1e-5    | rss_peak_mb              | stored_kb                | slopes T/M/S
+belike   80 CF-4c  | 518/1188/2884            | 6021/9742/20346          | 278528/327680/425984     |  0.37  0.26  0.09
+belike   80 2q     | -/334/718                | -/2557/4187              | -/438272/552960          |  0.33  0.21  0.10
+belike   80 1B     | 153/280/583              | 2391/2926/4322           | 380928/430080/479232     |  0.29  0.13  0.05
+belike   80 1H     | 152/280/582              | 2394/2966/4350           | 380928/430080/479232     |  0.29  0.13  0.05
+hgh      80 CF-4c  | 283/1129/6495            | 5868/8714/16274          | 278528/942080/1294336    |  0.68  0.22  0.33
+hgh      80 2q     | -/337/704                | -/2578/4356              | -/438272/552960          |  0.32  0.23  0.10
+hgh      80 1B     | 150/246/573              | 2406/2913/4305           | 380928/430080/479232     |  0.29  0.13  0.05
+hgh      80 1H     | 149/257/564              | 2390/2944/4339           | 380928/430080/479232     |  0.29  0.13  0.05
+hlike     1 CF-4c  | 19/33/84                 | 1991/3361/3599           | 34816/59392/83968        |  0.33  0.11  0.15
+hlike     1 2q     | 21/35/96                 | 1031/1169/1464           | 43008/75776/108544       |  0.34  0.10  0.15
+hlike     1 1B     | 14/25/74                 | 1026/1122/1558           | 34816/67584/100352       |  0.35  0.12  0.19
+hlike     1 1H     | 14/23/74                 | 1025/1123/1559           | 34816/67584/100352       |  0.35  0.12  0.19
+Median slope per type over full 3-point scans (T / M / S):
+  CF-4c  n= 2   0.68  0.26  0.33
+  1B     n= 2   0.29  0.13  0.05
+  1H     n= 2   0.29  0.13  0.05
+
+H-like energy error vs radial Dirac reference (results/reference.csv): |E-Eref|/(prec|Eref|) at 1e-3/1e-4/1e-5, signed E-Eref (Ha) at 1e-5, order = d log|err| / d log prec
+  Z= 1 CF-4c  17.72/2.59/1.47       dE(1e-5) -7.364e-06  order  1.26
+  Z= 1 2q     17.72/2.59/1.47       dE(1e-5) -7.364e-06  order  1.26
+  Z= 1 1B     17.72/2.59/1.47       dE(1e-5) -7.364e-06  order  1.26
+  Z= 1 1H     17.72/2.59/1.47       dE(1e-5) -7.364e-06  order  1.26
+  Z=10 CF-4c  4.30/1.20/0.10        dE(1e-5) +5.046e-05  order  1.81
+  Z=10 2q     4.30/1.20/0.10        dE(1e-5) +5.199e-05  order  1.81
+  Z=10 1B     4.23/1.15/0.11        dE(1e-5) +5.305e-05  order  1.80
+  Z=10 1H     4.23/1.15/0.11        dE(1e-5) +5.305e-05  order  1.80
+  Z=18 CF-4c  3.52/0.61/0.22        dE(1e-5) -3.586e-04  order  1.60
+  Z=18 2q     3.53/0.61/0.21        dE(1e-5) -3.459e-04  order  1.61
+  Z=18 1B     3.36/0.48/0.22        dE(1e-5) -3.508e-04  order  1.60
+  Z=18 1H     3.36/0.48/0.22        dE(1e-5) -3.508e-04  order  1.60
+  Z=36 CF-4c  0.51/1.25/4.53        dE(1e-5) +2.990e-02  order  0.52
+  Z=36 2q     0.50/1.25/4.56        dE(1e-5) +3.009e-02  order  0.52
+  Z=36 1B     0.47/0.72/4.63        dE(1e-5) +3.051e-02  order  0.51
+  Z=36 1H     0.47/0.72/4.63        dE(1e-5) +3.051e-02  order  0.51
+  Z=54 CF-4c  0.25/0.44/12.32       dE(1e-5) +1.872e-01  order  0.16
+  Z=54 2q     0.23/0.45/12.30       dE(1e-5) +1.868e-01  order  0.14
+  Z=54 1B     0.26/0.99/12.47       dE(1e-5) +1.895e-01  order  0.16
+  Z=54 1H     0.26/0.99/12.47       dE(1e-5) +1.895e-01  order  0.16
+  Z=80 CF-4c  0.04/10.33/10.00      dE(1e-5) +3.532e-01  order -0.21
+  Z=80 2q     0.09/10.45/10.24      dE(1e-5) +3.615e-01  order -0.02
+  Z=80 1B     0.32/10.23/10.58      dE(1e-5) +3.734e-01  order  0.24
+  Z=80 1H     0.32/10.23/10.58      dE(1e-5) +3.734e-01  order  0.24
+
+(5) anomalies
+  hlike CF-4c Z1 1e-06: log has 1 ITER lines for 16 iterations (truncated log; CSV row is fine)
+  hlike CF-4c Z1 1e-06: log has 1 ITER lines for 16 iterations (truncated log; CSV row is fine)
+
+(6) repeats: spread = (max-min)/median over ok repeats, per (cell, type); median wall_s; iters per repeat; etot range
+system    Z   prec type   | n | med T(s)  sprT    sprTi   sprM    sprS    | iters     | etot max-min (Ha) / (prec|E|)
+hgh      80  0.001 CF-4c  | 3 |     276.1   0.028   0.028   0.041   0.000 | 16/16/16  | 0.00e+00 / 0.00e+00
+hgh      80  0.001 1B     | 3 |     149.6   0.005   0.005   0.007   0.000 | 14/14/14  | 0.00e+00 / 0.00e+00
+hgh      80  0.001 1H     | 3 |     149.2   0.001   0.001   0.000   0.000 | 14/14/14  | 0.00e+00 / 0.00e+00
+belike   80  1e-05 CF-4c  | 3 |    2829.1   0.025   0.025   0.007   0.000 | 21/21/21  | 0.00e+00 / 0.00e+00
+belike   80  1e-05 2q     | 3 |     717.6   0.015   0.015   0.025   0.000 | 21/21/21  | 0.00e+00 / 0.00e+00
+belike   80  1e-05 1B     | 3 |     584.7   0.014   0.014   0.018   0.000 | 21/21/21  | 0.00e+00 / 0.00e+00
+belike   80  1e-05 1H     | 3 |     587.7   0.013   0.013   0.006   0.000 | 21/21/21  | 0.00e+00 / 0.00e+00
+hlike     1  1e-06 CF-4c  | 3 |     175.9   0.016   0.016   0.012   0.000 | 16/16/16  | 0.00e+00 / 0.00e+00
+hlike     1  1e-06 2q     | 3 |     194.5   0.005   0.005   0.000   0.000 | 16/16/16  | 0.00e+00 / 0.00e+00
+hlike     1  1e-06 1B     | 3 |     142.3   0.004   0.004   0.000   0.000 | 16/16/16  | 0.00e+00 / 0.00e+00
+hlike     1  1e-06 1H     | 3 |     142.4   0.054   0.054   0.000   0.000 | 16/16/16  | 0.00e+00 / 0.00e+00
+Time spread (wall_s) per type, median / max over cells with >=2 repeats: CF-4c 0.025 / 0.028 (n=3); 1B 0.005 / 0.014 (n=3); 1H 0.013 / 0.054 (n=3); 2q 0.010 / 0.015 (n=2)
+Cells with wall_s spread > 10%: 0: none
+Energies bit-identical across repeats in 11 of 11 (cell, type) groups
+Per-repeat T ratio range (CF-4c r_i / type r_i, same repeat) vs ratio of medians, per type: max relative range (max-min)/median
+  2q  median 0.025, max 0.029 (belike Z80 1e-05), n=2
+  1B  median 0.023, max 0.034 (belike Z80 1e-05), n=3
+  1H  median 0.035, max 0.060 (hlike Z1 1e-06), n=3
+
+(6b) ratios of medians CF-4c/type on the 21 P0 cells (n = repeats CF-4c/2q/1B/1H; T, Ti, M, Mn, S)
+system    Z   prec n         | T 2q/1B/1H        | Ti                | M                 | Mn                | S                
+belike    4 0.0001 3/3/3/3   | 1.74/2.29/2.29    | 1.74/2.29/2.29    | 2.95/2.89/2.88    | 3.20/3.37/3.36    | 0.78/0.84/0.84     [CF-4c grid growth]
+belike   10 0.0001 3/3/3/3   | 1.71/2.14/2.15    | 1.71/2.14/2.15    | 2.72/2.66/2.67    | 3.01/3.32/3.32    | 0.77/0.77/0.77     [CF-4c grid growth]
+belike   36 0.0001 3/3/3/3   | 3.13/3.78/3.79    | 3.13/3.78/3.79    | 3.63/3.28/3.29    | 4.19/4.31/4.34    | 0.76/0.74/0.74   
+belike   80 0.0001 3/3/3/3   | 3.55/4.26/4.23    | 3.55/4.26/4.23    | 3.71/3.21/3.22    | 4.34/4.28/4.28    | 0.75/0.76/0.76   
+helike    2 0.0001 3/3/3/3   | 0.92/1.25/1.24    | 0.92/1.25/1.24    | 2.77/2.82/2.82    | 3.06/3.36/3.36    | 0.78/0.85/0.85   
+helike   10 0.0001 3/3/3/3   | 0.90/1.17/1.16    | 0.90/1.17/1.16    | 2.91/2.94/2.94    | 3.27/3.71/3.71    | 0.77/0.73/0.73   
+helike   18 0.0001 3/3/3/3   | 0.90/1.16/1.14    | 0.90/1.16/1.14    | 2.88/2.99/2.99    | 3.26/3.90/3.89    | 0.77/0.73/0.73   
+helike   36 0.0001 3/3/3/3   | 0.90/1.15/1.13    | 0.90/1.15/1.13    | 2.89/2.80/2.80    | 3.30/3.66/3.66    | 0.75/0.75/0.75   
+helike   54 0.0001 3/3/3/3   | 0.90/1.13/1.12    | 0.90/1.13/1.12    | 3.04/2.97/2.98    | 3.51/4.00/4.00    | 0.72/0.75/0.75   
+helike   80 0.0001 3/3/3/3   | 0.90/1.12/1.11    | 0.90/1.12/1.11    | 3.07/3.15/3.15    | 3.55/4.35/4.35    | 0.74/0.77/0.77   
+hgh      80 0.0001 3/3/3/3   | 3.32/4.54/4.50    | 2.80/3.34/3.32    | 3.38/2.94/2.93    | 3.97/3.96/3.94    | 2.15/2.19/2.19     [CF-4c grid growth]
+hlike     1 0.0001 3/3/3/3   | 0.89/1.23/1.21    | 0.89/1.23/1.21    | 2.88/3.00/2.99    | 3.15/3.53/3.53    | 0.78/0.88/0.88   
+hlike    10 0.0001 3/3/3/3   | 0.86/1.14/1.13    | 0.86/1.14/1.13    | 2.75/2.67/2.67    | 3.12/3.42/3.42    | 0.77/0.73/0.73   
+hlike    18 0.0001 3/3/3/3   | 0.87/1.13/1.11    | 0.87/1.13/1.11    | 2.66/2.63/2.63    | 3.02/3.42/3.43    | 0.77/0.73/0.73   
+hlike    36 0.0001 3/3/3/3   | 0.87/1.13/1.12    | 0.87/1.13/1.12    | 2.68/2.52/2.52    | 3.07/3.30/3.30    | 0.75/0.75/0.75   
+hlike    54 0.0001 3/3/3/3   | 0.96/1.12/1.11    | 0.88/1.12/1.11    | 2.91/2.77/2.77    | 3.37/3.72/3.72    | 0.72/0.75/0.75   
+hlike    80 0.0001 3/3/3/3   | 0.87/1.11/1.10    | 0.87/1.11/1.10    | 3.19/3.15/3.15    | 3.75/4.40/4.40    | 0.74/0.77/0.77   
+lih       3 0.0001 3/3/3/3   | 1.31/1.77/1.77    | 1.31/1.77/1.77    | 1.66/1.57/1.58    | 1.73/1.72/1.74    | 1.53/1.78/1.78   
+belike   80  1e-05 3/3/3/3   | 3.94/4.84/4.81    | 3.94/4.84/4.81    | 4.74/4.68/4.68    | 5.30/5.88/5.89    | 0.77/0.89/0.89     [CF-4c grid growth]
+hgh      80  1e-05 3/3/3/3   | 9.31/11.38/11.51  | 9.31/11.38/11.51  | 3.68/3.64/3.62    | 4.13/4.66/4.62    | 2.34/2.70/2.70     [CF-4c grid growth]
+lih       3  1e-05 3/3/3/3   | 1.25/1.71/1.72    | 1.29/1.71/1.72    | 1.45/1.37/1.41    | 1.50/1.49/1.54    | 1.53/1.68/1.68     [CF-4c grid growth]
+Abnormal cells (a repeat with wall_per_iter > 3x its median, any type): none
+CF-4c grid-growth cells (any repeat): belike Z4 0.0001, belike Z10 0.0001, belike Z80 1e-05, hgh Z80 0.0001, hgh Z80 1e-05, lih Z3 1e-05
+Headline rule (plan 7) on MEDIANS, P0 cells, PRELIMINARY (1e-5 cells still have 1 repeat until P3):
+  2q  all n=21: T fail, M PASS | T 1.43/1.43 f0.43 f  Ti 1.41/1.41 f0.43  M 2.90/2.90 f1.00 P  Mn 3.26/3.26 f1.00 P  S 0.90/0.90 f0.19
+      no-growth n=15: T fail, M PASS | T 1.09/1.09 f0.20 f  Ti 1.09/1.09 f0.20  M 2.87/2.87 f1.00 P  Mn 3.25/3.25 f1.00 P  S 0.79/0.79 f0.07
+  1B  all n=21: T PASS, M PASS | T 1.83/1.83 f1.00 P  Ti 1.80/1.80 f1.00  M 2.81/2.81 f1.00 P  Mn 3.57/3.57 f1.00 P  S 0.93/0.93 f0.19
+      no-growth n=15: T PASS, M PASS | T 1.40/1.40 f1.00 P  Ti 1.40/1.40 f1.00  M 2.80/2.80 f1.00 P  Mn 3.60/3.60 f1.00 P  S 0.81/0.81 f0.07
+  1H  all n=21: T PASS, M PASS | T 1.82/1.82 f1.00 P  Ti 1.79/1.79 f1.00  M 2.81/2.81 f1.00 P  Mn 3.57/3.57 f1.00 P  S 0.93/0.93 f0.19
+      no-growth n=15: T PASS, M PASS | T 1.39/1.39 f1.00 P  Ti 1.39/1.39 f1.00  M 2.80/2.80 f1.00 P  Mn 3.60/3.60 f1.00 P  S 0.81/0.81 f0.07
+    2q  prec 1e-05: T gmean 3.583 (frac 1.00), M gmean 2.936, n=3
+    2q  prec 0.0001: T gmean 1.224 (frac 0.33), M gmean 2.890, n=18
+    1B  prec 1e-05: T gmean 4.553 (frac 1.00), M gmean 2.860, n=3
+    1B  prec 0.0001: T gmean 1.573 (frac 1.00), M gmean 2.800, n=18
+    1H  prec 1e-05: T gmean 4.568 (frac 1.00), M gmean 2.882, n=3
+    1H  prec 0.0001: T gmean 1.559 (frac 1.00), M gmean 2.802, n=18
+
+(8) headline rule (plan 7) on MEDIANS, ALL real-c cells of all priorities (gmean >= 1.2 and frac>1 >= 0.8; gmean(2) = gmean(1) when no abnormal repeat)
+CF-4c grid-growth cells (any repeat, any prio; log growth >2 or stored ratio >2): 14: belike Z4 0.0001, belike Z10 0.0001, hgh Z80 0.0001, belike Z10 0.001, belike Z36 1e-05, belike Z80 1e-05, helike Z10 1e-05, helike Z18 1e-05, helike Z36 1e-05, helike Z54 1e-05, hgh Z80 1e-05, hlike Z18 1e-05, hlike Z54 1e-05, lih Z3 1e-05
+  [with P4 | prec 1e-3..1e-5 | all]
+    2q  n=50  T fail  M PASS | T 1.45 (f0.42)  Ti 1.45 (f0.42)  M 3.03 (f1.00)  Mn 3.41 (f1.00)  S 0.92 (f0.20)
+    1B  n=52  T PASS  M PASS | T 1.89 (f0.96)  Ti 1.86 (f1.00)  M 2.97 (f1.00)  Mn 3.77 (f1.00)  S 0.93 (f0.19)
+    1H  n=52  T PASS  M PASS | T 1.88 (f0.96)  Ti 1.85 (f1.00)  M 2.97 (f1.00)  Mn 3.78 (f1.00)  S 0.93 (f0.19)
+  [with P4 | prec 1e-3..1e-5 | no growth]
+    2q  n=36  T fail  M PASS | T 1.02 (f0.19)  Ti 1.03 (f0.19)  M 2.68 (f1.00)  Mn 3.01 (f1.00)  S 0.80 (f0.08)
+    1B  n=38  T PASS  M PASS | T 1.37 (f0.95)  Ti 1.35 (f1.00)  M 2.64 (f1.00)  Mn 3.38 (f1.00)  S 0.81 (f0.08)
+    1H  n=38  T PASS  M PASS | T 1.36 (f0.95)  Ti 1.34 (f1.00)  M 2.64 (f1.00)  Mn 3.38 (f1.00)  S 0.81 (f0.08)
+  [with P4 | prec 1e-3..1e-6 | all]
+    2q  n=51  T fail  M PASS | T 1.44 (f0.41)  Ti 1.44 (f0.41)  M 3.02 (f1.00)  Mn 3.39 (f1.00)  S 0.91 (f0.20)
+    1B  n=53  T PASS  M PASS | T 1.87 (f0.96)  Ti 1.84 (f1.00)  M 2.94 (f1.00)  Mn 3.73 (f1.00)  S 0.93 (f0.19)
+    1H  n=53  T PASS  M PASS | T 1.86 (f0.96)  Ti 1.83 (f1.00)  M 2.94 (f1.00)  Mn 3.74 (f1.00)  S 0.93 (f0.19)
+  [with P4 | prec 1e-3..1e-6 | no growth]
+    2q  n=37  T fail  M PASS | T 1.02 (f0.19)  Ti 1.03 (f0.19)  M 2.66 (f1.00)  Mn 2.99 (f1.00)  S 0.80 (f0.08)
+    1B  n=39  T PASS  M PASS | T 1.36 (f0.95)  Ti 1.34 (f1.00)  M 2.62 (f1.00)  Mn 3.34 (f1.00)  S 0.81 (f0.08)
+    1H  n=39  T PASS  M PASS | T 1.35 (f0.95)  Ti 1.33 (f1.00)  M 2.62 (f1.00)  Mn 3.34 (f1.00)  S 0.81 (f0.08)
+  [without P4 | prec 1e-3..1e-5 | all]
+    2q  n=50  T fail  M PASS | T 1.45 (f0.42)  Ti 1.45 (f0.42)  M 3.04 (f1.00)  Mn 3.42 (f1.00)  S 0.92 (f0.20)
+    1B  n=51  T PASS  M PASS | T 1.89 (f0.96)  Ti 1.86 (f1.00)  M 2.98 (f1.00)  Mn 3.78 (f1.00)  S 0.94 (f0.20)
+    1H  n=51  T PASS  M PASS | T 1.88 (f0.96)  Ti 1.85 (f1.00)  M 2.98 (f1.00)  Mn 3.78 (f1.00)  S 0.94 (f0.20)
+  [without P4 | prec 1e-3..1e-5 | no growth]
+    2q  n=36  T fail  M PASS | T 1.02 (f0.19)  Ti 1.03 (f0.19)  M 2.68 (f1.00)  Mn 3.01 (f1.00)  S 0.80 (f0.08)
+    1B  n=37  T PASS  M PASS | T 1.35 (f0.95)  Ti 1.34 (f1.00)  M 2.64 (f1.00)  Mn 3.38 (f1.00)  S 0.82 (f0.08)
+    1H  n=37  T PASS  M PASS | T 1.34 (f0.95)  Ti 1.33 (f1.00)  M 2.65 (f1.00)  Mn 3.38 (f1.00)  S 0.82 (f0.08)
+  [without P4 | prec 1e-3..1e-6 | all]
+    2q  n=50  T fail  M PASS | T 1.45 (f0.42)  Ti 1.45 (f0.42)  M 3.04 (f1.00)  Mn 3.42 (f1.00)  S 0.92 (f0.20)
+    1B  n=51  T PASS  M PASS | T 1.89 (f0.96)  Ti 1.86 (f1.00)  M 2.98 (f1.00)  Mn 3.78 (f1.00)  S 0.94 (f0.20)
+    1H  n=51  T PASS  M PASS | T 1.88 (f0.96)  Ti 1.85 (f1.00)  M 2.98 (f1.00)  Mn 3.78 (f1.00)  S 0.94 (f0.20)
+  [without P4 | prec 1e-3..1e-6 | no growth]
+    2q  n=36  T fail  M PASS | T 1.02 (f0.19)  Ti 1.03 (f0.19)  M 2.68 (f1.00)  Mn 3.01 (f1.00)  S 0.80 (f0.08)
+    1B  n=37  T PASS  M PASS | T 1.35 (f0.95)  Ti 1.34 (f1.00)  M 2.64 (f1.00)  Mn 3.38 (f1.00)  S 0.82 (f0.08)
+    1H  n=37  T PASS  M PASS | T 1.34 (f0.95)  Ti 1.33 (f1.00)  M 2.65 (f1.00)  Mn 3.38 (f1.00)  S 0.82 (f0.08)
+  per precision (with P4, all cells): T gmean (frac) / M gmean (frac) / S gmean, n
+    2q  1e-06   T 0.90 (0.00)  M 2.19 (1.00)  S 0.77  n=1
+    2q  1e-05   T 2.36 (0.65)  M 3.53 (1.00)  S 1.06  n=17
+    2q  0.0001  T 1.22 (0.33)  M 2.89 (1.00)  S 0.83  n=18
+    2q  0.001   T 1.03 (0.27)  M 2.71 (1.00)  S 0.87  n=15
+    1B  1e-06   T 1.24 (1.00)  M 1.94 (1.00)  S 0.72  n=1
+    1B  1e-05   T 3.06 (1.00)  M 3.46 (1.00)  S 1.12  n=17
+    1B  0.0001  T 1.57 (1.00)  M 2.80 (1.00)  S 0.85  n=18
+    1B  0.001   T 1.42 (0.88)  M 2.70 (1.00)  S 0.86  n=17
+    1H  1e-06   T 1.23 (1.00)  M 1.94 (1.00)  S 0.72  n=1
+    1H  1e-05   T 3.05 (1.00)  M 3.46 (1.00)  S 1.12  n=17
+    1H  0.0001  T 1.56 (1.00)  M 2.80 (1.00)  S 0.85  n=18
+    1H  0.001   T 1.41 (0.88)  M 2.70 (1.00)  S 0.86  n=17
+  4T-4c 'false ok' check (|E(4T) - E(ref)| / (prec|E(ref)|) > 10, ref = CF-4c ok median, else 1B ok median, else CF-4c/1B ok median of the same system at any prec):
+    belike Z4 0.001: E(4T) -22.955618 vs ref -14.580438, ratio 574.4
+
+Builds/hashes in P4: [('a735501-dirty', '7314c377')]
