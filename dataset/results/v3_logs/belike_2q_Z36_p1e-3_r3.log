@@ -1,0 +1,22 @@
+ITER 0 eps -1304.1539522134 -218.6991373950 etot -3099.8361478673 dE -3.100e+03 update 2.362e-01 nodes 2400 rss_now_mb 1378 rss_peak_mb 1378 wall_s 6.29
+ITER 1 eps -610.9456665351 -141.3338842655 etot -1568.3868755446 dE 1.531e+03 update 6.804e-02 nodes 2336 rss_now_mb 2013 rss_peak_mb 2013 wall_s 17.64
+ITER 2 eps -619.0556416984 -144.7781705565 etot -1587.6949575489 dE -1.931e+01 update 2.937e-02 nodes 2336 rss_now_mb 2105 rss_peak_mb 2105 wall_s 28.86
+ITER 3 eps -621.7564468164 -145.9112477814 etot -1593.7121054363 dE -6.017e+00 update 1.594e-02 nodes 2336 rss_now_mb 2118 rss_peak_mb 2118 wall_s 39.70
+ITER 4 eps -622.2895498014 -146.0852614858 etot -1594.3479058218 dE -6.358e-01 update 9.780e-03 nodes 2336 rss_now_mb 2119 rss_peak_mb 2119 wall_s 50.54
+ITER 5 eps -622.5134689954 -146.1586453299 etot -1594.5211779478 dE -1.733e-01 update 6.069e-03 nodes 2336 rss_now_mb 1963 rss_peak_mb 2119 wall_s 61.38
+ITER 6 eps -622.5984372273 -146.1797640872 etot -1594.4956301837 dE 2.555e-02 update 3.812e-03 nodes 2336 rss_now_mb 2050 rss_peak_mb 2119 wall_s 72.22
+ITER 7 eps -622.6566937572 -146.1861661683 etot -1594.4862407807 dE 9.389e-03 update 2.396e-03 nodes 2336 rss_now_mb 2057 rss_peak_mb 2119 wall_s 83.15
+ITER 8 eps -622.6782862626 -146.1886388031 etot -1594.4527302882 dE 3.351e-02 update 1.501e-03 nodes 2336 rss_now_mb 2109 rss_peak_mb 2119 wall_s 93.98
+ITER 9 eps -622.6830306600 -146.1952918840 etot -1594.4264078052 dE 2.632e-02 update 9.228e-04 nodes 2336 rss_now_mb 2018 rss_peak_mb 2119 wall_s 104.82
+ITER 10 eps -622.6878102746 -146.1960311897 etot -1594.4086264100 dE 1.778e-02 update 5.760e-04 nodes 2336 rss_now_mb 2002 rss_peak_mb 2119 wall_s 115.63
+ITER 11 eps -622.6895944832 -146.1963371640 etot -1594.3951827188 dE 1.344e-02 update 3.590e-04 nodes 2336 rss_now_mb 2134 rss_peak_mb 2134 wall_s 126.50
+ITER 12 eps -622.6936611226 -146.1964610972 etot -1594.3928628570 dE 2.320e-03 update 2.232e-04 nodes 2336 rss_now_mb 2139 rss_peak_mb 2139 wall_s 137.35
+STAGE crop              0.002 s
+STAGE exchange          9.043 s
+STAGE fock              2.555 s
+STAGE h0                3.318 s
+STAGE helmholtz        89.926 s
+STAGE orthonormalise    1.056 s
+STAGE poisson          30.904 s
+STAGE project           0.070 s
+STAGE rotate            0.612 s

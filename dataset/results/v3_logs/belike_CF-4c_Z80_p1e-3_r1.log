@@ -1,0 +1,34 @@
+ITER 0 eps -6607.1793554438 -1172.4505898483 etot -15682.5934543537 dE -1.568e+04 update 4.187e-01 nodes 4160 rss_now_mb 1767 rss_peak_mb 1767 wall_s 5.28
+ITER 1 eps -3815.6018908774 -937.0643941865 etot -9648.2918874191 dE 6.034e+03 update 9.895e-02 nodes 4288 rss_now_mb 3368 rss_peak_mb 3368 wall_s 27.23
+ITER 2 eps -3458.2763975727 -864.7990095288 etot -8795.6463420696 dE 8.526e+02 update 2.632e-02 nodes 4288 rss_now_mb 3987 rss_peak_mb 4065 wall_s 53.98
+ITER 3 eps -3460.5273914842 -857.4224018478 etot -8784.1980114640 dE 1.145e+01 update 8.177e-03 nodes 4352 rss_now_mb 4550 rss_peak_mb 5013 wall_s 83.30
+ITER 4 eps -3458.4230864035 -856.4994461409 etot -8777.4472152412 dE 6.751e+00 update 4.135e-03 nodes 4352 rss_now_mb 4857 rss_peak_mb 5436 wall_s 110.74
+ITER 5 eps -3466.2703658466 -858.3026483510 etot -8796.3471510952 dE -1.890e+01 update 1.824e-03 nodes 4352 rss_now_mb 5295 rss_peak_mb 5591 wall_s 134.77
+ITER 6 eps -3466.1864859897 -858.0212779266 etot -8795.4837100160 dE 8.634e-01 update 2.138e-03 nodes 4480 rss_now_mb 5145 rss_peak_mb 5591 wall_s 157.14
+ITER 7 eps -3435.7567447894 -858.5421768667 etot -8735.5875458380 dE 5.990e+01 update 2.590e-03 nodes 4352 rss_now_mb 5384 rss_peak_mb 5811 wall_s 180.23
+ITER 8 eps -3468.0478420567 -858.5095357001 etot -8799.8976241073 dE -6.431e+01 update 2.444e-03 nodes 4480 rss_now_mb 5377 rss_peak_mb 5811 wall_s 201.80
+ITER 9 eps -3435.4130343161 -858.5878588057 etot -8734.8455196791 dE 6.505e+01 update 2.506e-03 nodes 4352 rss_now_mb 5078 rss_peak_mb 5811 wall_s 224.32
+ITER 10 eps -3468.6988730211 -858.6133947253 etot -8801.3221338680 dE -6.648e+01 update 2.515e-03 nodes 4480 rss_now_mb 5230 rss_peak_mb 5811 wall_s 244.32
+ITER 11 eps -3435.4861360066 -858.5933214907 etot -8734.9566357753 dE 6.637e+01 update 1.322e-03 nodes 4480 rss_now_mb 5372 rss_peak_mb 5859 wall_s 265.48
+ITER 12 eps -3435.3495572841 -858.6463348888 etot -8734.6616503051 dE 2.950e-01 update 5.623e-04 nodes 4480 rss_now_mb 5376 rss_peak_mb 5859 wall_s 286.78
+ITER 13 eps -3434.7626808399 -858.6398341727 etot -8733.3989025477 dE 1.263e+00 update 3.194e-04 nodes 4480 rss_now_mb 5401 rss_peak_mb 5859 wall_s 307.98
+ITER 14 eps -3434.7726412622 -858.6259325605 etot -8733.3435342035 dE 5.537e-02 update 2.010e-04 nodes 4480 rss_now_mb 5481 rss_peak_mb 5922 wall_s 329.28
+ITER 15 eps -3434.7939626350 -858.6188411026 etot -8733.3435510951 dE -1.689e-05 update 2.143e-03 nodes 4352 rss_now_mb 5547 rss_peak_mb 6021 wall_s 350.59
+ITER 16 eps -3468.7918650149 -858.5989382968 etot -8801.2826780908 dE -6.794e+01 update 2.836e-03 nodes 4480 rss_now_mb 5404 rss_peak_mb 6021 wall_s 370.45
+ITER 17 eps -3435.4608283216 -858.5232467856 etot -8734.6473534441 dE 6.664e+01 update 2.383e-03 nodes 4352 rss_now_mb 5928 rss_peak_mb 6021 wall_s 391.45
+ITER 18 eps -3468.9308507805 -858.6135996333 etot -8801.6852872847 dE -6.704e+01 update 2.589e-03 nodes 4480 rss_now_mb 5641 rss_peak_mb 6021 wall_s 411.85
+ITER 19 eps -3435.5275343190 -858.5319703723 etot -8734.8539489778 dE 6.683e+01 update 1.270e-03 nodes 4480 rss_now_mb 5291 rss_peak_mb 6021 wall_s 432.98
+ITER 20 eps -3435.3770884486 -858.6379182934 etot -8734.6590325457 dE 1.949e-01 update 5.340e-04 nodes 4480 rss_now_mb 5363 rss_peak_mb 6021 wall_s 454.23
+ITER 21 eps -3434.7740095000 -858.6242801221 etot -8733.3643790456 dE 1.295e+00 update 3.050e-04 nodes 4480 rss_now_mb 5491 rss_peak_mb 6021 wall_s 475.51
+ITER 22 eps -3434.7806164693 -858.6197960003 etot -8733.3301438183 dE 3.424e-02 update 1.470e-04 nodes 4480 rss_now_mb 5528 rss_peak_mb 6021 wall_s 496.77
+ITER 23 eps -3434.7981081821 -858.6133290903 etot -8733.3297934310 dE 3.504e-04 update 2.143e-03 nodes 4352 rss_now_mb 5483 rss_peak_mb 6021 wall_s 517.91
+STAGE crop              0.031 s
+STAGE derivative        7.970 s
+STAGE exchange         53.315 s
+STAGE h0                8.613 s
+STAGE helmholtz       255.394 s
+STAGE orthonormalise    4.487 s
+STAGE poisson         177.183 s
+STAGE project           0.110 s
+STAGE rotate            1.843 s
+run_capped: peak RSS 6020 MB (cap 28 GB), exit 0, killed=0, timeout=0

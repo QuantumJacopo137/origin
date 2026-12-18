@@ -1,0 +1,23 @@
+ITER 0 eps -1.0002712076 etot -1.0002712076 dE -1.000e+00 update 1.446e-01 nodes 736 rss_now_mb 571 rss_peak_mb 571 wall_s 0.53
+ITER 1 eps -0.4859835819 etot -0.4859835819 dE 5.143e-01 update 7.919e-02 nodes 544 rss_now_mb 1020 rss_peak_mb 1020 wall_s 1.65
+ITER 2 eps -0.5086591330 etot -0.5086591330 dE -2.268e-02 update 2.892e-02 nodes 544 rss_now_mb 1270 rss_peak_mb 1270 wall_s 2.74
+ITER 3 eps -0.5096650189 etot -0.5096650189 dE -1.006e-03 update 1.412e-02 nodes 544 rss_now_mb 1515 rss_peak_mb 1515 wall_s 3.90
+ITER 4 eps -0.5094096526 etot -0.5094096526 dE 2.554e-04 update 7.237e-03 nodes 544 rss_now_mb 1631 rss_peak_mb 1631 wall_s 4.99
+ITER 5 eps -0.5091721390 etot -0.5091721390 dE 2.375e-04 update 3.751e-03 nodes 544 rss_now_mb 1748 rss_peak_mb 1748 wall_s 6.08
+ITER 6 eps -0.5090293456 etot -0.5090293456 dE 1.428e-04 update 1.949e-03 nodes 544 rss_now_mb 1860 rss_peak_mb 1860 wall_s 7.16
+ITER 7 eps -0.5089503904 etot -0.5089503904 dE 7.896e-05 update 1.013e-03 nodes 544 rss_now_mb 1924 rss_peak_mb 1924 wall_s 8.24
+ITER 8 eps -0.5089084662 etot -0.5089084662 dE 4.192e-05 update 5.262e-04 nodes 544 rss_now_mb 1983 rss_peak_mb 1983 wall_s 9.32
+ITER 9 eps -0.5088869311 etot -0.5088869311 dE 2.154e-05 update 2.729e-04 nodes 544 rss_now_mb 1987 rss_peak_mb 1987 wall_s 10.40
+ITER 10 eps -0.5088757133 etot -0.5088757133 dE 1.122e-05 update 1.415e-04 nodes 544 rss_now_mb 1988 rss_peak_mb 1988 wall_s 11.48
+ITER 11 eps -0.5088698967 etot -0.5088698967 dE 5.817e-06 update 7.329e-05 nodes 544 rss_now_mb 1991 rss_peak_mb 1991 wall_s 12.57
+ITER 12 eps -0.5088668862 etot -0.5088668862 dE 3.010e-06 update 3.796e-05 nodes 544 rss_now_mb 1991 rss_peak_mb 1991 wall_s 13.65
+ITER 13 eps -0.5088653288 etot -0.5088653288 dE 1.557e-06 update 1.965e-05 nodes 544 rss_now_mb 1991 rss_peak_mb 1991 wall_s 14.73
+STAGE crop              0.001 s
+STAGE derivative        0.377 s
+STAGE exchange          2.866 s
+STAGE h0                0.300 s
+STAGE helmholtz        10.171 s
+STAGE orthonormalise    0.200 s
+STAGE project           0.033 s
+STAGE rotate            0.000 s
+run_capped: peak RSS 1991 MB (cap 28 GB), exit 0, killed=0, timeout=0

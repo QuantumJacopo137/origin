@@ -1,0 +1,34 @@
+it  0  eps = -2915.953739  E = -2915.953739  dE = -2.92e+03  (Fock asym 0.0e+00, min S eig 1.00e+00)  nodes = 776
+ITER 0  wall 6.3 s  cpu 23.7 s  stored 194 MB  peakRSS 1855 MB
+it  1  eps = -1547.853854  E = -1547.853854  dE = 1.37e+03  (Fock asym 9.3e-13, min S eig 1.00e+00)  nodes = 776
+ITER 1  wall 6.2 s  cpu 23.3 s  stored 194 MB  peakRSS 2046 MB
+it  2  eps = -1516.328580  E = -1516.328580  dE = 3.15e+01  (Fock asym 2.3e-13, min S eig 1.00e+00)  nodes = 776
+ITER 2  wall 6.2 s  cpu 23.4 s  stored 194 MB  peakRSS 2046 MB
+it  3  eps = -1518.367307  E = -1518.367307  dE = -2.04e+00  (Fock asym 5.1e-13, min S eig 1.00e+00)  nodes = 776
+ITER 3  wall 6.2 s  cpu 23.5 s  stored 194 MB  peakRSS 2046 MB
+it  4  eps = -1518.941646  E = -1518.941646  dE = -5.74e-01  (Fock asym 2.0e-13, min S eig 1.00e+00)  nodes = 776
+ITER 4  wall 6.2 s  cpu 23.5 s  stored 194 MB  peakRSS 2046 MB
+it  5  eps = -1519.150778  E = -1519.150778  dE = -2.09e-01  (Fock asym 5.0e-13, min S eig 1.00e+00)  nodes = 776
+ITER 5  wall 6.3 s  cpu 23.7 s  stored 194 MB  peakRSS 2046 MB
+it  6  eps = -1519.191094  E = -1519.191094  dE = -4.03e-02  (Fock asym 4.1e-13, min S eig 1.00e+00)  nodes = 776
+ITER 6  wall 6.3 s  cpu 23.6 s  stored 194 MB  peakRSS 2046 MB
+it  7  eps = -1519.203587  E = -1519.203587  dE = -1.25e-02  (Fock asym 3.4e-13, min S eig 1.00e+00)  nodes = 776
+ITER 7  wall 6.2 s  cpu 23.5 s  stored 194 MB  peakRSS 2046 MB
+it  8  eps = -1519.206357  E = -1519.206357  dE = -2.77e-03  (Fock asym 4.7e-13, min S eig 1.00e+00)  nodes = 776
+ITER 8  wall 6.3 s  cpu 23.6 s  stored 194 MB  peakRSS 2046 MB
+it  9  eps = -1519.204438  E = -1519.204438  dE = 1.92e-03  (Fock asym 5.3e-13, min S eig 1.00e+00)  nodes = 776
+ITER 9  wall 6.3 s  cpu 23.6 s  stored 194 MB  peakRSS 2046 MB
+it 10  eps = -1519.204459  E = -1519.204459  dE = -2.12e-05  (Fock asym 6.8e-13, min S eig 1.00e+00)  nodes = 776
+ITER 10  wall 6.3 s  cpu 23.5 s  stored 194 MB  peakRSS 2046 MB
+it 11  eps = -1519.204396  E = -1519.204396  dE = 6.27e-05  (Fock asym 1.6e-13, min S eig 1.00e+00)  nodes = 776
+ITER 11  wall 6.3 s  cpu 23.6 s  stored 194 MB  peakRSS 2046 MB
+RESULT MV2-Be Z=54 prec=0.0001 k=7 N=1  eps1s=-1519.20439640 eps2s=0.00000000 Etot(shifted)=-1519.20439640  nodes=776  sizeKB=198656  cpu=282.6 s  peakRSS=2046 MB  converged
+STAGE crop              0.001 s
+STAGE derivative        1.561 s
+STAGE exchange          2.037 s
+STAGE fock              2.650 s
+STAGE h0                3.780 s
+STAGE helmholtz        66.609 s
+STAGE orthonormalise    0.837 s
+STAGE poisson           0.000 s
+STAGE rotate            0.371 s

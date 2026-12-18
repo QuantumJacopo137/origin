@@ -1,0 +1,22 @@
+ITER 0 eps -6325.9571931693 etot -12701.7179089132 dE -1.270e+04 update 3.828e-01 nodes 712 rss_now_mb 969 rss_peak_mb 969 wall_s 3.59
+ITER 1 eps -3799.1771368045 etot -7654.9174944821 dE 5.047e+03 update 9.069e-02 nodes 712 rss_now_mb 1120 rss_peak_mb 1120 wall_s 7.47
+ITER 2 eps -3491.3368770780 etot -7041.3331228903 dE 6.136e+02 update 2.460e-02 nodes 712 rss_now_mb 1149 rss_peak_mb 1149 wall_s 11.31
+ITER 3 eps -3491.2054767171 etot -7040.4221603743 dE 9.110e-01 update 7.913e-03 nodes 712 rss_now_mb 1149 rss_peak_mb 1149 wall_s 15.17
+ITER 4 eps -3489.5201058761 etot -7036.8898584047 dE 3.532e+00 update 3.759e-03 nodes 776 rss_now_mb 1202 rss_peak_mb 1202 wall_s 19.22
+ITER 5 eps -3470.4769989390 etot -6998.7686908343 dE 3.812e+01 update 1.896e-03 nodes 776 rss_now_mb 1203 rss_peak_mb 1203 wall_s 23.30
+ITER 6 eps -3471.2842361864 etot -7000.3018247788 dE -1.533e+00 update 7.790e-04 nodes 776 rss_now_mb 1203 rss_peak_mb 1203 wall_s 27.39
+ITER 7 eps -3470.9723280115 etot -6999.6550287262 dE 6.468e-01 update 3.134e-04 nodes 776 rss_now_mb 1203 rss_peak_mb 1203 wall_s 31.47
+ITER 8 eps -3471.2471220129 etot -7000.1968072660 dE -5.418e-01 update 1.586e-04 nodes 776 rss_now_mb 1203 rss_peak_mb 1203 wall_s 35.58
+ITER 9 eps -3471.2311766033 etot -7000.1663466048 dE 3.046e-02 update 7.506e-05 nodes 776 rss_now_mb 1203 rss_peak_mb 1203 wall_s 39.69
+ITER 10 eps -3471.1326599244 etot -6999.9717108191 dE 1.946e-01 update 4.870e-05 nodes 776 rss_now_mb 1203 rss_peak_mb 1203 wall_s 43.80
+ITER 11 eps -3471.1476523868 etot -7000.0037300631 dE -3.202e-02 update 2.924e-05 nodes 776 rss_now_mb 1203 rss_peak_mb 1203 wall_s 47.91
+ITER 12 eps -3471.1465711060 etot -7000.0032307366 dE 4.993e-04 update 2.012e-05 nodes 776 rss_now_mb 1203 rss_peak_mb 1203 wall_s 52.04
+STAGE crop              0.001 s
+STAGE exchange          2.019 s
+STAGE fock              1.554 s
+STAGE h0                1.507 s
+STAGE helmholtz        39.028 s
+STAGE orthonormalise    0.726 s
+STAGE poisson           6.670 s
+STAGE rotate            0.204 s
+run_capped: peak RSS 1202 MB (cap 28 GB), exit 0, killed=0, timeout=0

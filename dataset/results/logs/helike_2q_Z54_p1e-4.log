@@ -1,0 +1,36 @@
+it  0  eps = -1477.72414843  <J> = 33.56158551  Etot = -2989.00988237  d_eps = -3.59e+01  nodes = 1552
+ITER 0  wall 12.33 s  peakRSS 3913 MB
+it  1  eps = -1480.92934882  <J> = 34.34521870  Etot = -2996.20391633  d_eps = -3.21e+00  nodes = 1552
+ITER 1  wall 11.87 s  peakRSS 4084 MB
+it  2  eps = -1482.95479678  <J> = 34.87765780  Etot = -3000.78725137  d_eps = -2.03e+00  nodes = 1552
+ITER 2  wall 11.78 s  peakRSS 4093 MB
+it  3  eps = -1483.44820022  <J> = 35.20314990  Etot = -3002.09955034  d_eps = -4.93e-01  nodes = 1616
+ITER 3  wall 11.76 s  peakRSS 4127 MB
+it  4  eps = -1483.61692255  <J> = 35.39345922  Etot = -3002.62730431  d_eps = -1.69e-01  nodes = 1616
+ITER 4  wall 11.79 s  peakRSS 4196 MB
+it  5  eps = -1483.63413051  <J> = 35.50082471  Etot = -3002.76908573  d_eps = -1.72e-02  nodes = 1616
+ITER 5  wall 11.80 s  peakRSS 4207 MB
+it  6  eps = -1483.63444409  <J> = 35.56043701  Etot = -3002.82932519  d_eps = -3.14e-04  nodes = 1616
+ITER 6  wall 11.74 s  peakRSS 4212 MB
+it  7  eps = -1483.62197544  <J> = 35.59318225  Etot = -3002.83713313  d_eps = 1.25e-02  nodes = 1616
+ITER 7  wall 11.78 s  peakRSS 4216 MB
+it  8  eps = -1483.62246653  <J> = 35.61102592  Etot = -3002.85595898  d_eps = -4.91e-04  nodes = 1616
+ITER 8  wall 11.77 s  peakRSS 4219 MB
+it  9  eps = -1483.61954597  <J> = 35.62076767  Etot = -3002.85985961  d_eps = 2.92e-03  nodes = 1616
+ITER 9  wall 11.77 s  peakRSS 4220 MB
+it 10  eps = -1483.61778073  <J> = 35.62605637  Etot = -3002.86161784  d_eps = 1.77e-03  nodes = 1616
+ITER 10  wall 11.90 s  peakRSS 4228 MB
+it 11  eps = -1483.61673816  <J> = 35.62893222  Etot = -3002.86240855  d_eps = 1.04e-03  nodes = 1616
+ITER 11  wall 11.83 s  peakRSS 4230 MB
+it 12  eps = -1483.61617590  <J> = 35.63048396  Etot = -3002.86283576  d_eps = 5.62e-04  nodes = 1616
+ITER 12  wall 11.75 s  peakRSS 4235 MB
+RESULT QQ-He Z=54 prec=0.0001 k=7  eps=-1483.61617590  Etot(shifted)=-3002.86283576  nodes=1616  sizeKB=206848
+STAGE crop          0.002 s
+STAGE density       3.429 s
+STAGE derivative    2.407 s
+STAGE h0            1.781 s
+STAGE helmholtz   105.641 s
+STAGE poisson      30.727 s
+STAGE product       6.055 s
+STAGE project       0.053 s
+run_capped: peak RSS 4233 MB (cap 28 GB), exit 0, killed=0

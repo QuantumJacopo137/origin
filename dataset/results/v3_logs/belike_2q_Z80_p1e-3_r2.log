@@ -1,0 +1,70 @@
+ITER 0 eps -6607.1793554438 -1172.4505898483 etot -15682.5934503515 dE -1.568e+04 update 4.187e-01 nodes 2720 rss_now_mb 1467 rss_peak_mb 1467 wall_s 7.18
+ITER 1 eps -3815.6018908802 -937.0643941864 etot -9648.2918141309 dE 6.034e+03 update 9.895e-02 nodes 2912 rss_now_mb 2035 rss_peak_mb 2035 wall_s 19.67
+ITER 2 eps -3458.1997976836 -864.7911252756 etot -8795.4774083546 dE 8.528e+02 update 2.633e-02 nodes 2848 rss_now_mb 2030 rss_peak_mb 2152 wall_s 32.55
+ITER 3 eps -3460.6228147076 -857.4850233230 etot -8784.5131072028 dE 1.096e+01 update 8.170e-03 nodes 2912 rss_now_mb 2038 rss_peak_mb 2166 wall_s 45.52
+ITER 4 eps -3458.7084266379 -856.4946322217 etot -8778.0102420943 dE 6.503e+00 update 4.136e-03 nodes 2912 rss_now_mb 1990 rss_peak_mb 2166 wall_s 58.93
+ITER 5 eps -3466.5668728886 -858.3028413552 etot -8796.9433465307 dE -1.893e+01 update 1.823e-03 nodes 2912 rss_now_mb 2129 rss_peak_mb 2166 wall_s 72.00
+ITER 6 eps -3466.4882758259 -858.0417560194 etot -8796.1315107302 dE 8.118e-01 update 2.140e-03 nodes 2976 rss_now_mb 2054 rss_peak_mb 2191 wall_s 85.15
+ITER 7 eps -3435.9889233337 -858.5592309536 etot -8736.0903296574 dE 6.004e+01 update 2.593e-03 nodes 2912 rss_now_mb 2060 rss_peak_mb 2191 wall_s 98.18
+ITER 8 eps -3467.9764088602 -858.5322312154 etot -8799.8046208608 dE -6.371e+01 update 2.437e-03 nodes 2976 rss_now_mb 2192 rss_peak_mb 2192 wall_s 111.45
+ITER 9 eps -3435.6333084464 -858.6107270108 etot -8735.3348298824 dE 6.447e+01 update 2.503e-03 nodes 2912 rss_now_mb 2015 rss_peak_mb 2192 wall_s 124.61
+ITER 10 eps -3468.6416651849 -858.6366734984 etot -8801.2581354057 dE -6.592e+01 update 2.511e-03 nodes 2976 rss_now_mb 2031 rss_peak_mb 2192 wall_s 137.76
+ITER 11 eps -3435.7081494063 -858.5661930095 etot -8735.3492126993 dE 6.591e+01 update 1.315e-03 nodes 2976 rss_now_mb 2142 rss_peak_mb 2192 wall_s 150.92
+ITER 12 eps -3435.1244765335 -858.6649676062 etot -8734.2509473709 dE 1.098e+00 update 5.819e-04 nodes 2976 rss_now_mb 2063 rss_peak_mb 2192 wall_s 164.09
+ITER 13 eps -3434.5208016276 -858.6580160306 etot -8732.9520754389 dE 1.299e+00 update 3.294e-04 nodes 2976 rss_now_mb 2011 rss_peak_mb 2192 wall_s 177.24
+ITER 14 eps -3434.5595453185 -858.6458144430 etot -8732.9565982109 dE -4.523e-03 update 2.024e-04 nodes 2976 rss_now_mb 2160 rss_peak_mb 2192 wall_s 190.42
+ITER 15 eps -3434.5829986161 -858.6374790768 etot -8732.9580038315 dE -1.406e-03 update 2.145e-03 nodes 2912 rss_now_mb 2061 rss_peak_mb 2208 wall_s 203.78
+ITER 16 eps -3468.6765150659 -858.6184322060 etot -8801.0898226459 dE -6.813e+01 update 2.840e-03 nodes 2976 rss_now_mb 2066 rss_peak_mb 2208 wall_s 217.01
+ITER 17 eps -3435.6824646485 -858.5463382906 etot -8735.1361626852 dE 6.595e+01 update 2.375e-03 nodes 2912 rss_now_mb 2194 rss_peak_mb 2208 wall_s 230.06
+ITER 18 eps -3468.8538111416 -858.6351557673 etot -8801.5759910683 dE -6.644e+01 update 2.587e-03 nodes 2976 rss_now_mb 2097 rss_peak_mb 2208 wall_s 243.23
+ITER 19 eps -3435.7498323786 -858.5546152045 etot -8735.3451566584 dE 6.623e+01 update 1.257e-03 nodes 2976 rss_now_mb 2037 rss_peak_mb 2208 wall_s 256.39
+ITER 20 eps -3435.1864316249 -858.6568909800 etot -8734.3184842901 dE 1.027e+00 update 5.508e-04 nodes 2976 rss_now_mb 2113 rss_peak_mb 2208 wall_s 269.73
+ITER 21 eps -3434.5316361491 -858.6462170749 etot -8732.9247101095 dE 1.394e+00 update 3.152e-04 nodes 2976 rss_now_mb 2062 rss_peak_mb 2208 wall_s 282.97
+ITER 22 eps -3434.5670314200 -858.6387831267 etot -8732.9409597710 dE -1.625e-02 update 2.151e-03 nodes 2912 rss_now_mb 2027 rss_peak_mb 2211 wall_s 296.06
+ITER 23 eps -3468.7312228908 -858.6210068038 etot -8801.2113305667 dE -6.827e+01 update 2.821e-03 nodes 2976 rss_now_mb 2032 rss_peak_mb 2211 wall_s 309.35
+ITER 24 eps -3435.6790101121 -858.5473464425 etot -8735.1356492419 dE 6.608e+01 update 2.383e-03 nodes 2912 rss_now_mb 2066 rss_peak_mb 2211 wall_s 322.42
+ITER 25 eps -3468.8736157656 -858.6372936719 etot -8801.6225139159 dE -6.649e+01 update 2.583e-03 nodes 2976 rss_now_mb 1975 rss_peak_mb 2211 wall_s 335.61
+ITER 26 eps -3435.7495331788 -858.5555461820 etot -8735.3481840137 dE 6.627e+01 update 1.263e-03 nodes 2976 rss_now_mb 2068 rss_peak_mb 2211 wall_s 348.77
+ITER 27 eps -3435.1502676775 -858.6580163053 etot -8734.2495199657 dE 1.099e+00 update 5.559e-04 nodes 2976 rss_now_mb 2201 rss_peak_mb 2211 wall_s 361.95
+ITER 28 eps -3434.5318323322 -858.6466600685 etot -8732.9265201653 dE 1.323e+00 update 3.160e-04 nodes 2976 rss_now_mb 2059 rss_peak_mb 2211 wall_s 375.15
+ITER 29 eps -3434.5672443192 -858.6390956348 etot -8732.9423665393 dE -1.585e-02 update 2.152e-03 nodes 2912 rss_now_mb 2009 rss_peak_mb 2211 wall_s 388.30
+ITER 30 eps -3468.7323258857 -858.6211491073 etot -8801.2140622994 dE -6.827e+01 update 2.821e-03 nodes 2976 rss_now_mb 2179 rss_peak_mb 2211 wall_s 401.49
+ITER 31 eps -3435.6790712204 -858.5474480610 etot -8735.1361405317 dE 6.608e+01 update 2.383e-03 nodes 2912 rss_now_mb 2074 rss_peak_mb 2211 wall_s 414.52
+ITER 32 eps -3468.8740178216 -858.6373512961 etot -8801.6235427477 dE -6.649e+01 update 2.582e-03 nodes 2976 rss_now_mb 2066 rss_peak_mb 2211 wall_s 427.65
+ITER 33 eps -3435.7495449930 -858.5555854549 etot -8735.3483602669 dE 6.628e+01 update 1.263e-03 nodes 2976 rss_now_mb 2155 rss_peak_mb 2211 wall_s 440.73
+ITER 34 eps -3435.1502710131 -858.6580419929 etot -8734.2496265560 dE 1.099e+00 update 5.560e-04 nodes 2976 rss_now_mb 1969 rss_peak_mb 2211 wall_s 453.83
+ITER 35 eps -3434.5318341592 -858.6475833448 etot -8732.9284028143 dE 1.321e+00 update 3.160e-04 nodes 2976 rss_now_mb 2034 rss_peak_mb 2211 wall_s 466.89
+ITER 36 eps -3434.5672323653 -858.6394311905 etot -8732.9430607450 dE -1.466e-02 update 2.152e-03 nodes 2912 rss_now_mb 2109 rss_peak_mb 2211 wall_s 479.88
+ITER 37 eps -3468.7323572111 -858.6216161286 etot -8801.2150982008 dE -6.827e+01 update 2.821e-03 nodes 2976 rss_now_mb 2034 rss_peak_mb 2211 wall_s 493.00
+ITER 38 eps -3435.6790570331 -858.5474886341 etot -8735.1362324253 dE 6.608e+01 update 2.383e-03 nodes 2912 rss_now_mb 2026 rss_peak_mb 2211 wall_s 506.00
+ITER 39 eps -3468.8740249857 -858.6374424350 etot -8801.6237656653 dE -6.649e+01 update 2.582e-03 nodes 2976 rss_now_mb 1986 rss_peak_mb 2211 wall_s 519.13
+ITER 40 eps -3435.7495375344 -858.5555928604 etot -8735.3483797997 dE 6.628e+01 update 1.263e-03 nodes 2976 rss_now_mb 2153 rss_peak_mb 2211 wall_s 532.23
+ITER 41 eps -3435.1502663952 -858.6580595658 etot -8734.2496652672 dE 1.099e+00 update 5.560e-04 nodes 2976 rss_now_mb 2090 rss_peak_mb 2211 wall_s 545.42
+ITER 42 eps -3434.5318308145 -858.6475862165 etot -8732.9284105862 dE 1.321e+00 update 3.160e-04 nodes 2976 rss_now_mb 2043 rss_peak_mb 2211 wall_s 558.53
+ITER 43 eps -3434.5672302251 -858.6394357194 etot -8732.9430712044 dE -1.466e-02 update 2.152e-03 nodes 2912 rss_now_mb 2185 rss_peak_mb 2211 wall_s 571.55
+ITER 44 eps -3468.7323572345 -858.6216177926 etot -8801.2151053626 dE -6.827e+01 update 2.821e-03 nodes 2976 rss_now_mb 2080 rss_peak_mb 2211 wall_s 584.66
+ITER 45 eps -3435.6790560774 -858.5474911389 etot -8735.1362380326 dE 6.608e+01 update 2.383e-03 nodes 2912 rss_now_mb 2027 rss_peak_mb 2211 wall_s 597.64
+ITER 46 eps -3468.8740248982 -858.6374472291 etot -8801.6237767925 dE -6.649e+01 update 2.582e-03 nodes 2976 rss_now_mb 2185 rss_peak_mb 2211 wall_s 610.78
+ITER 47 eps -3435.7495370205 -858.5556086801 etot -8735.3484117568 dE 6.628e+01 update 1.263e-03 nodes 2976 rss_now_mb 2040 rss_peak_mb 2211 wall_s 623.90
+ITER 48 eps -3435.1502657801 -858.6581164220 etot -8734.2497794263 dE 1.099e+00 update 5.560e-04 nodes 2976 rss_now_mb 1987 rss_peak_mb 2211 wall_s 637.06
+ITER 49 eps -3434.5318285851 -858.6477946501 etot -8732.9288286102 dE 1.321e+00 update 3.920e-04 nodes 2976 rss_now_mb 2117 rss_peak_mb 2211 wall_s 650.21
+ITER 50 eps -3434.5672199826 -858.6402031017 etot -8732.9446099387 dE -1.578e-02 update 2.152e-03 nodes 2912 rss_now_mb 2068 rss_peak_mb 2211 wall_s 663.60
+ITER 51 eps -3468.7323366032 -858.6244693470 etot -8801.2208226605 dE -6.828e+01 update 2.821e-03 nodes 2976 rss_now_mb 2102 rss_peak_mb 2211 wall_s 676.75
+ITER 52 eps -3435.6789864283 -858.5580162177 etot -8735.1573420303 dE 6.606e+01 update 2.383e-03 nodes 2912 rss_now_mb 2157 rss_peak_mb 2211 wall_s 689.78
+ITER 53 eps -3468.8737793887 -858.6763325450 etot -8801.7017419140 dE -6.654e+01 update 4.537e-03 nodes 2976 rss_now_mb 2100 rss_peak_mb 2211 wall_s 702.87
+ITER 54 eps -3435.7480109385 -858.6990347415 etot -8735.6353718067 dE 6.607e+01 update 8.651e-03 nodes 2976 rss_now_mb 1974 rss_peak_mb 2211 wall_s 715.92
+ITER 55 eps -3435.1470391325 -859.1883175295 etot -8735.3128844525 dE 3.225e-01 update 1.661e-02 nodes 2976 rss_now_mb 2061 rss_peak_mb 2211 wall_s 728.93
+ITER 56 eps -3434.5201929659 -860.6069381820 etot -8736.8572102764 dE -1.544e+00 update 3.188e-02 nodes 2976 rss_now_mb 2192 rss_peak_mb 2211 wall_s 741.87
+ITER 57 eps -3434.5233613422 -865.8192621641 etot -8747.3388642077 dE -1.048e+01 update 6.098e-02 nodes 2912 rss_now_mb 2006 rss_peak_mb 2211 wall_s 754.54
+ITER 58 eps -3468.5721813224 -885.0439663537 etot -8854.1925736863 dE -1.069e+02 update 1.146e-01 nodes 2976 rss_now_mb 2047 rss_peak_mb 2211 wall_s 767.27
+ITER 59 eps -3435.1115755144 -953.4366858735 etot -8925.4203716316 dE -7.123e+01 update 2.056e-01 nodes 2912 rss_now_mb 2107 rss_peak_mb 2211 wall_s 779.75
+STAGE crop              0.011 s
+STAGE exchange         47.171 s
+STAGE fock             14.999 s
+STAGE h0               19.256 s
+STAGE helmholtz       501.200 s
+STAGE orthonormalise    6.191 s
+STAGE poisson         190.115 s
+STAGE project           0.073 s
+STAGE rotate            2.872 s
+run_capped: peak RSS 2210 MB (cap 28 GB), exit 0, killed=0, timeout=0

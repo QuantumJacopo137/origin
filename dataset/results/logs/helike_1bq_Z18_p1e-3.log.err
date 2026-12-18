@@ -1,0 +1,5 @@
+  [stage density 0.11 s]
+  [stage poisson 1.23 s]
+  [stage product 0.39 s]
+  [stage derivative 0.04 s]
+  [stage h0 0.11 s]

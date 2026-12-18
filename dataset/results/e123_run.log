@@ -1,0 +1,94 @@
+17:30:06 start hlike_CF-4c_Z1_p1e-3_r1 (P0, b4c_cf, attempt 1)
+17:30:22 done  hlike_CF-4c_Z1_p1e-3_r1 wall=16s peak=0MB exit=99 killed=0 | ITER 13 eps -0.5088653288 etot -0.5088653288 dE 1.557e-06 update 1.965e-05 nodes 544 rss_now_mb 1991 rss_peak_mb 1991 wall_s 14.73
+17:30:22 start hlike_2q_Z1_p1e-3_r1 (P0, b_qq_gen, attempt 1)
+17:30:39 done  hlike_2q_Z1_p1e-3_r1 wall=17s peak=0MB exit=99 killed=0 | ITER 1 eps -0.4859835819 etot -0.4859835819 dE 5.143e-01 update 7.919e-02 nodes 336 rss_now_mb 924 rss_peak_mb 924 wall_s 1.92
+17:30:39 start hlike_1H_Z1_p1e-3_r1 (P0, b_mv2_belike, attempt 1)
+17:30:51 done  hlike_1H_Z1_p1e-3_r1 wall=12s peak=0MB exit=99 killed=0 | ITER 1 eps -0.4859835817 etot -0.4859835817 dE 5.143e-01 update 7.919e-02 nodes 136 rss_now_mb 1009 rss_peak_mb 1009 wall_s 1.87
+17:30:51 start belike_CF-4c_Z10_p1e-3_r1 (P0, b4c_cf, attempt 1)
+17:34:12 done  belike_CF-4c_Z10_p1e-3_r1 wall=201s peak=6625MB exit=0 killed=0 | ITER 0 eps -89.6520880209 -10.8488646879 etot -214.3190905404 dE -2.143e+02 update 1.832e-01 nodes 2880 rss_now_mb 1311 rss_peak_mb 1311 wall_s 2.33
+17:34:12 start belike_2q_Z10_p1e-3_r1 (P0, b_qq_gen, attempt 1)
+17:36:12 done  belike_2q_Z10_p1e-3_r1 wall=120s peak=2009MB exit=0 killed=0 | ITER 0 eps -89.6520880210 -10.8488646879 etot -214.3190905404 dE -2.143e+02 update 1.832e-01 nodes 1824 rss_now_mb 1153 rss_peak_mb 1153 wall_s 4.00
+17:36:12 start belike_1H_Z10_p1e-3_r1 (P0, b_mv2_belike, attempt 1)
+17:37:47 done  belike_1H_Z10_p1e-3_r1 wall=95s peak=0MB exit=99 killed=0 | ITER 15 eps -40.7257108414 -7.6289514346 etot -110.9205375734 dE -5.949e-05 update 3.792e-05 nodes 848 rss_now_mb 2120 rss_peak_mb 2162 wall_s 94.36
+17:37:47 start hlike_CF-4c_Z1_p1e-3_r1_E2_WHOLE_NORM=2 (P0, b4c_cf, attempt 1)
+17:38:06 done  hlike_CF-4c_Z1_p1e-3_r1_E2_WHOLE_NORM=2 wall=19s peak=1991MB exit=0 killed=0 | ITER 2 eps -0.5086591330 etot -0.5086591330 dE -2.268e-02 update 2.892e-02 nodes 544 rss_now_mb 1270 rss_peak_mb 1270 wall_s 3.24
+17:38:06 start belike_CF-4c_Z10_p1e-3_r1_E2_WHOLE_NORM=2 (P0, b4c_cf, attempt 1)
+17:40:26 done  belike_CF-4c_Z10_p1e-3_r1_E2_WHOLE_NORM=2 wall=140s peak=0MB exit=99 killed=0 | ITER 0 eps -89.6520880209 -10.8488646879 etot -214.3190905404 dE -2.143e+02 update 1.832e-01 nodes 2880 rss_now_mb 1306 rss_peak_mb 1306 wall_s 2.51
+17:40:26 start belike_CF-4c_Z36_p1e-4_r1 (P1, b4c_cf, attempt 1)
+17:57:30 done  belike_CF-4c_Z36_p1e-4_r1 wall=1024s peak=8256MB exit=0 killed=0 | ITER 17 eps -622.6041568024 -145.7844857039 etot -1593.2562966882 dE 3.948e-06 update 1.883e-05 nodes 4224 rss_now_mb 7192 rss_peak_mb 8270 wall_s 102
+17:57:30 start belike_2q_Z36_p1e-4_r1 (P1, b_qq_gen, attempt 1)
+18:03:01 done  belike_2q_Z36_p1e-4_r1 wall=331s peak=2439MB exit=0 killed=0 | ITER 17 eps -622.6042883750 -145.7841236816 etot -1593.2557693017 dE 1.891e-06 update 1.881e-05 nodes 2784 rss_now_mb 1971 rss_peak_mb 2440 wall_s 331
+18:03:01 start belike_1H_Z36_p1e-4_r1 (P1, b_mv2_belike, attempt 1)
+18:07:39 done  belike_1H_Z36_p1e-4_r1 wall=277s peak=0MB exit=99 killed=0 | ITER 17 eps -622.5715150843 -145.7845633067 etot -1593.1903144441 dE 1.749e-06 update 1.875e-05 nodes 1424 rss_now_mb 2485 rss_peak_mb 2709 wall_s 276
+18:07:39 start belike_CF-4c_Z4_p1e-4_r1 (P1, b4c_cf, attempt 1)
+18:13:10 done  belike_CF-4c_Z4_p1e-4_r1 wall=331s peak=6821MB exit=0 killed=0 | ITER 0 eps -11.7778117743 -0.4363046771 etot -28.4443710179 dE -2.844e+01 update 2.060e-01 nodes 2752 rss_now_mb 1366 rss_peak_mb 1366 wall_s 4.21
+18:13:10 start belike_2q_Z4_p1e-4_r1 (P1, b_qq_gen, attempt 1)
+18:16:22 done  belike_2q_Z4_p1e-4_r1 wall=192s peak=2329MB exit=0 killed=0 | ITER 14 eps -4.7343315154 -0.3096600057 etot -14.5804677841 dE 2.033e-08 update 2.907e-07 nodes 1568 rss_now_mb 2317 rss_peak_mb 2330 wall_s 191.92
+18:16:22 start belike_1H_Z4_p1e-4_r1 (P1, b_mv2_belike, attempt 1)
+18:18:49 done  belike_1H_Z4_p1e-4_r1 wall=147s peak=2407MB exit=0 killed=0 | ITER 14 eps -4.7343237536 -0.3096585428 etot -14.5804383764 dE 2.090e-08 update 2.622e-07 nodes 720 rss_now_mb 2200 rss_peak_mb 2408 wall_s 146.45
+18:18:49 start belike_CF-4c_Z10_p1e-4_r1 (P1, b4c_cf, attempt 1)
+18:26:36 done  belike_CF-4c_Z10_p1e-4_r1 wall=467s peak=6867MB exit=0 killed=0 | ITER 17 eps -40.5905542624 -7.5033383384 etot -110.2660097677 dE 6.410e-08 update 3.023e-06 nodes 3200 rss_now_mb 5154 rss_peak_mb 6935 wall_s 466.52
+18:26:36 start belike_2q_Z10_p1e-4_r1 (P1, b_qq_gen, attempt 1)
+18:31:12 done  belike_2q_Z10_p1e-4_r1 wall=276s peak=2378MB exit=0 killed=0 | ITER 17 eps -40.5905533828 -7.5033384199 etot -110.2660079321 dE 6.445e-08 update 3.026e-06 nodes 2080 rss_now_mb 2317 rss_peak_mb 2378 wall_s 275.30
+18:31:12 start belike_1H_Z10_p1e-4_r1 (P1, b_mv2_belike, attempt 1)
+18:34:55 done  belike_1H_Z10_p1e-4_r1 wall=223s peak=0MB exit=99 killed=0 | ITER 17 eps -40.5903646372 -7.5032663782 etot -110.2654037351 dE 5.820e-08 update 3.025e-06 nodes 1040 rss_now_mb 1979 rss_peak_mb 2449 wall_s 222.80
+18:34:55 start belike_CF-4c_Z36_p1e-4_r1_E2_WHOLE_NORM=2 (P1, b4c_cf, attempt 1)
+18:52:36 done  belike_CF-4c_Z36_p1e-4_r1_E2_WHOLE_NORM=2 wall=1061s peak=8201MB exit=0 killed=0 | ITER 17 eps -622.6041568024 -145.7844857039 etot -1593.2562966882 dE 3.948e-06 update 1.883e-05 nodes 4224 rss_now_mb 7042 rss_peak_mb 8272 wall_s 106
+18:52:36 start hlike_CF-4c_Z18_p1e-5_r1 (P2, b4c_cf, attempt 1)
+19:04:34 done  hlike_CF-4c_Z18_p1e-5_r1 wall=718s peak=8352MB exit=0 killed=0 | ITER 0 eps -323.9997098779 etot -323.9997098779 dE -3.240e+02 update 1.623e-01 nodes 2272 rss_now_mb 1324 rss_peak_mb 1324 wall_s 3.32
+19:04:34 start hlike_2q_Z18_p1e-5_r1 (P2, b_qq_gen, attempt 1)
+19:06:57 done  hlike_2q_Z18_p1e-5_r1 wall=143s peak=0MB exit=99 killed=0 | ITER 12 eps -162.7048720561 etot -162.7048720561 dE -2.921e-06 update 3.077e-05 nodes 1488 rss_now_mb 1714 rss_peak_mb 1746 wall_s 142.15
+19:06:57 start hlike_1H_Z18_p1e-5_r1 (P2, b_mv2_belike, attempt 1)
+19:08:48 done  hlike_1H_Z18_p1e-5_r1 wall=111s peak=1867MB exit=0 killed=0 | ITER 12 eps -162.7048768751 etot -162.7048768751 dE -2.896e-06 update 3.077e-05 nodes 776 rss_now_mb 1867 rss_peak_mb 1867 wall_s 110.60
+19:08:48 start hlike_CF-4c_Z80_p1e-5_r1 (P2, b4c_cf, attempt 1)
+19:11:54 done  hlike_CF-4c_Z80_p1e-5_r1 wall=186s peak=0MB exit=99 killed=0 | ITER 15 eps -3529.8527390783 etot -3529.8527390783 dE 1.537e-04 update 8.017e-06 nodes 3872 rss_now_mb 5191 rss_peak_mb 5270 wall_s 185.42
+19:11:54 start hlike_2q_Z80_p1e-5_r1 (P2, b_qq_gen, attempt 1)
+19:15:52 done  hlike_2q_Z80_p1e-5_r1 wall=238s peak=2353MB exit=0 killed=0 | ITER 17 eps -3529.8444064524 etot -3529.8444064524 dE 5.006e-05 update 3.015e-06 nodes 2448 rss_now_mb 2297 rss_peak_mb 2353 wall_s 238.24
+19:15:52 start hlike_1H_Z80_p1e-5_r1 (P2, b_mv2_belike, attempt 1)
+19:18:35 done  hlike_1H_Z80_p1e-5_r1 wall=163s peak=2299MB exit=0 killed=0 | ITER 15 eps -3529.8325156941 etot -3529.8325156941 dE 1.517e-04 update 7.936e-06 nodes 968 rss_now_mb 2300 rss_peak_mb 2300 wall_s 162.57
+19:18:35 start helike_CF-4c_Z80_p1e-5_r1 (P2, b4c_cf, attempt 1)
+19:22:38 done  helike_CF-4c_Z80_p1e-5_r1 wall=242s peak=5495MB exit=0 killed=0 | ITER 17 eps -3472.0546976983 etot -7001.8415583036 dE 9.128e-05 update 2.811e-06 nodes 3872 rss_now_mb 4763 rss_peak_mb 5519 wall_s 241.89
+19:22:38 start helike_2q_Z80_p1e-5_r1 (P2, b_qq_gen, attempt 1)
+19:27:00 done  helike_2q_Z80_p1e-5_r1 wall=262s peak=2647MB exit=0 killed=0 | ITER 17 eps -3472.0523563939 etot -7001.8368564442 dE 8.914e-05 update 2.811e-06 nodes 2448 rss_now_mb 2412 rss_peak_mb 2647 wall_s 261.86
+19:27:00 start helike_1H_Z80_p1e-5_r1 (P2, b_mv2_belike, attempt 1)
+19:30:24 done  helike_1H_Z80_p1e-5_r1 wall=204s peak=2412MB exit=0 killed=0 | ITER 17 eps -3472.0597078846 etot -7001.8516399098 dE 9.424e-05 update 2.794e-06 nodes 968 rss_now_mb 2413 rss_peak_mb 2413 wall_s 204.41
+19:30:24 start helike_CF-4c_Z2_p1e-3_r1 (P2, b4c_cf, attempt 1)
+19:31:02 done  helike_CF-4c_Z2_p1e-3_r1 wall=38s peak=2264MB exit=0 killed=0 | ITER 0 eps -2.3381420026 etot -5.7387086501 dE -5.739e+00 update 1.888e-01 nodes 928 rss_now_mb 668 rss_peak_mb 668 wall_s 0.75
+19:31:02 start helike_2q_Z2_p1e-3_r1 (P2, b_qq_gen, attempt 1)
+19:31:26 done  helike_2q_Z2_p1e-3_r1 wall=23s peak=1105MB exit=0 killed=0 | ITER 1 eps -0.6540544418 etot -2.6470535021 dE 3.092e+00 update 2.107e-01 nodes 592 rss_now_mb 1001 rss_peak_mb 1001 wall_s 4.20
+19:31:26 start helike_1H_Z2_p1e-3_r1 (P2, b_mv2_belike, attempt 1)
+19:31:43 done  helike_1H_Z2_p1e-3_r1 wall=17s peak=1119MB exit=0 killed=0 | ITER 0 eps -2.3381420025 etot -5.7387086498 dE -5.739e+00 update 1.888e-01 nodes 264 rss_now_mb 872 rss_peak_mb 872 wall_s 2.08
+19:31:43 start helike_CF-4c_Z10_p1e-5_r1 (P2, b4c_cf, attempt 1)
+19:51:18 done  helike_CF-4c_Z10_p1e-5_r1 wall=1175s peak=0MB exit=99 killed=0 | ITER 18 eps -43.9722026943 etot -93.9833964526 dE 3.713e-11 update 1.977e-07 nodes 7264 rss_now_mb 7291 rss_peak_mb 9336 wall_s 1174.75
+19:51:19 start helike_2q_Z10_p1e-5_r1 (P2, b_qq_gen, attempt 1)
+19:54:51 done  helike_2q_Z10_p1e-5_r1 wall=212s peak=1796MB exit=0 killed=0 | ITER 18 eps -43.9722028384 etot -93.9833967474 dE -1.978e-11 update 1.977e-07 nodes 1360 rss_now_mb 1740 rss_peak_mb 1797 wall_s 211.75
+19:54:51 start helike_1H_Z10_p1e-5_r1 (P2, b_mv2_belike, attempt 1)
+19:57:39 done  helike_1H_Z10_p1e-5_r1 wall=168s peak=1871MB exit=0 killed=0 | ITER 18 eps -43.9722019893 etot -93.9833949428 dE -6.366e-12 update 2.225e-07 nodes 712 rss_now_mb 1871 rss_peak_mb 1871 wall_s 167.72
+19:57:39 start helike_CF-4c_Z18_p1e-5_r1 (P2, b4c_cf, attempt 1)
+20:08:25 done  helike_CF-4c_Z18_p1e-5_r1 wall=646s peak=0MB exit=99 killed=0 | ITER 18 eps -151.5498752404 etot -314.1964807606 dE -1.388e-08 update 3.241e-07 nodes 2272 rss_now_mb 4405 rss_peak_mb 8991 wall_s 646.11
+20:08:25 start helike_2q_Z18_p1e-5_r1 (P2, b_qq_gen, attempt 1)
+20:12:13 done  helike_2q_Z18_p1e-5_r1 wall=228s peak=1908MB exit=0 killed=0 | ITER 18 eps -151.5498619118 etot -314.1964535852 dE -1.415e-08 update 3.305e-07 nodes 1488 rss_now_mb 1844 rss_peak_mb 1908 wall_s 227.21
+20:12:13 start helike_1H_Z18_p1e-5_r1 (P2, b_mv2_belike, attempt 1)
+20:15:14 done  helike_1H_Z18_p1e-5_r1 wall=180s peak=1953MB exit=0 killed=0 | ITER 18 eps -151.5497492478 etot -314.1962238580 dE -1.469e-08 update 3.299e-07 nodes 776 rss_now_mb 1953 rss_peak_mb 1953 wall_s 179.94
+20:15:14 start helike_CF-4c_Z36_p1e-5_r1 (P2, b4c_cf, attempt 1)
+20:21:41 done  helike_CF-4c_Z36_p1e-5_r1 wall=387s peak=9006MB exit=0 killed=0 | ITER 0 eps -1262.8805735139 etot -2548.0736213471 dE -2.548e+03 update 2.088e-01 nodes 2464 rss_now_mb 1565 rss_peak_mb 1565 wall_s 4.57
+20:21:41 start helike_2q_Z36_p1e-5_r1 (P2, b_qq_gen, attempt 1)
+20:25:34 done  helike_2q_Z36_p1e-5_r1 wall=233s peak=2080MB exit=0 killed=0 | ITER 17 eps -636.6160510170 etot -1296.0931874627 dE -8.108e-07 update 1.011e-06 nodes 1744 rss_now_mb 2014 rss_peak_mb 2087 wall_s 232.72
+20:25:34 start helike_1H_Z36_p1e-5_r1 (P2, b_mv2_belike, attempt 1)
+20:28:37 done  helike_1H_Z36_p1e-5_r1 wall=183s peak=0MB exit=99 killed=0 | ITER 17 eps -636.6151440619 etot -1296.0913651556 dE -8.391e-07 update 1.011e-06 nodes 840 rss_now_mb 1924 rss_peak_mb 1924 wall_s 182.78
+20:28:37 start hgh_CF-4c_Z80_p1e-4_r1 (P2, b4c_cf, attempt 1)
+20:48:20 done  hgh_CF-4c_Z80_p1e-4_r1 wall=1183s peak=0MB exit=99 killed=0 | ITER 18 eps -3432.1641779283 -853.0324216267 etot -8715.7352321003 dE 8.306e-05 update 8.281e-06 nodes 14720 rss_now_mb 7120 rss_peak_mb 8713 wall_s 1
+20:48:20 start hgh_2q_Z80_p1e-4_r1 (P2, b_qq_gen, attempt 1)
+20:54:21 done  hgh_2q_Z80_p1e-4_r1 wall=361s peak=2572MB exit=0 killed=0 | ITER 15 eps -3432.1171599487 -853.0314047873 etot -8715.6419097244 dE -1.618e-03 update 2.549e-05 nodes 3424 rss_now_mb 2415 rss_peak_mb 2573 wall_s 3
+20:54:21 start hgh_1H_Z80_p1e-4_r1 (P2, b_mv2_belike, attempt 1)
+20:58:42 done  hgh_1H_Z80_p1e-4_r1 wall=261s peak=0MB exit=99 killed=0 | ITER 13 eps -3432.2219655114 -853.0113891477 etot -8715.8207971222 dE -9.242e-04 update 6.174e-05 nodes 1680 rss_now_mb 2575 rss_peak_mb 2977 wall_s 2
+20:58:42 start lih_CF-4c_Z3_p1e-5_r1 (P2, b4c_cf, attempt 1)
+21:16:22 done  lih_CF-4c_Z3_p1e-5_r1 wall=1060s peak=7220MB exit=0 killed=0 | ITER 31 eps -2.4455137327 -0.3016887561 etot -8.9830532856 dE 2.548e-11 update 2.814e-07 nodes 7424 rss_now_mb 5670 rss_peak_mb 7283 wall_s 1058.73
+21:16:22 start lih_2q_Z3_p1e-5_r1 (P2, b_qq_gen, attempt 1)
+21:30:34 done  lih_2q_Z3_p1e-5_r1 wall=852s peak=4596MB exit=0 killed=0 | ITER 32 eps -2.4455137227 -0.3016887397 etot -8.9830532714 dE -5.979e-11 update 3.825e-07 nodes 2432 rss_now_mb 3955 rss_peak_mb 4596 wall_s 852.32
+21:30:34 start lih_1H_Z3_p1e-5_r1 (P2, b_mv2_belike, attempt 1)
+21:41:04 done  lih_1H_Z3_p1e-5_r1 wall=630s peak=0MB exit=99 killed=0 | ITER 31 eps -2.4455136954 -0.3016887095 etot -8.9830529312 dE 1.147e-11 update 2.267e-07 nodes 1104 rss_now_mb 3630 rss_peak_mb 5174 wall_s 628.96
+21:41:04 start hlike_CF-4c_Z18_p1e-5_r1_E2_WHOLE_NORM=2 (P2, b4c_cf, attempt 1)
+21:43:06 done  hlike_CF-4c_Z18_p1e-5_r1_E2_WHOLE_NORM=2 wall=122s peak=4364MB exit=0 killed=0 | ITER 0 eps -323.9997098779 etot -323.9997098779 dE -3.240e+02 update 1.623e-01 nodes 2272 rss_now_mb 1324 rss_peak_mb 1324 wall_s 3.81
+run_e123: finished, ran 46 (failures recorded: 0), skipped 0 already done
+21:43:06 start belike_CF-4c_Z36_p1e-4_r2 (P3, b4c_cf, attempt 1)

@@ -1,0 +1,3 @@
+start: 1 pairs, smallest overlap eigenvalue 1.000e+00
+saved 1 packed covariant trees to /Users/jamas6808/Library/CloudStorage/OneDrive-UiTOffice365/Desktop/PhD/mrcpp/origin/benchmarks/mv/results/v3_trees/hlike_Z1_p1e-06_c137.036_1H_P*.tree
+run_capped: peak RSS 2286 MB (cap 28 GB), exit 0, killed=0, timeout=0

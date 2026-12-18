@@ -1,0 +1,29 @@
+it  0  eps = -307.53723274  <J-K> = 11.06249135  Etot = -626.13695683  d_eps = -1.51e+02  nodes = 2272
+it  1  eps = -145.32696380  <J-K> = 13.14781622  Etot = -303.80174382  d_eps = 1.62e+02  nodes = 2336
+it  2  eps = -150.21817550  <J-K> = 11.92893638  Etot = -312.36528737  d_eps = -4.89e+00  nodes = 7008
+it  3  eps = -151.16706352  <J-K> = 11.47619348  Etot = -313.81032052  d_eps = -9.49e-01  nodes = 7328
+it  4  eps = -151.41575472  <J-K> = 11.27719764  Etot = -314.10870709  d_eps = -2.49e-01  nodes = 7328
+it  5  eps = -151.49596509  <J-K> = 11.18406587  Etot = -314.17599605  d_eps = -8.02e-02  nodes = 7328
+it  6  eps = -151.52615320  <J-K> = 11.13931481  Etot = -314.19162121  d_eps = -3.02e-02  nodes = 2272
+it  7  eps = -151.53881860  <J-K> = 11.11756000  Etot = -314.19519720  d_eps = -1.27e-02  nodes = 2272
+it  8  eps = -151.54452425  <J-K> = 11.10692923  Etot = -314.19597774  d_eps = -5.71e-03  nodes = 2272
+it  9  eps = -151.54734075  <J-K> = 11.10172297  Etot = -314.19640447  d_eps = -2.82e-03  nodes = 2272
+it 10  eps = -151.54864302  <J-K> = 11.09917355  Etot = -314.19645958  d_eps = -1.30e-03  nodes = 2272
+it 11  eps = -151.54927524  <J-K> = 11.09792382  Etot = -314.19647429  d_eps = -6.32e-04  nodes = 2272
+it 12  eps = -151.54958388  <J-K> = 11.09731117  Etot = -314.19647892  d_eps = -3.09e-04  nodes = 2272
+it 13  eps = -151.54973462  <J-K> = 11.09701085  Etot = -314.19648009  d_eps = -1.51e-04  nodes = 2272
+it 14  eps = -151.54980843  <J-K> = 11.09686363  Etot = -314.19648049  d_eps = -7.38e-05  nodes = 2272
+it 15  eps = -151.54984459  <J-K> = 11.09679147  Etot = -314.19648064  d_eps = -3.62e-05  nodes = 2272
+it 16  eps = -151.54986230  <J-K> = 11.09675610  Etot = -314.19648071  d_eps = -1.77e-05  nodes = 2272
+it 17  eps = -151.54987099  <J-K> = 11.09673877  Etot = -314.19648074  d_eps = -8.68e-06  nodes = 2272
+it 18  eps = -151.54987524  <J-K> = 11.09673027  Etot = -314.19648075  d_eps = -4.26e-06  nodes = 2272
+CHECK  <b|a> = 5.05e-29 + i -1.01e-28
+RESULT 4c-He Z=18 prec=1e-05 k=7  eps=-151.54987524  Etot(shifted)=-314.19648075  nodes=2272  sizeKB=145408
+STAGE add           4.594 s
+STAGE crop          0.106 s
+STAGE density       5.810 s
+STAGE derivative   11.664 s
+STAGE helmholtz   780.509 s
+STAGE poisson      25.679 s
+STAGE product      26.096 s
+STAGE transition   20.943 s

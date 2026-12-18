@@ -1,0 +1,23 @@
+ITER 0 eps -6383.9881774617 etot -6383.9881774617 dE -6.384e+03 update 3.862e-01 nodes 840 rss_now_mb 1360 rss_peak_mb 1360 wall_s 6.44
+ITER 1 eps -3858.9974958109 etot -3858.9974958109 dE 2.525e+03 update 9.151e-02 nodes 840 rss_now_mb 1452 rss_peak_mb 1452 wall_s 12.28
+ITER 2 eps -3545.3568470310 etot -3545.3568470310 dE 3.136e+02 update 2.472e-02 nodes 840 rss_now_mb 1453 rss_peak_mb 1453 wall_s 18.22
+ITER 3 eps -3528.4441878814 etot -3528.4441878814 dE 1.691e+01 update 8.510e-03 nodes 840 rss_now_mb 1453 rss_peak_mb 1453 wall_s 24.15
+ITER 4 eps -3527.2337812798 etot -3527.2337812798 dE 1.210e+00 update 3.486e-03 nodes 840 rss_now_mb 1453 rss_peak_mb 1453 wall_s 30.10
+ITER 5 eps -3526.9529729321 etot -3526.9529729321 dE 2.808e-01 update 1.231e-03 nodes 840 rss_now_mb 1453 rss_peak_mb 1453 wall_s 36.04
+ITER 6 eps -3526.9145107979 etot -3526.9145107979 dE 3.846e-02 update 6.972e-04 nodes 840 rss_now_mb 1453 rss_peak_mb 1453 wall_s 41.98
+ITER 7 eps -3526.9390735783 etot -3526.9390735783 dE -2.456e-02 update 2.882e-04 nodes 840 rss_now_mb 1453 rss_peak_mb 1453 wall_s 47.92
+ITER 8 eps -3526.9182742663 etot -3526.9182742663 dE 2.080e-02 update 2.173e-04 nodes 840 rss_now_mb 1453 rss_peak_mb 1453 wall_s 53.88
+ITER 9 eps -3526.9015610760 etot -3526.9015610760 dE 1.671e-02 update 1.182e-04 nodes 840 rss_now_mb 1453 rss_peak_mb 1453 wall_s 59.84
+ITER 10 eps -3526.8909234692 etot -3526.8909234692 dE 1.064e-02 update 8.442e-05 nodes 840 rss_now_mb 1454 rss_peak_mb 1454 wall_s 65.78
+ITER 11 eps -3526.8967721772 etot -3526.8967721772 dE -5.849e-03 update 5.087e-05 nodes 840 rss_now_mb 1454 rss_peak_mb 1454 wall_s 71.85
+ITER 12 eps -3526.8941627369 etot -3526.8941627369 dE 2.609e-03 update 3.374e-05 nodes 840 rss_now_mb 1454 rss_peak_mb 1454 wall_s 77.99
+ITER 13 eps -3526.8938212937 etot -3526.8938212937 dE 3.414e-04 update 2.056e-05 nodes 840 rss_now_mb 1454 rss_peak_mb 1454 wall_s 83.97
+STAGE crop              0.001 s
+STAGE exchange          2.030 s
+STAGE fock              1.927 s
+STAGE h0                1.847 s
+STAGE helmholtz        76.486 s
+STAGE orthonormalise    0.859 s
+STAGE poisson           0.000 s
+STAGE rotate            0.239 s
+PACK_TIME 0.67 s

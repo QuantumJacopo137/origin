@@ -1,0 +1,37 @@
+it  0  eps = -2866.19291724  <J-K> = 33.56158332  Etot = -5765.94741780  d_eps = -1.42e+03  nodes = 776
+ITER 0  wall 10.65 s  peakRSS 4760 MB
+it  1  eps = -1508.52785386  <J-K> = 39.10728927  Etot = -3056.16299698  d_eps = 1.36e+03  nodes = 776
+ITER 1  wall 10.72 s  peakRSS 4956 MB
+it  2  eps = -1479.57668278  <J-K> = 37.53764543  Etot = -2996.69101099  d_eps = 2.90e+01  nodes = 776
+ITER 2  wall 10.74 s  peakRSS 4956 MB
+it  3  eps = -1482.24760598  <J-K> = 36.55284529  Etot = -3001.04805726  d_eps = -2.67e+00  nodes = 776
+ITER 3  wall 10.77 s  peakRSS 4956 MB
+it  4  eps = -1483.06687807  <J-K> = 36.08863798  Etot = -3002.22239413  d_eps = -8.19e-01  nodes = 776
+ITER 4  wall 10.76 s  peakRSS 4956 MB
+it  5  eps = -1483.38490094  <J-K> = 35.86464827  Etot = -3002.63445016  d_eps = -3.18e-01  nodes = 776
+ITER 5  wall 10.93 s  peakRSS 4956 MB
+it  6  eps = -1483.48135339  <J-K> = 35.75218437  Etot = -3002.71489114  d_eps = -9.65e-02  nodes = 776
+ITER 6  wall 10.78 s  peakRSS 4956 MB
+it  7  eps = -1483.52721892  <J-K> = 35.69486897  Etot = -3002.74930681  d_eps = -4.59e-02  nodes = 776
+ITER 7  wall 10.91 s  peakRSS 4956 MB
+it  8  eps = -1483.54315278  <J-K> = 35.66514221  Etot = -3002.75144777  d_eps = -1.59e-02  nodes = 776
+ITER 8  wall 10.84 s  peakRSS 4956 MB
+it  9  eps = -1483.55169602  <J-K> = 35.64956060  Etot = -3002.75295264  d_eps = -8.54e-03  nodes = 776
+ITER 9  wall 11.72 s  peakRSS 4956 MB
+it 10  eps = -1483.55574319  <J-K> = 35.64132782  Etot = -3002.75281420  d_eps = -4.05e-03  nodes = 776
+ITER 10  wall 10.94 s  peakRSS 4956 MB
+it 11  eps = -1483.55786875  <J-K> = 35.63695455  Etot = -3002.75269204  d_eps = -2.13e-03  nodes = 776
+ITER 11  wall 11.35 s  peakRSS 4956 MB
+it 12  eps = -1483.55893568  <J-K> = 35.63462115  Etot = -3002.75249251  d_eps = -1.07e-03  nodes = 776
+ITER 12  wall 11.05 s  peakRSS 4956 MB
+it 13  eps = -1483.55952644  <J-K> = 35.63337236  Etot = -3002.75242523  d_eps = -5.91e-04  nodes = 776
+ITER 13  wall 10.94 s  peakRSS 4956 MB
+RESULT MV-He Z=54 prec=0.0001 k=7  eps=-1483.55952644  Etot(shifted)=-3002.75242523  nodes=776  sizeKB=198656
+STAGE crop          0.001 s
+STAGE density       2.708 s
+STAGE derivative    2.066 s
+STAGE h0            4.682 s
+STAGE helmholtz    82.700 s
+STAGE poisson      52.199 s
+STAGE product       6.816 s
+run_capped: peak RSS 4956 MB (cap 28 GB), exit 0, killed=0

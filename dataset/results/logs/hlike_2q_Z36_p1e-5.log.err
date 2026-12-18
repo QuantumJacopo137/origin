@@ -1,0 +1,105 @@
+  [stage project 0.02 s]
+  [stage project 0.04 s]
+  [stage derivative 0.03 s]
+init nodes: V 1096 pL 776 (norm 1.000000) pS 840 (norm 1.725e-02)
+  [stage product 0.18 s]
+  [stage helmholtz 11.39 s]
+VL 1160 VS 1160 gL 776 gS 840
+  [stage derivative 0.05 s]
+  [stage derivative 0.05 s]
+  [stage h0 0.13 s]
+nL 840 (3.542e+08) nS 840 (6.058e+06)
+  [stage crop 0.00 s]
+  [stage derivative 0.04 s]
+  [stage derivative 0.04 s]
+  [stage product 0.24 s]
+  [stage helmholtz 11.28 s]
+VL 1160 VS 1736 gL 776 gS 840
+  [stage derivative 0.04 s]
+  [stage derivative 0.04 s]
+  [stage h0 0.12 s]
+nL 840 (3.430e+08) nS 840 (5.997e+06)
+  [stage crop 0.00 s]
+  [stage derivative 0.04 s]
+  [stage derivative 0.04 s]
+  [stage product 0.24 s]
+  [stage helmholtz 11.32 s]
+VL 1160 VS 1736 gL 776 gS 840
+  [stage derivative 0.04 s]
+  [stage derivative 0.04 s]
+  [stage h0 0.13 s]
+nL 904 (3.446e+08) nS 840 (6.087e+06)
+  [stage crop 0.00 s]
+  [stage derivative 0.04 s]
+  [stage derivative 0.04 s]
+  [stage product 0.24 s]
+  [stage helmholtz 11.33 s]
+VL 1160 VS 1736 gL 776 gS 840
+  [stage derivative 0.04 s]
+  [stage derivative 0.04 s]
+  [stage h0 0.12 s]
+nL 904 (3.455e+08) nS 840 (6.137e+06)
+  [stage crop 0.00 s]
+  [stage derivative 0.04 s]
+  [stage derivative 0.04 s]
+  [stage product 0.24 s]
+  [stage helmholtz 11.32 s]
+VL 1160 VS 1736 gL 776 gS 840
+  [stage derivative 0.04 s]
+  [stage derivative 0.04 s]
+  [stage h0 0.13 s]
+nL 904 (3.459e+08) nS 840 (6.163e+06)
+  [stage crop 0.00 s]
+  [stage derivative 0.04 s]
+  [stage derivative 0.04 s]
+  [stage product 0.24 s]
+  [stage helmholtz 11.35 s]
+VL 1160 VS 1736 gL 776 gS 840
+  [stage derivative 0.04 s]
+  [stage derivative 0.04 s]
+  [stage h0 0.12 s]
+nL 904 (3.462e+08) nS 840 (6.177e+06)
+  [stage crop 0.00 s]
+  [stage derivative 0.04 s]
+  [stage derivative 0.04 s]
+  [stage product 0.24 s]
+  [stage helmholtz 11.34 s]
+VL 1160 VS 1736 gL 776 gS 840
+  [stage derivative 0.04 s]
+  [stage derivative 0.04 s]
+  [stage h0 0.12 s]
+nL 904 (3.463e+08) nS 840 (6.185e+06)
+  [stage crop 0.00 s]
+  [stage derivative 0.04 s]
+  [stage derivative 0.04 s]
+  [stage product 0.24 s]
+  [stage helmholtz 11.31 s]
+VL 1160 VS 1736 gL 776 gS 840
+  [stage derivative 0.04 s]
+  [stage derivative 0.04 s]
+  [stage h0 0.12 s]
+nL 904 (3.464e+08) nS 840 (6.189e+06)
+  [stage crop 0.00 s]
+  [stage derivative 0.04 s]
+  [stage derivative 0.04 s]
+  [stage product 0.24 s]
+  [stage helmholtz 11.48 s]
+VL 1160 VS 1736 gL 776 gS 840
+  [stage derivative 0.04 s]
+  [stage derivative 0.04 s]
+  [stage h0 0.13 s]
+nL 904 (3.464e+08) nS 840 (6.191e+06)
+  [stage crop 0.00 s]
+  [stage derivative 0.04 s]
+  [stage derivative 0.04 s]
+  [stage product 0.24 s]
+  [stage helmholtz 11.33 s]
+VL 1160 VS 1736 gL 776 gS 840
+  [stage derivative 0.04 s]
+  [stage derivative 0.04 s]
+  [stage h0 0.13 s]
+nL 904 (3.464e+08) nS 840 (6.192e+06)
+  [stage crop 0.00 s]
+  [stage derivative 0.05 s]
+  [stage derivative 0.04 s]
+run_capped: peak RSS 3630 MB (cap 28 GB), exit 0, killed=0

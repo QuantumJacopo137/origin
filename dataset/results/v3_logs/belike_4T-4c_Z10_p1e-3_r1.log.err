@@ -1,0 +1,2 @@
+start: nodes 1s 416  2s 352  overlap 7.03e-08
+run_capped: peak RSS 5691 MB (cap 28 GB), exit 0, killed=0, timeout=0

@@ -1,0 +1,5 @@
+  [stage project 0.02 s]
+  [stage project 0.03 s]
+  [stage derivative 0.02 s]
+init nodes: V 904 pL 648 (norm 1.000000) pS 712 (norm 8.521e-02)
+  [stage product 0.17 s]

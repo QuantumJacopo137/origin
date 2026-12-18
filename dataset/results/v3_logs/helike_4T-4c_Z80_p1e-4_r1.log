@@ -1,0 +1,25 @@
+it  0  eps = -6325.90475117  <J-K> = 49.81134751  Etot = -12701.62084984  d_eps = -3.15e+03  nodes = 2464
+it  1  eps = -3796.16911157  <J-K> = 56.56802454  Etot = -7648.90624768  d_eps = 2.53e+03  nodes = 2592
+it  2  eps = -3486.31667995  <J-K> = 58.65287614  Etot = -7031.28623604  d_eps = 3.10e+02  nodes = 2592
+it  3  eps = -3470.17397037  <J-K> = 57.99089315  Etot = -6998.33883388  d_eps = 1.61e+01  nodes = 2592
+it  4  eps = -3469.23820135  <J-K> = 57.74670317  Etot = -6996.22310587  d_eps = 9.36e-01  nodes = 2592
+it  5  eps = -3468.87526619  <J-K> = 57.67584451  Etot = -6995.42637689  d_eps = 3.63e-01  nodes = 2592
+it  6  eps = -3468.87391267  <J-K> = 57.65429440  Etot = -6995.40211973  d_eps = 1.35e-03  nodes = 2592
+it  7  eps = -3468.88828278  <J-K> = 57.66060376  Etot = -6995.43716932  d_eps = -1.44e-02  nodes = 2592
+it  8  eps = -3468.87007528  <J-K> = 57.66877535  Etot = -6995.40892592  d_eps = 1.82e-02  nodes = 2592
+it  9  eps = -3468.85976887  <J-K> = 57.67764179  Etot = -6995.39717953  d_eps = 1.03e-02  nodes = 2592
+it 10  eps = -3468.85226348  <J-K> = 57.68388253  Etot = -6995.38840950  d_eps = 7.51e-03  nodes = 2592
+it 11  eps = -3468.84599780  <J-K> = 57.68845487  Etot = -6995.38045046  d_eps = 6.27e-03  nodes = 2592
+it 12  eps = -3468.84245161  <J-K> = 57.69140163  Etot = -6995.37630486  d_eps = 3.55e-03  nodes = 2592
+it 13  eps = -3468.84106646  <J-K> = 57.69334883  Etot = -6995.37548175  d_eps = 1.39e-03  nodes = 2592
+it 14  eps = -3468.83977776  <J-K> = 57.69457008  Etot = -6995.37412560  d_eps = 1.29e-03  nodes = 2592
+CHECK  <b|a> = 5.65e-27 + i -8.08e-28
+RESULT 4c-He Z=80 prec=0.0001 k=7  eps=-3468.83977776  Etot(shifted)=-6995.37412560  nodes=2592  sizeKB=165888
+STAGE add           3.719 s
+STAGE crop          0.012 s
+STAGE density       3.881 s
+STAGE derivative    3.343 s
+STAGE helmholtz   202.672 s
+STAGE poisson      17.068 s
+STAGE product      10.149 s
+STAGE transition    4.295 s

@@ -1,0 +1,16 @@
+ITER 0 eps -11.7533598273 -0.4600613836 etot -28.4439011147 dE -2.844e+01 update 1.887e-01 nodes 1248 rss_now_mb 1034 rss_peak_mb 1034 wall_s 3.73
+ITER 1 eps -4.1759469928 -0.2954896182 etot -13.7390166090 dE 1.470e+01 update 1.433e-01 nodes 1312 rss_now_mb 1823 rss_peak_mb 1823 wall_s 12.01
+ITER 2 eps -4.7063555155 -0.3200226724 etot -14.5659343680 dE -8.269e-01 update 3.950e-02 nodes 1184 rss_now_mb 2025 rss_peak_mb 2025 wall_s 20.31
+ITER 3 eps -4.7271894366 -0.3339105699 etot -14.6428131728 dE -7.688e-02 update 3.389e-02 nodes 1248 rss_now_mb 2033 rss_peak_mb 2033 wall_s 28.56
+ITER 4 eps -4.7086189529 -0.3337149864 etot -14.6554979897 dE -1.268e-02 update 1.535e-02 nodes 1312 rss_now_mb 2034 rss_peak_mb 2034 wall_s 38.14
+ITER 5 eps -4.6970812257 -0.3082959491 etot -14.6064600790 dE 4.904e-02 update 1.962e-02 nodes 1312 rss_now_mb 2034 rss_peak_mb 2034 wall_s 46.88
+ITER 6 eps -4.7186113306 -0.3103572393 etot -14.6037271602 dE 2.733e-03 update 7.788e-03 nodes 1312 rss_now_mb 2038 rss_peak_mb 2038 wall_s 55.69
+ITER 7 eps -4.7274841657 -0.3112221121 etot -14.6034777198 dE 2.494e-04 update 3.048e-03 nodes 1248 rss_now_mb 2038 rss_peak_mb 2038 wall_s 64.09
+ITER 8 eps -4.7317382573 -0.3340095666 etot -14.6503450354 dE -4.687e-02 update 2.398e-02 nodes 1248 rss_now_mb 2038 rss_peak_mb 2038 wall_s 72.82
+ITER 9 eps -4.7076444830 -0.3326459618 etot -14.6548824447 dE -4.537e-03 update 9.718e-03 nodes 1312 rss_now_mb 2038 rss_peak_mb 2038 wall_s 81.55
+ITER 10 eps -4.6967480032 -0.3077246374 etot -14.6058042700 dE 4.908e-02 update 2.170e-02 nodes 1312 rss_now_mb 2039 rss_peak_mb 2039 wall_s 90.30
+ITER 11 eps -4.7185208702 -0.3101456338 etot -14.6033995579 dE 2.405e-03 update 8.583e-03 nodes 1312 rss_now_mb 2039 rss_peak_mb 2039 wall_s 98.81
+ITER 12 eps -4.7274933362 -0.3111579214 etot -14.6033565492 dE 4.301e-05 update 3.315e-03 nodes 1248 rss_now_mb 2043 rss_peak_mb 2043 wall_s 107.09
+ITER 13 eps -4.7317517275 -0.3339884404 etot -14.6502992441 dE -4.694e-02 update 2.388e-02 nodes 1248 rss_now_mb 2043 rss_peak_mb 2043 wall_s 115.33
+ITER 14 eps -4.7076621946 -0.3326404115 etot -14.6548720937 dE -4.573e-03 update 9.687e-03 nodes 1312 rss_now_mb 2043 rss_peak_mb 2043 wall_s 123.90
+ITER 15 eps -4.6967546047 -0.3077213588 etot -14.6057977327 dE 4.907e-02 update 2.171e-02 nodes 1312 rss_now_mb 2043 rss_peak_mb 2043 wall_s 132.73

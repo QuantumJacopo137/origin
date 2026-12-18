@@ -1,0 +1,25 @@
+it  0  eps = -162.7012344327  d = -7.01e-01  Im = -8.0e-15  nodes = 2272
+ITER 0  wall 3.79 s  peakRSS 1416 MB
+it  1  eps = -162.7006053039  d = 6.29e-04  Im = -2.6e-15  nodes = 2272
+ITER 1  wall 11.44 s  peakRSS 2498 MB
+it  2  eps = -162.7037078721  d = -3.10e-03  Im = -1.6e-14  nodes = 2272
+ITER 2  wall 17.18 s  peakRSS 3188 MB
+it  3  eps = -162.7045996659  d = -8.92e-04  Im = 6.8e-16  nodes = 2272
+ITER 3  wall 16.78 s  peakRSS 3460 MB
+it  4  eps = -162.7047964182  d = -1.97e-04  Im = -1.1e-14  nodes = 2272
+ITER 4  wall 16.82 s  peakRSS 3644 MB
+it  5  eps = -162.7048632029  d = -6.68e-05  Im = -4.8e-16  nodes = 2272
+ITER 5  wall 16.96 s  peakRSS 3661 MB
+it  6  eps = -162.7048824671  d = -1.93e-05  Im = -1.5e-14  nodes = 2272
+ITER 6  wall 16.58 s  peakRSS 3827 MB
+it  7  eps = -162.7048853415  d = -2.87e-06  Im = -2.8e-14  nodes = 2272
+ITER 7  wall 17.01 s  peakRSS 4019 MB
+it  8  eps = -162.7048859478  d = -6.06e-07  Im = 2.9e-14  nodes = 2272
+ITER 8  wall 17.23 s  peakRSS 4037 MB
+RESULT Z=18 prec=1e-05 k=7  eps=-162.7048859478  analytic=-162.7048581155  err=2.78e-05  err/prec=2.78  nodes=2272  sizeKB=145408
+STAGE add           1.879 s
+STAGE crop          0.007 s
+STAGE derivative    1.439 s
+STAGE helmholtz   120.715 s
+STAGE product       3.841 s
+STAGE project       0.058 s

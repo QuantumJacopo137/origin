@@ -1,0 +1,65 @@
+  [stage project 0.02 s]
+  [stage project 0.03 s]
+  [stage derivative 0.02 s]
+init nodes: V 1032 pL 584 (norm 1.000000) pS 648 (norm 4.313e-03)
+  [stage product 0.15 s]
+  [stage helmholtz 6.40 s]
+VL 1096 VS 1096 gL 584 gS 648
+  [stage derivative 0.04 s]
+  [stage derivative 0.04 s]
+  [stage h0 0.11 s]
+nL 584 (3.530e+08) nS 648 (1.519e+06)
+  [stage crop 0.00 s]
+  [stage derivative 0.03 s]
+  [stage derivative 0.03 s]
+  [stage product 0.18 s]
+  [stage helmholtz 6.41 s]
+VL 1096 VS 1096 gL 584 gS 648
+  [stage derivative 0.03 s]
+  [stage derivative 0.04 s]
+  [stage h0 0.10 s]
+nL 584 (3.502e+08) nS 648 (1.515e+06)
+  [stage crop 0.00 s]
+  [stage derivative 0.03 s]
+  [stage derivative 0.03 s]
+  [stage product 0.18 s]
+  [stage helmholtz 6.39 s]
+VL 1096 VS 1096 gL 584 gS 648
+  [stage derivative 0.03 s]
+  [stage derivative 0.04 s]
+  [stage h0 0.10 s]
+nL 584 (3.506e+08) nS 648 (1.521e+06)
+  [stage crop 0.00 s]
+  [stage derivative 0.03 s]
+  [stage derivative 0.03 s]
+  [stage product 0.18 s]
+  [stage helmholtz 6.44 s]
+VL 1096 VS 1096 gL 584 gS 648
+  [stage derivative 0.03 s]
+  [stage derivative 0.04 s]
+  [stage h0 0.10 s]
+nL 584 (3.509e+08) nS 648 (1.524e+06)
+  [stage crop 0.00 s]
+  [stage derivative 0.03 s]
+  [stage derivative 0.03 s]
+  [stage product 0.18 s]
+  [stage helmholtz 6.53 s]
+VL 1096 VS 1096 gL 584 gS 648
+  [stage derivative 0.03 s]
+  [stage derivative 0.04 s]
+  [stage h0 0.10 s]
+nL 584 (3.510e+08) nS 648 (1.526e+06)
+  [stage crop 0.00 s]
+  [stage derivative 0.03 s]
+  [stage derivative 0.03 s]
+  [stage product 0.18 s]
+  [stage helmholtz 6.39 s]
+VL 1096 VS 1096 gL 584 gS 648
+  [stage derivative 0.03 s]
+  [stage derivative 0.04 s]
+  [stage h0 0.10 s]
+nL 584 (3.510e+08) nS 648 (1.527e+06)
+  [stage crop 0.00 s]
+  [stage derivative 0.03 s]
+  [stage derivative 0.03 s]
+run_capped: peak RSS 2184 MB (cap 28 GB), exit 0, killed=0

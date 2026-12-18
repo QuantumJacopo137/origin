@@ -1,0 +1,8 @@
+  [stage project 0.02 s]
+  [stage project 0.03 s]
+  [stage derivative 0.03 s]
+  [stage density 0.18 s]
+  [stage poisson 2.14 s]
+  [stage product 0.51 s]
+  [stage derivative 0.04 s]
+  [stage derivative 0.04 s]

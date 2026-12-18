@@ -1,0 +1,9 @@
+{
+  "system": "belike", "Z": 4, "zH": 0, "npairs": 2, "nelec": 4,
+  "prec": 1e-05, "k": 7, "box_scale": -4, "box_corner": [-1,-1,-1], "box_n": [2,2,2], "max_depth": 25, "basis": "interpolating",
+  "packing": "1H", "c": 137.035999084, "iters": 18, "nodes": 1040, "etot": -14.575880937961, "eps": [-4.733478705090, -0.309325703078],
+  "converged": true, "status": "ok", "git_hash": "a735501-dirty", "build_id": "7314c377",
+  "content": "covariant_pack_v1", "pack_convention": "G", "sigma_beta": 1, "pack_prec": 1e-06, "partner_rule": "Pi_T = 2 Pi0 - Pi",
+  "gauge": {"jz_before": [-0.500000000877, 0.500000000159], "jz_after": [0.500000000877, 0.500000000161], "offdiag": [0.000000000052, 0.000001303554]},
+  "files_pack": ["belike_Z4_p1e-05_c137.036_1H_P0.tree", "belike_Z4_p1e-05_c137.036_1H_P1.tree"], "files_spinor": [], "files": ["belike_Z4_p1e-05_c137.036_1H_P0.tree", "belike_Z4_p1e-05_c137.036_1H_P1.tree"]
+}

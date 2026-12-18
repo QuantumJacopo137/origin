@@ -1,0 +1,23 @@
+ITER 0 eps -1.0000000656 etot -1.0000000656 dE -1.000e+00 update 1.443e-01 nodes 392 rss_now_mb 1271 rss_peak_mb 1271 wall_s 5.48
+ITER 1 eps -0.4820745712 etot -0.4820745712 dE 5.179e-01 update 8.098e-02 nodes 392 rss_now_mb 1541 rss_peak_mb 1541 wall_s 10.74
+ITER 2 eps -0.4967901872 etot -0.4967901872 dE -1.472e-02 update 3.317e-02 nodes 392 rss_now_mb 1541 rss_peak_mb 1541 wall_s 16.01
+ITER 3 eps -0.4993093392 etot -0.4993093392 dE -2.519e-03 update 1.553e-02 nodes 392 rss_now_mb 1558 rss_peak_mb 1558 wall_s 21.26
+ITER 4 eps -0.4998474658 etot -0.4998474658 dE -5.381e-04 update 7.601e-03 nodes 392 rss_now_mb 1558 rss_peak_mb 1558 wall_s 26.54
+ITER 5 eps -0.4999727868 etot -0.4999727868 dE -1.253e-04 update 3.780e-03 nodes 392 rss_now_mb 1558 rss_peak_mb 1558 wall_s 31.82
+ITER 6 eps -0.5000034479 etot -0.5000034479 dE -3.066e-05 update 1.890e-03 nodes 392 rss_now_mb 1559 rss_peak_mb 1559 wall_s 37.07
+ITER 7 eps -0.5000109358 etot -0.5000109358 dE -7.488e-06 update 9.472e-04 nodes 392 rss_now_mb 1559 rss_peak_mb 1559 wall_s 42.34
+ITER 8 eps -0.5000125856 etot -0.5000125856 dE -1.650e-06 update 4.748e-04 nodes 392 rss_now_mb 1559 rss_peak_mb 1559 wall_s 47.61
+ITER 9 eps -0.5000129984 etot -0.5000129984 dE -4.128e-07 update 2.379e-04 nodes 392 rss_now_mb 1559 rss_peak_mb 1559 wall_s 52.86
+ITER 10 eps -0.5000135833 etot -0.5000135833 dE -5.850e-07 update 1.189e-04 nodes 392 rss_now_mb 1559 rss_peak_mb 1559 wall_s 58.18
+ITER 11 eps -0.5000140071 etot -0.5000140071 dE -4.237e-07 update 5.936e-05 nodes 392 rss_now_mb 1559 rss_peak_mb 1559 wall_s 63.43
+ITER 12 eps -0.5000140178 etot -0.5000140178 dE -1.073e-08 update 2.970e-05 nodes 392 rss_now_mb 1559 rss_peak_mb 1559 wall_s 68.73
+ITER 13 eps -0.5000140195 etot -0.5000140195 dE -1.724e-09 update 1.486e-05 nodes 392 rss_now_mb 1559 rss_peak_mb 1559 wall_s 73.99
+STAGE crop              0.000 s
+STAGE exchange          2.174 s
+STAGE fock              0.934 s
+STAGE h0                0.881 s
+STAGE helmholtz        68.342 s
+STAGE orthonormalise    0.402 s
+STAGE poisson           0.000 s
+STAGE rotate            0.254 s
+PACK_TIME 0.31 s

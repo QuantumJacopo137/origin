@@ -1,0 +1,9 @@
+{
+  "system": "hgh1e", "Z": 80, "zH": 3.337, "npairs": 1, "nelec": 1,
+  "prec": 1e-05, "k": 7, "box_scale": -4, "box_corner": [-1,-1,-1], "box_n": [2,2,2], "max_depth": 25, "basis": "interpolating",
+  "packing": "1H", "c": 1370.35999084, "iters": 14, "nodes": 904, "etot": -3202.309391993796, "eps": [-3202.309391993796],
+  "converged": true, "status": "ok", "git_hash": "a735501-dirty", "build_id": "7314c377",
+  "content": "covariant_pack_v1", "pack_convention": "G", "sigma_beta": 1, "pack_prec": 1e-06, "partner_rule": "Pi_T = 2 Pi0 - Pi",
+  "gauge": {"jz_before": [0.500000001440], "jz_after": [0.500000001440], "offdiag": [0.000000000000]},
+  "files_pack": ["hgh1e_Z80_p1e-05_c1370.36_1H_P0.tree"], "files_spinor": [], "files": ["hgh1e_Z80_p1e-05_c1370.36_1H_P0.tree"]
+}

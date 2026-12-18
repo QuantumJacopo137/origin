@@ -1,0 +1,22 @@
+ITER 0 eps -1.0000000656 etot -1.0000000656 dE -1.000e+00 update 1.443e-01 nodes 392 rss_now_mb 1271 rss_peak_mb 1271 wall_s 5.47
+ITER 1 eps -0.4820745712 etot -0.4820745712 dE 5.179e-01 update 8.098e-02 nodes 392 rss_now_mb 1541 rss_peak_mb 1541 wall_s 10.65
+ITER 2 eps -0.4967901872 etot -0.4967901872 dE -1.472e-02 update 3.317e-02 nodes 392 rss_now_mb 1542 rss_peak_mb 1542 wall_s 16.25
+ITER 3 eps -0.4993093392 etot -0.4993093392 dE -2.519e-03 update 1.553e-02 nodes 392 rss_now_mb 1559 rss_peak_mb 1559 wall_s 21.51
+ITER 4 eps -0.4998474657 etot -0.4998474657 dE -5.381e-04 update 7.601e-03 nodes 392 rss_now_mb 1560 rss_peak_mb 1560 wall_s 26.79
+ITER 5 eps -0.4999727868 etot -0.4999727868 dE -1.253e-04 update 3.780e-03 nodes 392 rss_now_mb 1560 rss_peak_mb 1560 wall_s 32.03
+ITER 6 eps -0.5000034479 etot -0.5000034479 dE -3.066e-05 update 1.890e-03 nodes 392 rss_now_mb 1560 rss_peak_mb 1560 wall_s 37.39
+ITER 7 eps -0.5000109359 etot -0.5000109359 dE -7.488e-06 update 9.472e-04 nodes 392 rss_now_mb 1560 rss_peak_mb 1560 wall_s 42.65
+ITER 8 eps -0.5000125856 etot -0.5000125856 dE -1.650e-06 update 4.748e-04 nodes 392 rss_now_mb 1560 rss_peak_mb 1560 wall_s 47.97
+ITER 9 eps -0.5000129984 etot -0.5000129984 dE -4.127e-07 update 2.379e-04 nodes 392 rss_now_mb 1560 rss_peak_mb 1560 wall_s 53.28
+ITER 10 eps -0.5000135834 etot -0.5000135834 dE -5.850e-07 update 1.189e-04 nodes 392 rss_now_mb 1560 rss_peak_mb 1560 wall_s 58.59
+ITER 11 eps -0.5000140070 etot -0.5000140070 dE -4.236e-07 update 5.936e-05 nodes 392 rss_now_mb 1560 rss_peak_mb 1560 wall_s 63.92
+ITER 12 eps -0.5000140177 etot -0.5000140177 dE -1.076e-08 update 2.970e-05 nodes 392 rss_now_mb 1560 rss_peak_mb 1560 wall_s 69.24
+ITER 13 eps -0.5000140196 etot -0.5000140196 dE -1.804e-09 update 1.486e-05 nodes 392 rss_now_mb 1560 rss_peak_mb 1560 wall_s 74.58
+STAGE crop              0.000 s
+STAGE exchange          2.224 s
+STAGE fock              0.942 s
+STAGE h0                0.909 s
+STAGE helmholtz        68.791 s
+STAGE orthonormalise    0.419 s
+STAGE poisson           0.000 s
+STAGE rotate            0.262 s

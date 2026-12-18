@@ -1,0 +1,75 @@
+  [stage project 0.02 s]
+  [stage project 0.03 s]
+  [stage derivative 0.02 s]
+init nodes: V 968 pL 520 (norm 1.000000) pS 584 (norm 4.313e-03)
+  [stage product 0.14 s]
+  [stage helmholtz 2.42 s]
+VL 1032 VS 1032 gL 456 gS 520
+  [stage derivative 0.02 s]
+  [stage derivative 0.02 s]
+  [stage h0 0.07 s]
+nL 520 (3.529e+08) nS 520 (1.520e+06)
+  [stage crop 0.00 s]
+  [stage derivative 0.02 s]
+  [stage derivative 0.02 s]
+  [stage product 0.14 s]
+  [stage helmholtz 2.53 s]
+VL 1032 VS 1032 gL 456 gS 520
+  [stage derivative 0.02 s]
+  [stage derivative 0.02 s]
+  [stage h0 0.07 s]
+nL 520 (3.489e+08) nS 520 (1.513e+06)
+  [stage crop 0.00 s]
+  [stage derivative 0.02 s]
+  [stage derivative 0.02 s]
+  [stage product 0.14 s]
+  [stage helmholtz 2.56 s]
+VL 1032 VS 1032 gL 456 gS 520
+  [stage derivative 0.02 s]
+  [stage derivative 0.02 s]
+  [stage h0 0.06 s]
+nL 520 (3.492e+08) nS 520 (1.520e+06)
+  [stage crop 0.00 s]
+  [stage derivative 0.02 s]
+  [stage derivative 0.02 s]
+  [stage product 0.14 s]
+  [stage helmholtz 2.52 s]
+VL 1032 VS 1032 gL 456 gS 520
+  [stage derivative 0.02 s]
+  [stage derivative 0.02 s]
+  [stage h0 0.07 s]
+nL 520 (3.495e+08) nS 520 (1.524e+06)
+  [stage crop 0.00 s]
+  [stage derivative 0.02 s]
+  [stage derivative 0.02 s]
+  [stage product 0.14 s]
+  [stage helmholtz 2.53 s]
+VL 1032 VS 1032 gL 456 gS 520
+  [stage derivative 0.02 s]
+  [stage derivative 0.02 s]
+  [stage h0 0.06 s]
+nL 520 (3.497e+08) nS 520 (1.526e+06)
+  [stage crop 0.00 s]
+  [stage derivative 0.02 s]
+  [stage derivative 0.02 s]
+  [stage product 0.14 s]
+  [stage helmholtz 2.57 s]
+VL 1032 VS 1032 gL 456 gS 520
+  [stage derivative 0.02 s]
+  [stage derivative 0.02 s]
+  [stage h0 0.06 s]
+nL 520 (3.498e+08) nS 520 (1.527e+06)
+  [stage crop 0.00 s]
+  [stage derivative 0.02 s]
+  [stage derivative 0.02 s]
+  [stage product 0.14 s]
+  [stage helmholtz 2.64 s]
+VL 1032 VS 1032 gL 456 gS 520
+  [stage derivative 0.02 s]
+  [stage derivative 0.02 s]
+  [stage h0 0.06 s]
+nL 520 (3.498e+08) nS 520 (1.528e+06)
+  [stage crop 0.00 s]
+  [stage derivative 0.02 s]
+  [stage derivative 0.02 s]
+run_capped: peak RSS 1856 MB (cap 28 GB), exit 0, killed=0

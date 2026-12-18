@@ -1,0 +1,2 @@
+start: 2 pairs, smallest overlap eigenvalue 5.948e-02
+run_capped: peak RSS 2705 MB (cap 28 GB), exit 0, killed=0

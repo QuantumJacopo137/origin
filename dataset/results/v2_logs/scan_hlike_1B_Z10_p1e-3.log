@@ -1,0 +1,33 @@
+it  0  eps = -100.006605  E = -100.006605  dE = -1.00e+02  (Fock asym 8.6e-16, min S eig 1.00e+00)  nodes = 456
+ITER 0  wall 3.6 s  cpu 13.4 s  stored 114 MB  peakRSS 1235 MB
+it  1  eps = -48.448063  E = -48.448063  dE = 5.16e+01  (Fock asym 8.1e-14, min S eig 1.00e+00)  nodes = 456
+ITER 1  wall 3.1 s  cpu 11.9 s  stored 114 MB  peakRSS 1462 MB
+it  2  eps = -50.039572  E = -50.039572  dE = -1.59e+00  (Fock asym 1.7e-13, min S eig 1.00e+00)  nodes = 456
+ITER 2  wall 3.2 s  cpu 11.8 s  stored 114 MB  peakRSS 1472 MB
+it  3  eps = -50.247131  E = -50.247131  dE = -2.08e-01  (Fock asym 6.4e-14, min S eig 1.00e+00)  nodes = 456
+ITER 3  wall 3.1 s  cpu 11.8 s  stored 114 MB  peakRSS 1473 MB
+it  4  eps = -50.279505  E = -50.279505  dE = -3.24e-02  (Fock asym 1.0e-13, min S eig 1.00e+00)  nodes = 456
+ITER 4  wall 3.1 s  cpu 11.7 s  stored 114 MB  peakRSS 1485 MB
+it  5  eps = -50.282454  E = -50.282454  dE = -2.95e-03  (Fock asym 5.9e-14, min S eig 1.00e+00)  nodes = 456
+ITER 5  wall 3.1 s  cpu 11.6 s  stored 114 MB  peakRSS 1485 MB
+it  6  eps = -50.281130  E = -50.281130  dE = 1.32e-03  (Fock asym 8.9e-14, min S eig 1.00e+00)  nodes = 456
+ITER 6  wall 3.1 s  cpu 11.7 s  stored 114 MB  peakRSS 1485 MB
+it  7  eps = -50.279823  E = -50.279823  dE = 1.31e-03  (Fock asym 2.7e-14, min S eig 1.00e+00)  nodes = 456
+ITER 7  wall 3.1 s  cpu 11.6 s  stored 114 MB  peakRSS 1486 MB
+it  8  eps = -50.278981  E = -50.278981  dE = 8.43e-04  (Fock asym 2.4e-14, min S eig 1.00e+00)  nodes = 456
+ITER 8  wall 3.1 s  cpu 11.7 s  stored 114 MB  peakRSS 1486 MB
+it  9  eps = -50.278513  E = -50.278513  dE = 4.68e-04  (Fock asym 1.1e-13, min S eig 1.00e+00)  nodes = 456
+ITER 9  wall 3.2 s  cpu 11.8 s  stored 114 MB  peakRSS 1486 MB
+it 10  eps = -50.278333  E = -50.278333  dE = 1.80e-04  (Fock asym 5.7e-14, min S eig 1.00e+00)  nodes = 456
+ITER 10  wall 3.1 s  cpu 11.8 s  stored 114 MB  peakRSS 1487 MB
+RESULT MV2B-Be Z=10 prec=0.001 k=7 N=1  eps1s=-50.27833257 eps2s=0.00000000 Etot(shifted)=-50.27833257  nodes=456  sizeKB=116736  cpu=130.8 s  peakRSS=1487 MB  converged
+STAGE crop              0.001 s
+STAGE derivative        1.074 s
+STAGE exchange          2.215 s
+STAGE fock              1.363 s
+STAGE h0                1.583 s
+STAGE helmholtz        28.992 s
+STAGE orthonormalise    0.476 s
+STAGE poisson           0.000 s
+STAGE rotate            0.239 s
+run_capped: peak RSS 1486 MB (cap 28 GB), exit 0, killed=0

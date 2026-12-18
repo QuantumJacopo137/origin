@@ -1,0 +1,39 @@
+it  0  eps = -3492.7726060855  d = -2.93e+02  Im = 2.7e-13  nodes = 2464
+ITER 0  wall 2.20 s  peakRSS 1424 MB
+it  1  eps = -3487.5874224559  d = 5.19e+00  Im = 2.0e-13  nodes = 2528
+ITER 1  wall 7.02 s  peakRSS 2632 MB
+it  2  eps = -3509.6270097702  d = -2.20e+01  Im = -3.8e-14  nodes = 2528
+ITER 2  wall 18.75 s  peakRSS 4995 MB
+it  3  eps = -3520.3419300419  d = -1.07e+01  Im = -4.6e-13  nodes = 2592
+ITER 3  wall 17.07 s  peakRSS 5712 MB
+it  4  eps = -3524.3528240193  d = -4.01e+00  Im = -4.9e-13  nodes = 2592
+ITER 4  wall 16.42 s  peakRSS 6272 MB
+it  5  eps = -3525.8937179144  d = -1.54e+00  Im = 6.5e-13  nodes = 2592
+ITER 5  wall 16.10 s  peakRSS 6279 MB
+it  6  eps = -3526.3487430285  d = -4.55e-01  Im = 2.8e-13  nodes = 2592
+ITER 6  wall 16.08 s  peakRSS 6283 MB
+it  7  eps = -3526.5294478870  d = -1.81e-01  Im = -4.6e-13  nodes = 2592
+ITER 7  wall 15.81 s  peakRSS 6618 MB
+it  8  eps = -3526.5791084250  d = -4.97e-02  Im = 3.6e-13  nodes = 2592
+ITER 8  wall 16.51 s  peakRSS 6618 MB
+it  9  eps = -3526.5908541437  d = -1.17e-02  Im = -1.9e-13  nodes = 2592
+ITER 9  wall 16.54 s  peakRSS 6618 MB
+it 10  eps = -3526.5883441058  d = 2.51e-03  Im = -1.0e-13  nodes = 2592
+ITER 10  wall 16.34 s  peakRSS 6618 MB
+it 11  eps = -3526.5806185371  d = 7.73e-03  Im = 2.2e-13  nodes = 2592
+ITER 11  wall 16.09 s  peakRSS 6618 MB
+it 12  eps = -3526.5771967379  d = 3.42e-03  Im = -7.7e-13  nodes = 2592
+ITER 12  wall 16.13 s  peakRSS 6618 MB
+it 13  eps = -3526.5639615927  d = 1.32e-02  Im = 6.6e-13  nodes = 2592
+ITER 13  wall 16.44 s  peakRSS 6618 MB
+it 14  eps = -3526.5621644236  d = 1.80e-03  Im = 4.5e-14  nodes = 2592
+ITER 14  wall 16.03 s  peakRSS 6618 MB
+it 15  eps = -3526.5593850895  d = 2.78e-03  Im = 2.0e-13  nodes = 2592
+ITER 15  wall 16.00 s  peakRSS 6618 MB
+RESULT Z=80 prec=0.0001 k=7  eps=-3526.5593850895  analytic=-3532.1920934906  err=5.63e+00  err/prec=56327.08  nodes=2592  sizeKB=165888
+STAGE add           3.901 s
+STAGE crop          0.014 s
+STAGE derivative    3.475 s
+STAGE helmholtz   219.294 s
+STAGE product       4.935 s
+STAGE project       0.064 s

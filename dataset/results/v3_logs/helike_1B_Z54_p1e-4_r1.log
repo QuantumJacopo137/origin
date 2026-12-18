@@ -1,0 +1,23 @@
+ITER 0 eps -2866.1929172420 etot -5765.9474178499 dE -5.766e+03 update 2.713e-01 nodes 776 rss_now_mb 1355 rss_peak_mb 1355 wall_s 6.01
+ITER 1 eps -1508.5281095896 etot -3056.1632531082 dE 2.710e+03 update 5.402e-02 nodes 776 rss_now_mb 1470 rss_peak_mb 1470 wall_s 12.02
+ITER 2 eps -1479.5766653760 etot -2996.6909855021 dE 5.947e+01 update 2.360e-02 nodes 776 rss_now_mb 1470 rss_peak_mb 1470 wall_s 18.09
+ITER 3 eps -1482.2477807734 etot -3001.0482314613 dE -4.357e+00 update 1.122e-02 nodes 776 rss_now_mb 1470 rss_peak_mb 1470 wall_s 24.18
+ITER 4 eps -1483.0671452520 etot -3002.2226604822 dE -1.174e+00 update 5.361e-03 nodes 776 rss_now_mb 1470 rss_peak_mb 1470 wall_s 30.27
+ITER 5 eps -1483.3851830160 etot -3002.6347324124 dE -4.121e-01 update 2.682e-03 nodes 776 rss_now_mb 1470 rss_peak_mb 1470 wall_s 36.36
+ITER 6 eps -1483.4815993406 etot -3002.7151384851 dE -8.041e-02 update 1.361e-03 nodes 776 rss_now_mb 1470 rss_peak_mb 1470 wall_s 42.46
+ITER 7 eps -1483.5274568385 etot -3002.7495468246 dE -3.441e-02 update 7.041e-04 nodes 776 rss_now_mb 1470 rss_peak_mb 1470 wall_s 48.57
+ITER 8 eps -1483.5433894844 etot -3002.7516869432 dE -2.140e-03 update 3.682e-04 nodes 776 rss_now_mb 1470 rss_peak_mb 1470 wall_s 54.74
+ITER 9 eps -1483.5519369493 etot -3002.7531962383 dE -1.509e-03 update 1.942e-04 nodes 776 rss_now_mb 1374 rss_peak_mb 1470 wall_s 60.86
+ITER 10 eps -1483.5559949796 etot -3002.7530687937 dE 1.274e-04 update 1.030e-04 nodes 776 rss_now_mb 1406 rss_peak_mb 1470 wall_s 67.04
+ITER 11 eps -1483.5581203240 etot -3002.7529465545 dE 1.222e-04 update 5.494e-05 nodes 776 rss_now_mb 1407 rss_peak_mb 1470 wall_s 73.20
+ITER 12 eps -1483.5591871436 etot -3002.7527469746 dE 1.996e-04 update 2.938e-05 nodes 776 rss_now_mb 1407 rss_peak_mb 1470 wall_s 79.38
+ITER 13 eps -1483.5597778413 etot -3002.7526796748 dE 6.730e-05 update 1.580e-05 nodes 776 rss_now_mb 1407 rss_peak_mb 1470 wall_s 85.57
+STAGE crop              0.001 s
+STAGE exchange          2.285 s
+STAGE fock              1.706 s
+STAGE h0                1.618 s
+STAGE helmholtz        69.364 s
+STAGE orthonormalise    0.761 s
+STAGE poisson           9.027 s
+STAGE rotate            0.231 s
+run_capped: peak RSS 1470 MB (cap 28 GB), exit 0, killed=0, timeout=0

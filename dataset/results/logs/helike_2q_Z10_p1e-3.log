@@ -1,0 +1,22 @@
+it  0  eps = -44.15600482  <J> = 6.06212880  Etot = -94.37413845  d_eps = 2.84e+00  nodes = 848
+ITER 0  wall 4.25 s  peakRSS 2434 MB
+it  1  eps = -44.16172446  <J> = 6.05179336  Etot = -94.37524228  d_eps = -5.72e-03  nodes = 848
+ITER 1  wall 4.48 s  peakRSS 2434 MB
+it  2  eps = -44.16683726  <J> = 6.05073713  Etot = -94.38441164  d_eps = -5.11e-03  nodes = 848
+ITER 2  wall 4.31 s  peakRSS 2434 MB
+it  3  eps = -44.16828078  <J> = 6.05159282  Etot = -94.38815437  d_eps = -1.44e-03  nodes = 848
+ITER 3  wall 4.32 s  peakRSS 2434 MB
+it  4  eps = -44.16863279  <J> = 6.05243985  Etot = -94.38970544  d_eps = -3.52e-04  nodes = 848
+ITER 4  wall 4.32 s  peakRSS 2434 MB
+it  5  eps = -44.16864968  <J> = 6.05298740  Etot = -94.39028677  d_eps = -1.69e-05  nodes = 848
+ITER 5  wall 4.30 s  peakRSS 2434 MB
+RESULT QQ-He Z=10 prec=0.001 k=7  eps=-44.16864968  Etot(shifted)=-94.39028677  nodes=848  sizeKB=108544
+STAGE crop          0.000 s
+STAGE density       0.796 s
+STAGE derivative    0.570 s
+STAGE h0            0.421 s
+STAGE helmholtz    17.227 s
+STAGE poisson       4.216 s
+STAGE product       1.928 s
+STAGE project       0.038 s
+run_capped: peak RSS 2434 MB (cap 28 GB), exit 0, killed=0

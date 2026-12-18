@@ -1,0 +1,18 @@
+it  0  eps = -50.0714406063  d = -7.14e-02  nodes = 584
+ITER 0  wall 4.63 s  peakRSS 2883 MB
+it  1  eps = -50.0720246002  d = -5.84e-04  nodes = 584
+ITER 1  wall 4.71 s  peakRSS 2937 MB
+it  2  eps = -50.0724088634  d = -3.84e-04  nodes = 584
+ITER 2  wall 4.66 s  peakRSS 2937 MB
+it  3  eps = -50.0724495408  d = -4.07e-05  nodes = 584
+ITER 3  wall 4.65 s  peakRSS 2937 MB
+it  4  eps = -50.0724612522  d = -1.17e-05  nodes = 584
+ITER 4  wall 4.64 s  peakRSS 3065 MB
+RESULT MVTREE Z=10 prec=0.0001 k=7  eps=-50.0724612522  analytic=-50.0667420169  err=5.72e-03  rel/prec=1.14  nodes=584  sizeKB=149504
+STAGE crop          0.000 s
+STAGE derivative    0.478 s
+STAGE h0            1.076 s
+STAGE helmholtz    20.011 s
+STAGE product       0.626 s
+STAGE project       0.064 s
+run_capped: peak RSS 2937 MB (cap 28 GB), exit 0, killed=0

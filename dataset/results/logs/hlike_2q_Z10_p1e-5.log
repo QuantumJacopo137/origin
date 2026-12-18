@@ -1,0 +1,20 @@
+it  0  eps = -50.0664994913  d = -6.65e-02  nodes = 1360
+ITER 0  wall 10.79 s  peakRSS 2556 MB
+it  1  eps = -50.0666293354  d = -1.30e-04  nodes = 1360
+ITER 1  wall 10.68 s  peakRSS 2580 MB
+it  2  eps = -50.0666584255  d = -2.91e-05  nodes = 1360
+ITER 2  wall 10.70 s  peakRSS 2580 MB
+it  3  eps = -50.0666654820  d = -7.06e-06  nodes = 1360
+ITER 3  wall 10.69 s  peakRSS 2661 MB
+it  4  eps = -50.0666672123  d = -1.73e-06  nodes = 1360
+ITER 4  wall 10.74 s  peakRSS 2738 MB
+it  5  eps = -50.0666676520  d = -4.40e-07  nodes = 1360
+ITER 5  wall 10.83 s  peakRSS 2741 MB
+RESULT QQ Z=10 prec=1e-05 k=7  eps=-50.0666676520  analytic=-50.0667420169  err=7.44e-05  rel/prec=0.15  nodes=1360  sizeKB=174080
+STAGE crop          0.001 s
+STAGE derivative    0.844 s
+STAGE h0            0.607 s
+STAGE helmholtz    59.270 s
+STAGE product       1.218 s
+STAGE project       0.054 s
+run_capped: peak RSS 2740 MB (cap 28 GB), exit 0, killed=0

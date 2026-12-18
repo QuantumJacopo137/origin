@@ -1,0 +1,9 @@
+{
+  "system": "lih", "Z": 3, "zH": 3.015, "npairs": 2, "nelec": 4,
+  "prec": 1e-05, "k": 7, "box_scale": -4, "box_corner": [-1,-1,-1], "box_n": [2,2,2], "max_depth": 25, "basis": "interpolating",
+  "packing": "1H", "c": 137.035999084, "iters": 32, "nodes": 1104, "etot": -8.983052931218, "eps": [-2.445513695413, -0.301688709453],
+  "converged": true, "status": "ok", "git_hash": "a735501-dirty", "build_id": "7314c377",
+  "content": "spinor", "pack_convention": "G", "sigma_beta": 1, "pack_prec": 1e-06, "partner_rule": "Pi_T = 2 Pi0 - Pi",
+  "gauge": {"jz_before": [0.500000000047, 0.500000000193], "jz_after": [0.500000000047, 0.500000000193], "offdiag": [0.000000000062, 0.000000463028]},
+  "files_pack": [], "files_spinor": ["lih_Z3_p1e-05_c137.036_1H_U0.tree", "lih_Z3_p1e-05_c137.036_1H_U1.tree"], "files": ["lih_Z3_p1e-05_c137.036_1H_U0.tree", "lih_Z3_p1e-05_c137.036_1H_U1.tree"]
+}

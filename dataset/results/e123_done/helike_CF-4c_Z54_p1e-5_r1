@@ -1,0 +1,12 @@
+22:01:01 done  belike_CF-4c_Z36_p1e-5_r1 wall=0s peak=22:01:00MB exit=done killed=hlike_CF-4c_Z54_p1e-5_r1 | 
+22:01:01 start helike_CF-4c_Z54_p1e-5_r1 (P4, 22:01:01 done  belike_CF-4c_Z36_p1e-5_r1 wall=0s peak=22:01:00MB exit=done killed=hlike_CF-4c_Z54_p1e-5_r1 | 
+
+22:01:02 crash of helike_CF-4c_Z54_p1e-5_r1 (exit 0), retrying once
+22:01:02 start helike_CF-4c_Z54_p1e-5_r1 (P4, 22:01:01 done  belike_CF-4c_Z36_p1e-5_r1 wall=0s peak=22:01:00MB exit=done killed=hlike_CF-4c_Z54_p1e-5_r1 | 
+
+ok
+22:01:01 done  belike_CF-4c_Z36_p1e-5_r1 wall=0s peak=22:01:00MB exit=done killed=hlike_CF-4c_Z54_p1e-5_r1 | 
+22:01:01 start helike_CF-4c_Z54_p1e-5_r1 (P4, 22:01:01 done  belike_CF-4c_Z36_p1e-5_r1 wall=0s peak=22:01:00MB exit=done killed=hlike_CF-4c_Z54_p1e-5_r1 | 
+
+22:01:02 crash of helike_CF-4c_Z54_p1e-5_r1 (exit 0), retrying once
+22:01:02 start helike_CF-4c_Z54_p1e-5_r1 (P4, 22:01:01 done  belike_CF-4c_Z36_p1e-5_r1 wall=0s peak=22:01:00MB exit=done killed=hlike_CF-4c_Z54_p1e-5_r1 | 

@@ -1,0 +1,9 @@
+{
+  "system": "helike", "Z": 36, "zH": 0, "npairs": 1, "nelec": 2,
+  "prec": 1e-05, "k": 7, "box_scale": -4, "box_corner": [-1,-1,-1], "box_n": [2,2,2], "max_depth": 25, "basis": "interpolating",
+  "packing": "1H", "c": 137.035999084, "iters": 18, "nodes": 840, "etot": -1296.091365155560, "eps": [-636.615144061856],
+  "converged": true, "status": "ok", "git_hash": "a735501-dirty", "build_id": "7314c377",
+  "content": "covariant_pack_v1", "pack_convention": "G", "sigma_beta": 1, "pack_prec": 1e-06, "partner_rule": "Pi_T = 2 Pi0 - Pi",
+  "gauge": {"jz_before": [0.499999976377], "jz_after": [0.499999976377], "offdiag": [0.000000000000]},
+  "files_pack": ["helike_Z36_p1e-05_c137.036_1H_P0.tree"], "files_spinor": [], "files": ["helike_Z36_p1e-05_c137.036_1H_P0.tree"]
+}

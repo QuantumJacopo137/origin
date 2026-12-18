@@ -1,0 +1,39 @@
+it  0  eps = -6325.90475117  <J-K> = 49.81134751  Etot = -12701.62084984  d_eps = -3.15e+03  nodes = 840
+ITER 0  wall 7.35 s  peakRSS 5071 MB
+it  1  eps = -3796.16911157  <J-K> = 56.56802454  Etot = -7648.90624768  d_eps = 2.53e+03  nodes = 840
+ITER 1  wall 7.32 s  peakRSS 5379 MB
+it  2  eps = -3486.17385448  <J-K> = 58.65291780  Etot = -7031.00062677  d_eps = 3.10e+02  nodes = 840
+ITER 2  wall 7.43 s  peakRSS 5379 MB
+it  3  eps = -3470.17349635  <J-K> = 57.99072705  Etot = -6998.33771975  d_eps = 1.60e+01  nodes = 840
+ITER 3  wall 7.46 s  peakRSS 5379 MB
+it  4  eps = -3469.02340457  <J-K> = 57.74703478  Etot = -6995.79384391  d_eps = 1.15e+00  nodes = 840
+ITER 4  wall 7.47 s  peakRSS 5379 MB
+it  5  eps = -3468.91301610  <J-K> = 57.67584390  Etot = -6995.50187610  d_eps = 1.10e-01  nodes = 840
+ITER 5  wall 7.57 s  peakRSS 5379 MB
+it  6  eps = -3468.87834547  <J-K> = 57.65521276  Etot = -6995.41190369  d_eps = 3.47e-02  nodes = 840
+ITER 6  wall 7.46 s  peakRSS 5379 MB
+it  7  eps = -3468.89615427  <J-K> = 57.66209165  Etot = -6995.45440019  d_eps = -1.78e-02  nodes = 840
+ITER 7  wall 7.44 s  peakRSS 5379 MB
+it  8  eps = -3468.86945310  <J-K> = 57.67065263  Etot = -6995.40955883  d_eps = 2.67e-02  nodes = 840
+ITER 8  wall 7.45 s  peakRSS 5379 MB
+it  9  eps = -3468.89823614  <J-K> = 57.67977522  Etot = -6995.47624750  d_eps = -2.88e-02  nodes = 840
+ITER 9  wall 7.46 s  peakRSS 5379 MB
+it 10  eps = -3468.88879800  <J-K> = 57.68636210  Etot = -6995.46395809  d_eps = 9.44e-03  nodes = 840
+ITER 10  wall 7.58 s  peakRSS 5379 MB
+it 11  eps = -3468.88927267  <J-K> = 57.69116224  Etot = -6995.46970758  d_eps = -4.75e-04  nodes = 840
+ITER 11  wall 7.44 s  peakRSS 5379 MB
+it 12  eps = -3468.88559579  <J-K> = 57.69428206  Etot = -6995.46547364  d_eps = 3.68e-03  nodes = 840
+ITER 12  wall 7.44 s  peakRSS 5379 MB
+it 13  eps = -3468.88470138  <J-K> = 57.69634295  Etot = -6995.46574571  d_eps = 8.94e-04  nodes = 840
+ITER 13  wall 7.43 s  peakRSS 5379 MB
+it 14  eps = -3468.88330401  <J-K> = 57.69763792  Etot = -6995.46424594  d_eps = 1.40e-03  nodes = 840
+ITER 14  wall 7.44 s  peakRSS 5379 MB
+RESULT MV-He Z=80 prec=0.0001 k=7  eps=-3468.88330401  Etot(shifted)=-6995.46424594  nodes=840  sizeKB=215040
+STAGE crop          0.001 s
+STAGE density       2.889 s
+STAGE derivative    2.112 s
+STAGE h0            4.950 s
+STAGE helmholtz    84.044 s
+STAGE poisson       9.643 s
+STAGE product       6.264 s
+run_capped: peak RSS 5379 MB (cap 28 GB), exit 0, killed=0

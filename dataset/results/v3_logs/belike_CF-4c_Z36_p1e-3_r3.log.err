@@ -1,0 +1,14 @@
+start: 2 pairs, smallest overlap eigenvalue 9.729e-01
+warning: Fock matrix asymmetry 1.54e+00
+warning: Fock matrix asymmetry 1.40e+00
+warning: Fock matrix asymmetry 1.52e+00
+warning: Fock matrix asymmetry 1.28e+00
+warning: Fock matrix asymmetry 1.21e+00
+warning: Fock matrix asymmetry 1.17e+00
+warning: Fock matrix asymmetry 1.14e+00
+warning: Fock matrix asymmetry 1.12e+00
+warning: Fock matrix asymmetry 1.12e+00
+warning: Fock matrix asymmetry 1.11e+00
+warning: Fock matrix asymmetry 1.11e+00
+warning: Fock matrix asymmetry 1.11e+00
+run_capped: peak RSS 5012 MB (cap 28 GB), exit 0, killed=0, timeout=0

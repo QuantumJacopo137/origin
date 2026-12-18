@@ -1,0 +1,22 @@
+ITER 0 eps -99.9999800468 etot -99.9999800468 dE -1.000e+02 update 1.500e-01 nodes 1360 rss_now_mb 1167 rss_peak_mb 1167 wall_s 5.05
+ITER 1 eps -48.3560464937 etot -48.3560464937 dE 5.164e+01 update 7.961e-02 nodes 1360 rss_now_mb 1579 rss_peak_mb 1579 wall_s 15.40
+ITER 2 eps -49.7534672104 etot -49.7534672104 dE -1.397e+00 update 3.281e-02 nodes 1360 rss_now_mb 1625 rss_peak_mb 1659 wall_s 25.73
+ITER 3 eps -49.9976479478 etot -49.9976479478 dE -2.442e-01 update 1.540e-02 nodes 1360 rss_now_mb 1658 rss_peak_mb 1659 wall_s 36.13
+ITER 4 eps -50.0502366972 etot -50.0502366972 dE -5.259e-02 update 7.543e-03 nodes 1360 rss_now_mb 1659 rss_peak_mb 1659 wall_s 46.14
+ITER 5 eps -50.0626274378 etot -50.0626274378 dE -1.239e-02 update 3.756e-03 nodes 1360 rss_now_mb 1602 rss_peak_mb 1659 wall_s 56.18
+ITER 6 eps -50.0656373646 etot -50.0656373646 dE -3.010e-03 update 1.882e-03 nodes 1360 rss_now_mb 1567 rss_peak_mb 1659 wall_s 66.25
+ITER 7 eps -50.0664282072 etot -50.0664282072 dE -7.908e-04 update 9.450e-04 nodes 1360 rss_now_mb 1567 rss_peak_mb 1659 wall_s 76.30
+ITER 8 eps -50.0666015521 etot -50.0666015521 dE -1.733e-04 update 4.747e-04 nodes 1360 rss_now_mb 1568 rss_peak_mb 1659 wall_s 86.36
+ITER 9 eps -50.0666521914 etot -50.0666521914 dE -5.064e-05 update 2.384e-04 nodes 1360 rss_now_mb 1593 rss_peak_mb 1659 wall_s 96.41
+ITER 10 eps -50.0666640426 etot -50.0666640426 dE -1.185e-05 update 1.197e-04 nodes 1360 rss_now_mb 1602 rss_peak_mb 1659 wall_s 106.74
+ITER 11 eps -50.0666669524 etot -50.0666669524 dE -2.910e-06 update 6.006e-05 nodes 1360 rss_now_mb 1593 rss_peak_mb 1659 wall_s 116.81
+ITER 12 eps -50.0666676121 etot -50.0666676121 dE -6.597e-07 update 3.013e-05 nodes 1360 rss_now_mb 1602 rss_peak_mb 1659 wall_s 126.87
+STAGE crop              0.001 s
+STAGE exchange          2.949 s
+STAGE fock              1.246 s
+STAGE h0                1.941 s
+STAGE helmholtz       120.025 s
+STAGE orthonormalise    0.437 s
+STAGE poisson           0.000 s
+STAGE project           0.053 s
+STAGE rotate            0.000 s

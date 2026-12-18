@@ -1,0 +1,42 @@
+it  0  eps = -3493.3401132639  d = -2.93e+02  nodes = 904
+ITER 0  wall 9.55 s  peakRSS 4874 MB
+it  1  eps = -3488.4043803132  d = 4.94e+00  nodes = 904
+ITER 1  wall 9.44 s  peakRSS 5381 MB
+it  2  eps = -3511.5312276723  d = -2.31e+01  nodes = 968
+ITER 2  wall 9.97 s  peakRSS 5562 MB
+it  3  eps = -3522.5172505001  d = -1.10e+01  nodes = 968
+ITER 3  wall 10.09 s  peakRSS 5674 MB
+it  4  eps = -3527.0068946422  d = -4.49e+00  nodes = 968
+ITER 4  wall 10.14 s  peakRSS 5707 MB
+it  5  eps = -3528.8110375071  d = -1.80e+00  nodes = 968
+ITER 5  wall 10.16 s  peakRSS 6007 MB
+it  6  eps = -3529.4652132591  d = -6.54e-01  nodes = 968
+ITER 6  wall 10.52 s  peakRSS 6024 MB
+it  7  eps = -3529.7104472042  d = -2.45e-01  nodes = 968
+ITER 7  wall 10.24 s  peakRSS 6024 MB
+it  8  eps = -3529.7957789791  d = -8.53e-02  nodes = 968
+ITER 8  wall 10.25 s  peakRSS 6024 MB
+it  9  eps = -3529.8254277345  d = -2.96e-02  nodes = 968
+ITER 9  wall 10.28 s  peakRSS 6614 MB
+it 10  eps = -3529.8339168107  d = -8.49e-03  nodes = 968
+ITER 10  wall 10.32 s  peakRSS 6644 MB
+it 11  eps = -3529.8370847560  d = -3.17e-03  nodes = 968
+ITER 11  wall 10.34 s  peakRSS 6644 MB
+it 12  eps = -3529.8373269372  d = -2.42e-04  nodes = 968
+ITER 12  wall 10.42 s  peakRSS 6644 MB
+it 13  eps = -3529.8355139272  d = 1.81e-03  nodes = 968
+ITER 13  wall 10.37 s  peakRSS 6644 MB
+it 14  eps = -3529.8330505894  d = 2.46e-03  nodes = 968
+ITER 14  wall 10.34 s  peakRSS 6644 MB
+it 15  eps = -3529.8328557615  d = 1.95e-04  nodes = 968
+ITER 15  wall 10.33 s  peakRSS 6644 MB
+it 16  eps = -3529.8326554664  d = 2.00e-04  nodes = 968
+ITER 16  wall 10.36 s  peakRSS 6644 MB
+RESULT MVTREE Z=80 prec=1e-05 k=7  eps=-3529.8326554664  analytic=-3532.1920934906  err=2.36e+00  rel/prec=66.80  nodes=968  sizeKB=247808
+STAGE crop          0.001 s
+STAGE derivative    2.572 s
+STAGE h0            6.939 s
+STAGE helmholtz   155.434 s
+STAGE product       2.808 s
+STAGE project       0.093 s
+run_capped: peak RSS 6614 MB (cap 28 GB), exit 0, killed=0

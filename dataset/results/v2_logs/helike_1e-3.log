@@ -1,0 +1,30 @@
+it  0  eps = -2.338142  E = -5.738709  dE = -5.74e+00  (Fock asym 0.0e+00, min S eig 1.00e+00)  nodes = 264
+ITER 0  wall 1.8 s  cpu 6.5 s  stored 66 MB  peakRSS 1070 MB
+it  1  eps = -0.654054  E = -2.647054  dE = 3.09e+00  (Fock asym 5.1e-16, min S eig 1.00e+00)  nodes = 264
+ITER 1  wall 1.6 s  cpu 5.5 s  stored 66 MB  peakRSS 1297 MB
+it  2  eps = -0.913874  E = -2.868246  dE = -2.21e-01  (Fock asym 1.2e-16, min S eig 1.00e+00)  nodes = 200
+ITER 2  wall 1.3 s  cpu 4.6 s  stored 50 MB  peakRSS 1314 MB
+it  3  eps = -0.939419  E = -2.911368  dE = -4.31e-02  (Fock asym 1.2e-16, min S eig 1.00e+00)  nodes = 200
+ITER 3  wall 1.3 s  cpu 4.5 s  stored 50 MB  peakRSS 1316 MB
+it  4  eps = -0.938210  E = -2.912596  dE = -1.23e-03  (Fock asym 3.1e-16, min S eig 1.00e+00)  nodes = 200
+ITER 4  wall 1.3 s  cpu 4.6 s  stored 50 MB  peakRSS 1317 MB
+it  5  eps = -0.937628  E = -2.912185  dE = 4.11e-04  (Fock asym 2.9e-16, min S eig 1.00e+00)  nodes = 200
+ITER 5  wall 1.3 s  cpu 4.6 s  stored 50 MB  peakRSS 1317 MB
+it  6  eps = -0.937515  E = -2.912000  dE = 1.85e-04  (Fock asym 1.8e-16, min S eig 1.00e+00)  nodes = 200
+ITER 6  wall 1.3 s  cpu 4.6 s  stored 50 MB  peakRSS 1317 MB
+it  7  eps = -0.937505  E = -2.911936  dE = 6.33e-05  (Fock asym 1.1e-16, min S eig 1.00e+00)  nodes = 200
+ITER 7  wall 1.3 s  cpu 4.6 s  stored 50 MB  peakRSS 1317 MB
+it  8  eps = -0.937507  E = -2.911915  dE = 2.19e-05  (Fock asym 3.5e-16, min S eig 1.00e+00)  nodes = 200
+ITER 8  wall 1.3 s  cpu 4.7 s  stored 50 MB  peakRSS 1317 MB
+it  9  eps = -0.937510  E = -2.911906  dE = 8.28e-06  (Fock asym 1.9e-16, min S eig 1.00e+00)  nodes = 200
+ITER 9  wall 1.3 s  cpu 4.7 s  stored 50 MB  peakRSS 1317 MB
+RESULT MV2-Be Z=2 prec=0.001 k=7 N=1  eps1s=-0.93750962 eps2s=0.00000000 Etot(shifted)=-2.91190627  nodes=200  sizeKB=51200  cpu=48.9 s  peakRSS=1317 MB  converged
+STAGE crop              0.000 s
+STAGE derivative        0.327 s
+STAGE exchange          1.572 s
+STAGE fock              0.467 s
+STAGE h0                0.659 s
+STAGE helmholtz         9.552 s
+STAGE orthonormalise    0.148 s
+STAGE poisson           1.364 s
+STAGE rotate            0.284 s

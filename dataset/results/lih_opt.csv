@@ -1,0 +1,3 @@
+system,Z,layout,prec,k,iters,eps,etot,cpu_s,cpu_per_iter,wall_s,rss_mb,nodes,sizeKB,status,note
+lih,4,1bq,0.0001,7,27,-2.4453678974,-8.9838911952,1322.47,48.980,345.28,8755,688,176128,ok,
+lih,4,1bq,1e-05,7,32,-2.4455136175,-8.9830529323,3077.88,96.184,793.00,9210,1104,282624,ok,

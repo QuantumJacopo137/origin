@@ -1,0 +1,98 @@
+Fri Dec 11 17:46:43 CET 2026 campaign start
+Fri Dec 11 17:46:43 CET 2026 gate not passed: stop
+Fri Dec 11 17:47:42 CET 2026 campaign start
+Fri Dec 11 17:47:42 CET 2026 gate not passed: stop
+Fri Dec 11 18:00:09 CET 2026 campaign start
+Fri Dec 11 18:00:09 CET 2026 gate not passed: stop
+Fri Dec 11 19:04:50 CET 2026 campaign start
+run_v3: gate not passed for the current build (stamp 'build b0_helike (git a735501-dirty, build 7314c377)
+build b0_belike (git a735501-dirty, build 7314c377)
+build b0_lih (git a735501-dirty, build 7314c377)
+build b4c_cf (git a735501-dirty, build 7314c377)
+build b_qq_gen (git a735501-dirty, build 7314c377)
+build b_mv2_belike (git a735501-dirty, build 7314c377)
+build cov_maps (git a735501-dirty, build 7314c377)
+build dirac_radial (git a735501-dirty, build 7314c377)
+a735501-dirty 7314c377'). Run benchmarks/mv/build.sh and benchmarks/mv/gate_v3.sh first.
+Fri Dec 11 19:04:50 CET 2026 pass 1 done, retrying failures
+run_v3: gate not passed for the current build (stamp 'build b0_helike (git a735501-dirty, build 7314c377)
+build b0_belike (git a735501-dirty, build 7314c377)
+build b0_lih (git a735501-dirty, build 7314c377)
+build b4c_cf (git a735501-dirty, build 7314c377)
+build b_qq_gen (git a735501-dirty, build 7314c377)
+build b_mv2_belike (git a735501-dirty, build 7314c377)
+build cov_maps (git a735501-dirty, build 7314c377)
+build dirac_radial (git a735501-dirty, build 7314c377)
+a735501-dirty 7314c377'). Run benchmarks/mv/build.sh and benchmarks/mv/gate_v3.sh first.
+Fri Dec 11 19:04:50 CET 2026 campaign finished
+Fri Dec 11 19:05:43 CET 2026 campaign start
+run_v3: another runner holds benchmarks/mv/results/v3_lock (remove it if none is running)
+Fri Dec 11 19:05:43 CET 2026 pass 1 done, retrying failures
+run_v3: another runner holds benchmarks/mv/results/v3_lock (remove it if none is running)
+Fri Dec 11 19:05:43 CET 2026 campaign finished
+Fri Dec 11 19:06:39 CET 2026 campaign start
+19:06:39 start hgh_CF-4c_Z80_p1e-5_r1 (P0, b4c_cf, attempt 1)
+Fri Dec 11 20:55:01 CET 2026 pass 1 done, retrying failures
+20:55:01 start hgh_2q_Z80_p1e-5_r1 (P0, b_qq_gen, attempt 1)
+Fri Dec 11 21:06:53 CET 2026 campaign finished
+Fri Dec 11 21:07:04 CET 2026 full2 round 1
+21:07:04 start hgh_1B_Z80_p1e-5_r1 (P0, b_mv2_belike, attempt 1)
+Fri Dec 11 21:17:07 CET 2026 full2 round 2
+21:17:07 start hgh_1H_Z80_p1e-5_r1_SAVE_PACKED=_SAVE_TREES= (P0, b_mv2_belike, attempt 1)
+Fri Dec 11 21:27:04 CET 2026 full2 round 3
+21:27:04 start belike_CF-4c_Z80_p1e-5_r1 (P0, b4c_cf, attempt 1)
+Fri Dec 11 22:15:39 CET 2026 full2 round 4
+22:15:39 start belike_2q_Z80_p1e-5_r1 (P0, b_qq_gen, attempt 1)
+Fri Dec 11 22:28:06 CET 2026 full2 round 5
+22:28:06 start belike_1B_Z80_p1e-5_r1 (P0, b_mv2_belike, attempt 1)
+Fri Dec 11 22:38:19 CET 2026 full2 round 6
+22:38:19 start belike_1H_Z80_p1e-5_r1_SAVE_PACKED= (P0, b_mv2_belike, attempt 1)
+Fri Dec 11 22:48:33 CET 2026 full2 round 7
+22:48:34 start lih_CF-4c_Z3_p1e-5_r1 (P0, b4c_cf, attempt 1)
+Fri Dec 11 23:06:05 CET 2026 full2 round 8
+23:06:05 start lih_2q_Z3_p1e-5_r1 (P0, b_qq_gen, attempt 1)
+Fri Dec 11 23:20:10 CET 2026 full2 round 9
+23:20:10 start lih_1B_Z3_p1e-5_r1 (P0, b_mv2_belike, attempt 1)
+Fri Dec 11 23:30:29 CET 2026 full2 round 10
+23:30:29 start lih_1H_Z3_p1e-5_r1_SAVE_PACKED=_SAVE_TREES= (P0, b_mv2_belike, attempt 1)
+Fri Dec 11 23:40:48 CET 2026 full2 round 11
+23:40:48 start hlike_CF-4c_Z1_p1e-4_r1 (P0, b4c_cf, attempt 1)
+Fri Dec 11 23:41:51 CET 2026 full2 round 12
+Fri Dec 11 23:43:31 CET 2026 full2 round 13
+Fri Dec 11 23:44:49 CET 2026 full2 round 14
+23:44:49 start hlike_1H_Z1_p1e-4_r1 (P0, b_mv2_belike, attempt 1)
+Fri Dec 11 23:45:42 CET 2026 full2 round 15
+Fri Dec 11 23:47:48 CET 2026 full2 round 16
+23:47:49 start hlike_2q_Z10_p1e-4_r1 (P0, b_qq_gen, attempt 1)
+Fri Dec 11 23:49:13 CET 2026 full2 round 17
+23:49:13 start hlike_1B_Z10_p1e-4_r1 (P0, b_mv2_belike, attempt 1)
+Fri Dec 11 23:50:24 CET 2026 full2 round 18
+Fri Dec 11 23:52:18 CET 2026 full2 round 19
+23:52:19 start hlike_CF-4c_Z18_p1e-4_r1 (P0, b4c_cf, attempt 1)
+Fri Dec 11 23:53:41 CET 2026 full2 round 20
+23:53:41 start hlike_2q_Z18_p1e-4_r1 (P0, b_qq_gen, attempt 1)
+Fri Dec 11 23:55:10 CET 2026 full2 round 21
+23:55:10 start hlike_1B_Z18_p1e-4_r1 (P0, b_mv2_belike, attempt 1)
+Fri Dec 11 23:56:26 CET 2026 full2 round 22
+Mon Dec 14 07:42:04 CET 2026 full2: sweep of failed jobs
+08:07:30 start belike_CF-4c_Z4_p1e-3_r1 (P1, b4c_cf, attempt 1)
+08:20:06 done  belike_CF-4c_Z4_p1e-3_r1 wall=756s peak=0MB exit=99 killed=0 | 
+08:20:06 start belike_2q_Z4_p1e-3_r1 (P1, b_qq_gen, attempt 1)
+08:25:18 done  belike_2q_Z4_p1e-3_r1 wall=312s peak=0MB exit=99 killed=0 | 
+08:25:18 start belike_1B_Z4_p1e-3_r1 (P1, b_mv2_belike, attempt 1)
+08:30:23 done  belike_1B_Z4_p1e-3_r1 wall=304s peak=0MB exit=99 killed=0 | 
+08:30:23 start belike_1H_Z4_p1e-3_r1 (P1, b_mv2_belike, attempt 1)
+08:35:27 done  belike_1H_Z4_p1e-3_r1 wall=304s peak=0MB exit=99 killed=0 | 
+08:35:27 start belike_CF-4c_Z4_p1e-5_r1 (P1, b4c_cf, attempt 1)
+09:06:24 done  belike_CF-4c_Z4_p1e-5_r1 wall=1857s peak=0MB exit=99 killed=0 | 
+09:06:24 start belike_2q_Z4_p1e-5_r1 (P1, b_qq_gen, attempt 1)
+09:24:23 done  belike_2q_Z4_p1e-5_r1 wall=1079s peak=0MB exit=99 killed=0 | 
+09:24:23 start belike_2q_Z80_p1e-3_r1 (P1, b_qq_gen, attempt 1)
+09:37:26 done  belike_2q_Z80_p1e-3_r1 wall=783s peak=0MB exit=99 killed=0 | 
+09:37:27 start belike_4T-4c_Z80_p1e-3_r1 (P3, b0_belike, attempt 1)
+10:01:57 done  belike_4T-4c_Z80_p1e-3_r1 wall=1470s peak=0MB exit=99 killed=0 | 
+10:01:57 start lih_4T-4c_Z3_p1e-3_r1 (P3, b0_lih, attempt 1)
+10:10:56 done  lih_4T-4c_Z3_p1e-3_r1 wall=538s peak=0MB exit=99 killed=0 | 
+10:10:56 start belike_CF-4c_Z4_p1e-3_r2 (P3, b4c_cf, attempt 1)
+10:25:53 done  belike_CF-4c_Z4_p1e-3_r2 wall=897s peak=0MB exit=99 killed=0 | 
+10:25:53 start belike_2q_Z4_p1e-3_r2 (P3, b_qq_gen, attempt 1)

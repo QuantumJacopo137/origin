@@ -1,0 +1,9 @@
+{
+  "system": "hgh", "Z": 80, "zH": 3.337, "npairs": 2, "nelec": 4,
+  "prec": 1e-05, "k": 7, "box_scale": -4, "box_corner": [-1,-1,-1], "box_n": [2,2,2], "max_depth": 25, "basis": "interpolating",
+  "packing": "1H", "c": 137.035999084, "iters": 20, "nodes": 1872, "etot": -8722.565747674704, "eps": [-3435.325421231779, -853.250384918607],
+  "converged": true, "status": "ok", "git_hash": "a735501-dirty", "build_id": "7314c377",
+  "content": "spinor", "pack_convention": "G", "sigma_beta": 1, "pack_prec": 1e-06, "partner_rule": "Pi_T = 2 Pi0 - Pi",
+  "gauge": {"jz_before": [0.500000081189, -0.500000055179], "jz_after": [0.500000081189, 0.500000055179], "offdiag": [0.000000000000, 0.000000050843]},
+  "files_pack": [], "files_spinor": ["hgh_Z80_p1e-05_c137.036_1H_U0.tree", "hgh_Z80_p1e-05_c137.036_1H_U1.tree"], "files": ["hgh_Z80_p1e-05_c137.036_1H_U0.tree", "hgh_Z80_p1e-05_c137.036_1H_U1.tree"]
+}

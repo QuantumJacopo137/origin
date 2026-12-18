@@ -1,0 +1,35 @@
+  [stage project 0.02 s]
+  [stage project 0.01 s]
+  [stage derivative 0.01 s]
+init nodes: V 1032 pL 136 (norm 1.000000) pS 200 (norm 1.333e-05)
+  [stage product 0.15 s]
+  [stage helmholtz 1.09 s]
+VL 1096 VS 1096 gL 136 gS 200
+  [stage derivative 0.01 s]
+  [stage derivative 0.01 s]
+  [stage h0 0.03 s]
+nL 136 (3.526e+08) nS 200 (4.700e+03)
+  [stage crop 0.00 s]
+  [stage derivative 0.01 s]
+  [stage derivative 0.01 s]
+  [stage product 0.17 s]
+  [stage helmholtz 1.17 s]
+VL 1096 VS 1096 gL 136 gS 200
+  [stage derivative 0.01 s]
+  [stage derivative 0.01 s]
+  [stage h0 0.03 s]
+nL 136 (3.450e+08) nS 200 (4.639e+03)
+  [stage crop 0.00 s]
+  [stage derivative 0.01 s]
+  [stage derivative 0.01 s]
+  [stage product 0.18 s]
+  [stage helmholtz 1.20 s]
+VL 1096 VS 1096 gL 136 gS 200
+  [stage derivative 0.01 s]
+  [stage derivative 0.01 s]
+  [stage h0 0.03 s]
+nL 136 (3.458e+08) nS 200 (4.671e+03)
+  [stage crop 0.00 s]
+  [stage derivative 0.01 s]
+  [stage derivative 0.01 s]
+  [stage product 0.20 s]

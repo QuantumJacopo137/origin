@@ -1,0 +1,666 @@
+====================================================================================================
+belike_1H_Z10_p1e-3_r1 (16 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0           1.00       1.00         456 ->       456  (peak 456 at it 0)
+  o1           1.20       1.20         328 ->       392  (peak 392 at it 1)
+  total        1.08       1.08         784 ->       848  (peak 848 at it 1)
+  component with the largest absolute increase first -> last: o1 (+64 nodes)
+  squared norm of each tree at the last iteration: o0=1.00e+00 o1=1.00e+00
+E3 Poisson stage: formation vs solve
+  total formation 2.4 s, solve 20.7 s, formation fraction 10.4% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 912
+  pd_nodes: peak total over trees of one iteration 520
+  pot_nodes: peak total over trees of one iteration 792
+====================================================================================================
+belike_1H_Z10_p1e-4_r1 (18 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0           1.00       1.00         584 ->       584  (peak 584 at it 0)
+  o1           1.00       1.14         456 ->       456  (peak 520 at it 1)
+  total        1.00       1.06        1040 ->      1040  (peak 1104 at it 1)
+  component with the largest absolute increase first -> last: o1 (+0 nodes)
+  squared norm of each tree at the last iteration: o0=1.00e+00 o1=1.00e+00
+E3 Poisson stage: formation vs solve
+  total formation 3.8 s, solve 49.6 s, formation fraction 7.2% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 1104
+  pd_nodes: peak total over trees of one iteration 584
+  pot_nodes: peak total over trees of one iteration 984
+====================================================================================================
+belike_1H_Z36_p1e-4_r1 (18 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0           0.92       1.00         776 ->       712  (peak 776 at it 0)
+  o1           1.00       1.00         712 ->       712  (peak 712 at it 0)
+  total        0.96       1.00        1488 ->      1424  (peak 1488 at it 0)
+  component with the largest absolute increase first -> last: o1 (+0 nodes)
+  squared norm of each tree at the last iteration: o0=1.00e+00 o1=1.00e+00
+E3 Poisson stage: formation vs solve
+  total formation 5.1 s, solve 66.1 s, formation fraction 7.2% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 1552
+  pd_nodes: peak total over trees of one iteration 840
+  pot_nodes: peak total over trees of one iteration 1432
+====================================================================================================
+belike_1H_Z4_p1e-4_r1 (15 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0           0.86       1.00         456 ->       392  (peak 456 at it 0)
+  o1           1.64       1.64         200 ->       328  (peak 328 at it 1)
+  total        1.10       1.20         656 ->       720  (peak 784 at it 1)
+  component with the largest absolute increase first -> last: o1 (+128 nodes)
+  squared norm of each tree at the last iteration: o0=1.00e+00 o1=1.00e+00
+E3 Poisson stage: formation vs solve
+  total formation 2.4 s, solve 31.8 s, formation fraction 7.1% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 848
+  pd_nodes: peak total over trees of one iteration 456
+  pot_nodes: peak total over trees of one iteration 728
+====================================================================================================
+belike_2q_Z10_p1e-3_r1 (16 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.L         0.86       1.00         456 ->       392  (peak 456 at it 0)
+  o0.S         0.88       1.00         520 ->       456  (peak 520 at it 0)
+  o1.L         1.20       1.20         328 ->       392  (peak 392 at it 1)
+  o1.S         0.75       1.00         520 ->       392  (peak 520 at it 0)
+  total        0.89       1.00        1824 ->      1632  (peak 1824 at it 0)
+  component with the largest absolute increase first -> last: o1.L (+64 nodes)
+  squared norm of each tree at the last iteration: o0.L=9.99e-01 o0.S=1.26e-03 o1.L=1.00e+00 o1.S=2.26e-04
+E3 Poisson stage: formation vs solve
+  total formation 3.1 s, solve 20.4 s, formation fraction 13.1% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 976
+  pd_nodes: peak total over trees of one iteration 520
+  pot_nodes: peak total over trees of one iteration 792
+====================================================================================================
+belike_2q_Z10_p1e-4_r1 (18 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.L         1.00       1.00         520 ->       520  (peak 520 at it 0)
+  o0.S         1.00       1.00         584 ->       584  (peak 584 at it 0)
+  o1.L         1.00       1.14         456 ->       456  (peak 520 at it 1)
+  o1.S         0.89       1.00         584 ->       520  (peak 584 at it 0)
+  total        0.97       1.03        2144 ->      2080  (peak 2208 at it 1)
+  component with the largest absolute increase first -> last: o1.L (+0 nodes)
+  squared norm of each tree at the last iteration: o0.L=9.99e-01 o0.S=1.25e-03 o1.L=1.00e+00 o1.S=2.20e-04
+E3 Poisson stage: formation vs solve
+  total formation 5.0 s, solve 48.3 s, formation fraction 9.3% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 1104
+  pd_nodes: peak total over trees of one iteration 584
+  pot_nodes: peak total over trees of one iteration 984
+====================================================================================================
+belike_2q_Z36_p1e-4_r1 (18 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.L         1.00       1.00         712 ->       712  (peak 712 at it 0)
+  o0.S         0.92       1.00         776 ->       712  (peak 776 at it 0)
+  o1.L         1.00       1.10         648 ->       648  (peak 712 at it 1)
+  o1.S         0.92       1.00         776 ->       712  (peak 776 at it 0)
+  total        0.96       1.00        2912 ->      2784  (peak 2912 at it 0)
+  component with the largest absolute increase first -> last: o1.L (+0 nodes)
+  squared norm of each tree at the last iteration: o0.L=9.83e-01 o0.S=1.72e-02 o1.L=9.96e-01 o1.S=3.97e-03
+E3 Poisson stage: formation vs solve
+  total formation 6.7 s, solve 64.8 s, formation fraction 9.4% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 1552
+  pd_nodes: peak total over trees of one iteration 840
+  pot_nodes: peak total over trees of one iteration 1432
+====================================================================================================
+belike_2q_Z4_p1e-4_r1 (15 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.L         0.86       1.00         456 ->       392  (peak 456 at it 0)
+  o0.S         0.88       1.00         520 ->       456  (peak 520 at it 0)
+  o1.L         1.64       1.64         200 ->       328  (peak 328 at it 1)
+  o1.S         0.75       1.00         520 ->       392  (peak 520 at it 0)
+  total        0.92       1.00        1696 ->      1568  (peak 1696 at it 0)
+  component with the largest absolute increase first -> last: o1.L (+128 nodes)
+  squared norm of each tree at the last iteration: o0.L=1.00e+00 o0.S=1.81e-04 o1.L=1.00e+00 o1.S=1.34e-05
+E3 Poisson stage: formation vs solve
+  total formation 3.2 s, solve 32.1 s, formation fraction 9.1% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 848
+  pd_nodes: peak total over trees of one iteration 456
+  pot_nodes: peak total over trees of one iteration 728
+====================================================================================================
+belike_CF-4c_Z10_p1e-3_r1_E2_WHOLE_NORM=2 (16 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.Lup       0.86       1.00         456 ->       392  (peak 456 at it 0)
+  o0.Ldn       1.00       1.00           8 ->         8  (peak 8 at it 0)
+  o0.Sup       0.88       1.00         520 ->       456  (peak 520 at it 0)
+  o0.Sdn       0.88       1.00         520 ->       456  (peak 520 at it 0)
+  o1.Lup       1.20       1.20         328 ->       392  (peak 392 at it 1)
+  o1.Ldn       1.00       1.00           8 ->         8  (peak 8 at it 0)
+  o1.Sup       0.75       1.00         520 ->       392  (peak 520 at it 0)
+  o1.Sdn       0.75       1.00         520 ->       392  (peak 520 at it 0)
+  total        0.87       1.00        2880 ->      2496  (peak 2880 at it 0)
+  component with the largest absolute increase first -> last: o1.Lup (+64 nodes)
+  squared norm of each tree at the last iteration: o0.Lup=9.99e-01 o0.Ldn=0.00e+00 o0.Sup=4.20e-04 o0.Sdn=8.40e-04 o1.Lup=1.00e+00 o1.Ldn=0.00e+00 o1.Sup=7.52e-05 o1.Sdn=1.50e-04
+E3 Poisson stage: formation vs solve
+  total formation 7.4 s, solve 37.3 s, formation fraction 16.5% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 912
+  pd_nodes: peak total over trees of one iteration 1744
+  pot_nodes: peak total over trees of one iteration 1696
+====================================================================================================
+belike_CF-4c_Z10_p1e-3_r1 (16 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.Lup       0.86       1.00         456 ->       392  (peak 456 at it 0)
+  o0.Ldn     249.00     249.00           8 ->      1992  (peak 1992 at it 3)
+  o0.Sup       0.88       1.00         520 ->       456  (peak 520 at it 0)
+  o0.Sdn       0.88       1.00         520 ->       456  (peak 520 at it 0)
+  o1.Lup       1.20       1.20         328 ->       392  (peak 392 at it 1)
+  o1.Ldn     273.00     273.00           8 ->      2184  (peak 2184 at it 6)
+  o1.Sup       0.75       1.00         520 ->       392  (peak 520 at it 0)
+  o1.Sdn       0.75       1.00         520 ->       392  (peak 520 at it 0)
+  total        2.31       2.31        2880 ->      6656  (peak 6656 at it 6)
+  component with the largest absolute increase first -> last: o1.Ldn (+2176 nodes)
+  squared norm of each tree at the last iteration: o0.Lup=9.99e-01 o0.Ldn=7.16e-12 o0.Sup=4.20e-04 o0.Sdn=8.40e-04 o1.Lup=1.00e+00 o1.Ldn=8.45e-13 o1.Sup=7.52e-05 o1.Sdn=1.50e-04
+E3 Poisson stage: formation vs solve
+  total formation 8.4 s, solve 37.5 s, formation fraction 18.4% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 912
+  pd_nodes: peak total over trees of one iteration 1680
+  pot_nodes: peak total over trees of one iteration 1696
+====================================================================================================
+belike_CF-4c_Z10_p1e-4_r1 (18 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.Lup       1.00       1.00         520 ->       520  (peak 520 at it 0)
+  o0.Ldn       1.00     561.00           8 ->         8  (peak 4488 at it 1)
+  o0.Sup       1.00       1.00         584 ->       584  (peak 584 at it 0)
+  o0.Sdn       1.00       1.00         584 ->       584  (peak 584 at it 0)
+  o1.Lup       1.00       1.14         456 ->       456  (peak 520 at it 1)
+  o1.Ldn       1.00     545.00           8 ->         8  (peak 4360 at it 1)
+  o1.Sup       0.89       1.00         584 ->       520  (peak 584 at it 0)
+  o1.Sdn       0.89       1.00         584 ->       520  (peak 584 at it 0)
+  total        0.96       3.67        3328 ->      3200  (peak 12224 at it 1)
+  component with the largest absolute increase first -> last: o1.Lup (+0 nodes)
+  squared norm of each tree at the last iteration: o0.Lup=9.99e-01 o0.Ldn=0.00e+00 o0.Sup=4.16e-04 o0.Sdn=8.32e-04 o1.Lup=1.00e+00 o1.Ldn=0.00e+00 o1.Sup=7.35e-05 o1.Sdn=1.47e-04
+E3 Poisson stage: formation vs solve
+  total formation 12.0 s, solve 212.7 s, formation fraction 5.3% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 1104
+  pd_nodes: peak total over trees of one iteration 2960
+  pot_nodes: peak total over trees of one iteration 5216
+====================================================================================================
+belike_CF-4c_Z36_p1e-4_r1_E2_WHOLE_NORM=2 (18 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.Lup       1.00       1.00         712 ->       712  (peak 712 at it 0)
+  o0.Ldn       1.00       1.00           8 ->         8  (peak 8 at it 0)
+  o0.Sup       0.92       1.00         776 ->       712  (peak 776 at it 0)
+  o0.Sdn       0.92       1.00         776 ->       712  (peak 776 at it 0)
+  o1.Lup       1.00       1.10         648 ->       648  (peak 712 at it 1)
+  o1.Ldn       1.00       1.00           8 ->         8  (peak 8 at it 0)
+  o1.Sup       0.92       1.00         776 ->       712  (peak 776 at it 0)
+  o1.Sdn       0.92       1.00         776 ->       712  (peak 776 at it 0)
+  total        0.94       1.00        4480 ->      4224  (peak 4480 at it 0)
+  component with the largest absolute increase first -> last: o1.Lup (+0 nodes)
+  squared norm of each tree at the last iteration: o0.Lup=9.83e-01 o0.Ldn=0.00e+00 o0.Sup=5.75e-03 o0.Sdn=1.15e-02 o1.Lup=9.96e-01 o1.Ldn=0.00e+00 o1.Sup=1.32e-03 o1.Sdn=2.65e-03
+E3 Poisson stage: formation vs solve
+  total formation 14.6 s, solve 711.8 s, formation fraction 2.0% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 1552
+  pd_nodes: peak total over trees of one iteration 5264
+  pot_nodes: peak total over trees of one iteration 23264
+====================================================================================================
+belike_CF-4c_Z36_p1e-4_r1 (18 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.Lup       1.00       1.00         712 ->       712  (peak 712 at it 0)
+  o0.Ldn       1.00       1.00           8 ->         8  (peak 8 at it 0)
+  o0.Sup       0.92       1.00         776 ->       712  (peak 776 at it 0)
+  o0.Sdn       0.92       1.00         776 ->       712  (peak 776 at it 0)
+  o1.Lup       1.00       1.10         648 ->       648  (peak 712 at it 1)
+  o1.Ldn       1.00       1.00           8 ->         8  (peak 8 at it 0)
+  o1.Sup       0.92       1.00         776 ->       712  (peak 776 at it 0)
+  o1.Sdn       0.92       1.00         776 ->       712  (peak 776 at it 0)
+  total        0.94       1.00        4480 ->      4224  (peak 4480 at it 0)
+  component with the largest absolute increase first -> last: o1.Lup (+0 nodes)
+  squared norm of each tree at the last iteration: o0.Lup=9.83e-01 o0.Ldn=0.00e+00 o0.Sup=5.75e-03 o0.Sdn=1.15e-02 o1.Lup=9.96e-01 o1.Ldn=0.00e+00 o1.Sup=1.32e-03 o1.Sdn=2.65e-03
+E3 Poisson stage: formation vs solve
+  total formation 13.8 s, solve 687.9 s, formation fraction 2.0% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 1552
+  pd_nodes: peak total over trees of one iteration 5264
+  pot_nodes: peak total over trees of one iteration 23264
+====================================================================================================
+belike_CF-4c_Z36_p1e-4_r2 (18 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.Lup       1.00       1.00         712 ->       712  (peak 712 at it 0)
+  o0.Ldn       1.00       1.00           8 ->         8  (peak 8 at it 0)
+  o0.Sup       0.92       1.00         776 ->       712  (peak 776 at it 0)
+  o0.Sdn       0.92       1.00         776 ->       712  (peak 776 at it 0)
+  o1.Lup       1.00       1.10         648 ->       648  (peak 712 at it 1)
+  o1.Ldn       1.00       1.00           8 ->         8  (peak 8 at it 0)
+  o1.Sup       0.92       1.00         776 ->       712  (peak 776 at it 0)
+  o1.Sdn       0.92       1.00         776 ->       712  (peak 776 at it 0)
+  total        0.94       1.00        4480 ->      4224  (peak 4480 at it 0)
+  component with the largest absolute increase first -> last: o1.Lup (+0 nodes)
+  squared norm of each tree at the last iteration: o0.Lup=9.83e-01 o0.Ldn=0.00e+00 o0.Sup=5.75e-03 o0.Sdn=1.15e-02 o1.Lup=9.96e-01 o1.Ldn=0.00e+00 o1.Sup=1.32e-03 o1.Sdn=2.65e-03
+E3 Poisson stage: formation vs solve
+  total formation 14.6 s, solve 709.2 s, formation fraction 2.0% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 1552
+  pd_nodes: peak total over trees of one iteration 5264
+  pot_nodes: peak total over trees of one iteration 23264
+====================================================================================================
+belike_CF-4c_Z4_p1e-4_r1 (15 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.Lup       0.86       1.00         456 ->       392  (peak 456 at it 0)
+  o0.Ldn       1.00     417.00           8 ->         8  (peak 3336 at it 1)
+  o0.Sup       0.88       1.00         520 ->       456  (peak 520 at it 0)
+  o0.Sdn       0.88       1.00         520 ->       456  (peak 520 at it 0)
+  o1.Lup       1.64       1.64         200 ->       328  (peak 328 at it 1)
+  o1.Ldn       1.00     417.00           8 ->         8  (peak 3336 at it 1)
+  o1.Sup       0.75       1.00         520 ->       392  (peak 520 at it 0)
+  o1.Sdn       0.75       1.00         520 ->       392  (peak 520 at it 0)
+  total        0.88       3.37        2752 ->      2432  (peak 9280 at it 1)
+  component with the largest absolute increase first -> last: o1.Lup (+128 nodes)
+  squared norm of each tree at the last iteration: o0.Lup=1.00e+00 o0.Ldn=0.00e+00 o0.Sup=6.03e-05 o0.Sdn=1.21e-04 o1.Lup=1.00e+00 o1.Ldn=0.00e+00 o1.Sup=4.46e-06 o1.Sdn=8.91e-06
+E3 Poisson stage: formation vs solve
+  total formation 8.8 s, solve 111.4 s, formation fraction 7.3% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 848
+  pd_nodes: peak total over trees of one iteration 1872
+  pot_nodes: peak total over trees of one iteration 3424
+====================================================================================================
+helike_1H_Z10_p1e-5_r1 (19 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0           1.00       1.00         712 ->       712  (peak 712 at it 0)
+  total        1.00       1.00         712 ->       712  (peak 712 at it 0)
+  component with the largest absolute increase first -> last: o0 (+0 nodes)
+  squared norm of each tree at the last iteration: o0=1.00e+00
+E3 Poisson stage: formation vs solve
+  total formation 1.5 s, solve 13.2 s, formation fraction 10.5% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 712
+  pot_nodes: peak total over trees of one iteration 392
+====================================================================================================
+helike_1H_Z18_p1e-5_r1 (19 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0           1.00       1.00         776 ->       776  (peak 776 at it 0)
+  total        1.00       1.00         776 ->       776  (peak 776 at it 0)
+  component with the largest absolute increase first -> last: o0 (+0 nodes)
+  squared norm of each tree at the last iteration: o0=1.00e+00
+E3 Poisson stage: formation vs solve
+  total formation 1.7 s, solve 15.9 s, formation fraction 9.6% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 840
+  pot_nodes: peak total over trees of one iteration 456
+====================================================================================================
+helike_1H_Z2_p1e-3_r1 (10 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0           0.76       1.00         264 ->       200  (peak 264 at it 0)
+  total        0.76       1.00         264 ->       200  (peak 264 at it 0)
+  component with the largest absolute increase first -> last: o0 (+-64 nodes)
+  squared norm of each tree at the last iteration: o0=1.00e+00
+E3 Poisson stage: formation vs solve
+  total formation 0.4 s, solve 0.8 s, formation fraction 32.3% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 328
+  pot_nodes: peak total over trees of one iteration 136
+====================================================================================================
+helike_1H_Z36_p1e-5_r1 (18 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0           1.00       1.00         840 ->       840  (peak 840 at it 0)
+  total        1.00       1.00         840 ->       840  (peak 840 at it 0)
+  component with the largest absolute increase first -> last: o0 (+0 nodes)
+  squared norm of each tree at the last iteration: o0=1.00e+00
+E3 Poisson stage: formation vs solve
+  total formation 1.8 s, solve 17.3 s, formation fraction 9.6% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 904
+  pot_nodes: peak total over trees of one iteration 520
+====================================================================================================
+helike_1H_Z80_p1e-5_r1 (18 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0           1.00       1.00         968 ->       968  (peak 968 at it 0)
+  total        1.00       1.00         968 ->       968  (peak 968 at it 0)
+  component with the largest absolute increase first -> last: o0 (+0 nodes)
+  squared norm of each tree at the last iteration: o0=1.00e+00
+E3 Poisson stage: formation vs solve
+  total formation 2.0 s, solve 22.1 s, formation fraction 8.3% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 1032
+  pot_nodes: peak total over trees of one iteration 648
+====================================================================================================
+helike_2q_Z10_p1e-5_r1 (19 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.L         1.00       1.00         648 ->       648  (peak 648 at it 0)
+  o0.S         1.00       1.00         712 ->       712  (peak 712 at it 0)
+  total        1.00       1.00        1360 ->      1360  (peak 1360 at it 0)
+  component with the largest absolute increase first -> last: o0.S (+0 nodes)
+  squared norm of each tree at the last iteration: o0.L=9.99e-01 o0.S=1.25e-03
+E3 Poisson stage: formation vs solve
+  total formation 2.0 s, solve 13.4 s, formation fraction 12.9% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 712
+  pot_nodes: peak total over trees of one iteration 392
+====================================================================================================
+helike_2q_Z18_p1e-5_r1 (19 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.L         1.00       1.09         712 ->       712  (peak 776 at it 1)
+  o0.S         1.00       1.00         776 ->       776  (peak 776 at it 0)
+  total        1.00       1.04        1488 ->      1488  (peak 1552 at it 1)
+  component with the largest absolute increase first -> last: o0.S (+0 nodes)
+  squared norm of each tree at the last iteration: o0.L=9.96e-01 o0.S=4.18e-03
+E3 Poisson stage: formation vs solve
+  total formation 2.3 s, solve 15.8 s, formation fraction 12.5% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 840
+  pot_nodes: peak total over trees of one iteration 456
+====================================================================================================
+helike_2q_Z2_p1e-3_r1 (10 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.L         0.76       1.00         264 ->       200  (peak 264 at it 0)
+  o0.S         0.80       1.00         328 ->       264  (peak 328 at it 0)
+  total        0.78       1.00         592 ->       464  (peak 592 at it 0)
+  component with the largest absolute increase first -> last: o0.S (+-64 nodes)
+  squared norm of each tree at the last iteration: o0.L=1.00e+00 o0.S=3.90e-05
+E3 Poisson stage: formation vs solve
+  total formation 0.5 s, solve 0.7 s, formation fraction 38.8% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 328
+  pot_nodes: peak total over trees of one iteration 136
+====================================================================================================
+helike_2q_Z36_p1e-5_r1 (18 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.L         1.16       1.16         776 ->       904  (peak 904 at it 1)
+  o0.S         1.00       1.00         840 ->       840  (peak 840 at it 0)
+  total        1.08       1.08        1616 ->      1744  (peak 1744 at it 1)
+  component with the largest absolute increase first -> last: o0.L (+128 nodes)
+  squared norm of each tree at the last iteration: o0.L=9.83e-01 o0.S=1.73e-02
+E3 Poisson stage: formation vs solve
+  total formation 2.4 s, solve 17.2 s, formation fraction 12.2% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 904
+  pot_nodes: peak total over trees of one iteration 520
+====================================================================================================
+helike_2q_Z80_p1e-5_r1 (18 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.L         1.14       1.14         904 ->      1032  (peak 1032 at it 7)
+  o0.S         1.00       1.00        1416 ->      1416  (peak 1416 at it 0)
+  total        1.06       1.06        2320 ->      2448  (peak 2448 at it 7)
+  component with the largest absolute increase first -> last: o0.L (+128 nodes)
+  squared norm of each tree at the last iteration: o0.L=9.07e-01 o0.S=9.31e-02
+E3 Poisson stage: formation vs solve
+  total formation 3.3 s, solve 22.0 s, formation fraction 13.1% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 1416
+  pot_nodes: peak total over trees of one iteration 648
+====================================================================================================
+helike_CF-4c_Z10_p1e-5_r1 (19 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.Lup       1.00       1.00         648 ->       648  (peak 648 at it 0)
+  o0.Ldn     649.00     649.00           8 ->      5192  (peak 5192 at it 5)
+  o0.Sup       1.00       1.00         712 ->       712  (peak 712 at it 0)
+  o0.Sdn       1.00       1.00         712 ->       712  (peak 712 at it 0)
+  total        3.49       3.49        2080 ->      7264  (peak 7264 at it 5)
+  component with the largest absolute increase first -> last: o0.Ldn (+5184 nodes)
+  squared norm of each tree at the last iteration: o0.Lup=9.99e-01 o0.Ldn=1.10e-14 o0.Sup=4.17e-04 o0.Sdn=8.34e-04
+E3 Poisson stage: formation vs solve
+  total formation 5.0 s, solve 13.2 s, formation fraction 27.4% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 712
+  pot_nodes: peak total over trees of one iteration 392
+====================================================================================================
+helike_CF-4c_Z18_p1e-5_r1 (19 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.Lup       1.00       1.09         712 ->       712  (peak 776 at it 1)
+  o0.Ldn       1.00     769.00           8 ->         8  (peak 6152 at it 3)
+  o0.Sup       1.00       1.00         776 ->       776  (peak 776 at it 0)
+  o0.Sdn       1.00       1.00         776 ->       776  (peak 776 at it 0)
+  total        1.00       3.70        2272 ->      2272  (peak 8416 at it 3)
+  component with the largest absolute increase first -> last: o0.Sup (+0 nodes)
+  squared norm of each tree at the last iteration: o0.Lup=9.96e-01 o0.Ldn=0.00e+00 o0.Sup=1.39e-03 o0.Sdn=2.79e-03
+E3 Poisson stage: formation vs solve
+  total formation 7.0 s, solve 15.7 s, formation fraction 30.8% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 840
+  pot_nodes: peak total over trees of one iteration 456
+====================================================================================================
+helike_CF-4c_Z2_p1e-3_r1 (10 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.Lup       0.76       1.00         264 ->       200  (peak 264 at it 0)
+  o0.Ldn      57.00      57.00           8 ->       456  (peak 456 at it 2)
+  o0.Sup       0.80       1.00         328 ->       264  (peak 328 at it 0)
+  o0.Sdn       0.80       1.00         328 ->       264  (peak 328 at it 0)
+  total        1.28       1.28         928 ->      1184  (peak 1184 at it 2)
+  component with the largest absolute increase first -> last: o0.Ldn (+448 nodes)
+  squared norm of each tree at the last iteration: o0.Lup=1.00e+00 o0.Ldn=3.57e-14 o0.Sup=1.30e-05 o0.Sdn=2.60e-05
+E3 Poisson stage: formation vs solve
+  total formation 1.0 s, solve 0.7 s, formation fraction 59.6% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 328
+  pot_nodes: peak total over trees of one iteration 136
+====================================================================================================
+helike_CF-4c_Z36_p1e-5_r1 (18 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.Lup       1.16       1.16         776 ->       904  (peak 904 at it 1)
+  o0.Ldn       1.00     825.00           8 ->         8  (peak 6600 at it 2)
+  o0.Sup       1.00       1.00         840 ->       840  (peak 840 at it 0)
+  o0.Sdn       1.00       1.00         840 ->       840  (peak 840 at it 0)
+  total        1.05       3.73        2464 ->      2592  (peak 9184 at it 2)
+  component with the largest absolute increase first -> last: o0.Lup (+128 nodes)
+  squared norm of each tree at the last iteration: o0.Lup=9.83e-01 o0.Ldn=0.00e+00 o0.Sup=5.75e-03 o0.Sdn=1.15e-02
+E3 Poisson stage: formation vs solve
+  total formation 8.3 s, solve 17.7 s, formation fraction 31.9% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 904
+  pot_nodes: peak total over trees of one iteration 520
+====================================================================================================
+helike_CF-4c_Z80_p1e-5_r1 (18 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.Lup       1.14       1.14         904 ->      1032  (peak 1032 at it 7)
+  o0.Ldn       1.00       1.00           8 ->         8  (peak 8 at it 0)
+  o0.Sup       1.00       1.05        1416 ->      1416  (peak 1480 at it 3)
+  o0.Sdn       1.00       1.00        1416 ->      1416  (peak 1416 at it 0)
+  total        1.03       1.03        3744 ->      3872  (peak 3872 at it 3)
+  component with the largest absolute increase first -> last: o0.Lup (+128 nodes)
+  squared norm of each tree at the last iteration: o0.Lup=9.07e-01 o0.Ldn=0.00e+00 o0.Sup=3.10e-02 o0.Sdn=6.21e-02
+E3 Poisson stage: formation vs solve
+  total formation 10.4 s, solve 21.8 s, formation fraction 32.2% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 1032
+  pot_nodes: peak total over trees of one iteration 648
+====================================================================================================
+hgh_1H_Z80_p1e-4_r1 (14 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0           1.00       1.00         840 ->       840  (peak 840 at it 0)
+  o1           1.00       1.00         840 ->       840  (peak 840 at it 0)
+  total        1.00       1.00        1680 ->      1680  (peak 1680 at it 0)
+  component with the largest absolute increase first -> last: o1 (+0 nodes)
+  squared norm of each tree at the last iteration: o0=1.00e+00 o1=1.00e+00
+E3 Poisson stage: formation vs solve
+  total formation 4.9 s, solve 68.3 s, formation fraction 6.7% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 1936
+  pd_nodes: peak total over trees of one iteration 968
+  pot_nodes: peak total over trees of one iteration 1688
+====================================================================================================
+hgh_2q_Z80_p1e-4_r1 (16 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.L         1.16       1.16         776 ->       904  (peak 904 at it 1)
+  o0.S         1.00       1.00         840 ->       840  (peak 840 at it 0)
+  o1.L         1.18       1.18         712 ->       840  (peak 840 at it 1)
+  o1.S         1.00       1.00         840 ->       840  (peak 840 at it 0)
+  total        1.08       1.08        3168 ->      3424  (peak 3424 at it 1)
+  component with the largest absolute increase first -> last: o1.L (+128 nodes)
+  squared norm of each tree at the last iteration: o0.L=9.07e-01 o0.S=9.29e-02 o1.L=9.77e-01 o1.S=2.30e-02
+E3 Poisson stage: formation vs solve
+  total formation 7.7 s, solve 78.5 s, formation fraction 8.9% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 1936
+  pd_nodes: peak total over trees of one iteration 968
+  pot_nodes: peak total over trees of one iteration 1688
+====================================================================================================
+hgh_CF-4c_Z80_p1e-4_r1 (19 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.Lup       1.16       1.16         776 ->       904  (peak 904 at it 1)
+  o0.Ldn     601.00     669.00           8 ->      4808  (peak 5352 at it 1)
+  o0.Sup       1.00       1.00         840 ->       840  (peak 840 at it 0)
+  o0.Sdn       1.00       1.00         840 ->       840  (peak 840 at it 0)
+  o1.Lup       1.18       1.18         712 ->       840  (peak 840 at it 1)
+  o1.Ldn     601.00     669.00           8 ->      4808  (peak 5352 at it 1)
+  o1.Sup       1.00       1.00         840 ->       840  (peak 840 at it 0)
+  o1.Sdn       1.00       1.00         840 ->       840  (peak 840 at it 0)
+  total        3.03       3.25        4864 ->     14720  (peak 15808 at it 1)
+  component with the largest absolute increase first -> last: o1.Ldn (+4800 nodes)
+  squared norm of each tree at the last iteration: o0.Lup=9.07e-01 o0.Ldn=8.21e-18 o0.Sup=3.10e-02 o0.Sdn=6.20e-02 o1.Lup=9.77e-01 o1.Ldn=1.84e-10 o1.Sup=7.65e-03 o1.Sdn=1.53e-02
+E3 Poisson stage: formation vs solve
+  total formation 44.0 s, solve 247.5 s, formation fraction 15.1% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 1936
+  pd_nodes: peak total over trees of one iteration 8400
+  pot_nodes: peak total over trees of one iteration 13664
+====================================================================================================
+hlike_1H_Z1_p1e-3_r1 (14 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0           0.68       1.00         200 ->       136  (peak 200 at it 0)
+  total        0.68       1.00         200 ->       136  (peak 200 at it 0)
+  component with the largest absolute increase first -> last: o0 (+-64 nodes)
+  squared norm of each tree at the last iteration: o0=1.00e+00
+====================================================================================================
+hlike_1H_Z18_p1e-5_r1 (13 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0           1.00       1.00         776 ->       776  (peak 776 at it 0)
+  total        1.00       1.00         776 ->       776  (peak 776 at it 0)
+  component with the largest absolute increase first -> last: o0 (+0 nodes)
+  squared norm of each tree at the last iteration: o0=1.00e+00
+====================================================================================================
+hlike_1H_Z80_p1e-5_r1 (16 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0           1.00       1.00         968 ->       968  (peak 968 at it 0)
+  total        1.00       1.00         968 ->       968  (peak 968 at it 0)
+  component with the largest absolute increase first -> last: o0 (+0 nodes)
+  squared norm of each tree at the last iteration: o0=1.00e+00
+====================================================================================================
+hlike_2q_Z1_p1e-3_r1 (14 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.L         0.68       1.00         200 ->       136  (peak 200 at it 0)
+  o0.S         0.76       1.00         264 ->       200  (peak 264 at it 0)
+  total        0.72       1.00         464 ->       336  (peak 464 at it 0)
+  component with the largest absolute increase first -> last: o0.S (+-64 nodes)
+  squared norm of each tree at the last iteration: o0.L=1.00e+00 o0.S=1.36e-05
+====================================================================================================
+hlike_2q_Z18_p1e-5_r1 (13 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.L         1.00       1.09         712 ->       712  (peak 776 at it 1)
+  o0.S         1.00       1.00         776 ->       776  (peak 776 at it 0)
+  total        1.00       1.04        1488 ->      1488  (peak 1552 at it 1)
+  component with the largest absolute increase first -> last: o0.S (+0 nodes)
+  squared norm of each tree at the last iteration: o0.L=9.96e-01 o0.S=4.33e-03
+====================================================================================================
+hlike_2q_Z80_p1e-5_r1 (18 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.L         1.14       1.14         904 ->      1032  (peak 1032 at it 7)
+  o0.S         1.00       1.00        1416 ->      1416  (peak 1416 at it 0)
+  total        1.06       1.06        2320 ->      2448  (peak 2448 at it 7)
+  component with the largest absolute increase first -> last: o0.L (+128 nodes)
+  squared norm of each tree at the last iteration: o0.L=9.06e-01 o0.S=9.39e-02
+====================================================================================================
+hlike_CF-4c_Z1_p1e-3_r1_E2_WHOLE_NORM=2 (14 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.Lup       0.68       1.00         200 ->       136  (peak 200 at it 0)
+  o0.Ldn       1.00       1.00           8 ->         8  (peak 8 at it 0)
+  o0.Sup       0.76       1.00         264 ->       200  (peak 264 at it 0)
+  o0.Sdn       0.76       1.00         264 ->       200  (peak 264 at it 0)
+  total        0.74       1.00         736 ->       544  (peak 736 at it 0)
+  component with the largest absolute increase first -> last: o0.Ldn (+0 nodes)
+  squared norm of each tree at the last iteration: o0.Lup=1.00e+00 o0.Ldn=0.00e+00 o0.Sup=4.52e-06 o0.Sdn=9.05e-06
+====================================================================================================
+hlike_CF-4c_Z1_p1e-3_r1 (14 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.Lup       0.68       1.00         200 ->       136  (peak 200 at it 0)
+  o0.Ldn       1.00       1.00           8 ->         8  (peak 8 at it 0)
+  o0.Sup       0.76       1.00         264 ->       200  (peak 264 at it 0)
+  o0.Sdn       0.76       1.00         264 ->       200  (peak 264 at it 0)
+  total        0.74       1.00         736 ->       544  (peak 736 at it 0)
+  component with the largest absolute increase first -> last: o0.Ldn (+0 nodes)
+  squared norm of each tree at the last iteration: o0.Lup=1.00e+00 o0.Ldn=0.00e+00 o0.Sup=4.52e-06 o0.Sdn=9.05e-06
+====================================================================================================
+hlike_CF-4c_Z18_p1e-5_r1_E2_WHOLE_NORM=2 (13 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.Lup       1.00       1.09         712 ->       712  (peak 776 at it 1)
+  o0.Ldn       1.00       1.00           8 ->         8  (peak 8 at it 0)
+  o0.Sup       1.00       1.00         776 ->       776  (peak 776 at it 0)
+  o0.Sdn       1.00       1.00         776 ->       776  (peak 776 at it 0)
+  total        1.00       1.03        2272 ->      2272  (peak 2336 at it 1)
+  component with the largest absolute increase first -> last: o0.Sup (+0 nodes)
+  squared norm of each tree at the last iteration: o0.Lup=9.96e-01 o0.Ldn=0.00e+00 o0.Sup=1.44e-03 o0.Sdn=2.89e-03
+====================================================================================================
+hlike_CF-4c_Z18_p1e-5_r1 (13 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.Lup       1.00       1.09         712 ->       712  (peak 776 at it 1)
+  o0.Ldn       1.00     769.00           8 ->         8  (peak 6152 at it 2)
+  o0.Sup       1.00       1.00         776 ->       776  (peak 776 at it 0)
+  o0.Sdn       1.00       1.00         776 ->       776  (peak 776 at it 0)
+  total        1.00       3.70        2272 ->      2272  (peak 8416 at it 2)
+  component with the largest absolute increase first -> last: o0.Sup (+0 nodes)
+  squared norm of each tree at the last iteration: o0.Lup=9.96e-01 o0.Ldn=0.00e+00 o0.Sup=1.44e-03 o0.Sdn=2.89e-03
+====================================================================================================
+hlike_CF-4c_Z80_p1e-5_r1 (16 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.Lup       1.14       1.14         904 ->      1032  (peak 1032 at it 7)
+  o0.Ldn       1.00       1.00           8 ->         8  (peak 8 at it 0)
+  o0.Sup       1.00       1.05        1416 ->      1416  (peak 1480 at it 3)
+  o0.Sdn       1.00       1.00        1416 ->      1416  (peak 1416 at it 0)
+  total        1.03       1.03        3744 ->      3872  (peak 3872 at it 3)
+  component with the largest absolute increase first -> last: o0.Lup (+128 nodes)
+  squared norm of each tree at the last iteration: o0.Lup=9.06e-01 o0.Ldn=0.00e+00 o0.Sup=3.13e-02 o0.Sdn=6.26e-02
+====================================================================================================
+lih_1H_Z3_p1e-5_r1 (32 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0           0.81       1.00         680 ->       552  (peak 680 at it 0)
+  o1           0.90       1.00         616 ->       552  (peak 616 at it 0)
+  total        0.85       1.00        1296 ->      1104  (peak 1296 at it 0)
+  component with the largest absolute increase first -> last: o1 (+-64 nodes)
+  squared norm of each tree at the last iteration: o0=1.00e+00 o1=1.00e+00
+E3 Poisson stage: formation vs solve
+  total formation 7.2 s, solve 118.5 s, formation fraction 5.7% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 1360
+  pd_nodes: peak total over trees of one iteration 744
+  pot_nodes: peak total over trees of one iteration 984
+====================================================================================================
+lih_2q_Z3_p1e-5_r1 (33 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.L         0.90       1.00         616 ->       552  (peak 616 at it 0)
+  o0.S         0.76       1.00         808 ->       616  (peak 808 at it 0)
+  o1.L         0.90       1.00         616 ->       552  (peak 616 at it 0)
+  o1.S         0.85       1.00         840 ->       712  (peak 840 at it 0)
+  total        0.84       1.00        2880 ->      2432  (peak 2880 at it 0)
+  component with the largest absolute increase first -> last: o1.L (+-64 nodes)
+  squared norm of each tree at the last iteration: o0.L=1.00e+00 o0.S=9.60e-05 o1.L=1.00e+00 o1.S=1.04e-05
+E3 Poisson stage: formation vs solve
+  total formation 9.6 s, solve 120.7 s, formation fraction 7.3% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 1360
+  pd_nodes: peak total over trees of one iteration 744
+  pot_nodes: peak total over trees of one iteration 984
+====================================================================================================
+lih_CF-4c_Z3_p1e-5_r1 (32 iterations)
+E1 orbital tree nodes per iteration (end-of-run summary only)
+  growth  last/first  peak/first  (nodes first -> last, peak at iteration)
+  o0.Lup       0.90       1.00         616 ->       552  (peak 616 at it 0)
+  o0.Ldn     345.00     381.00           8 ->      2760  (peak 3048 at it 2)
+  o0.Sup       0.76       1.00         808 ->       616  (peak 808 at it 0)
+  o0.Sdn       0.76       1.00         808 ->       616  (peak 808 at it 0)
+  o1.Lup       0.90       1.00         616 ->       552  (peak 616 at it 0)
+  o1.Ldn     113.00     293.00           8 ->       904  (peak 2344 at it 1)
+  o1.Sup       0.85       1.00         840 ->       712  (peak 840 at it 0)
+  o1.Sdn       0.85       1.00         840 ->       712  (peak 840 at it 0)
+  total        1.63       2.04        4544 ->      7424  (peak 9280 at it 1)
+  component with the largest absolute increase first -> last: o0.Ldn (+2752 nodes)
+  squared norm of each tree at the last iteration: o0.Lup=1.00e+00 o0.Ldn=7.17e-14 o0.Sup=3.20e-05 o0.Sdn=6.40e-05 o1.Lup=1.00e+00 o1.Ldn=5.12e-11 o1.Sup=3.72e-06 o1.Sdn=6.69e-06
+E3 Poisson stage: formation vs solve
+  total formation 38.3 s, solve 124.7 s, formation fraction 23.5% (of formation + solve)
+  dens_nodes: peak total over trees of one iteration 1360
+  pd_nodes: peak total over trees of one iteration 3472
+  pot_nodes: peak total over trees of one iteration 1408

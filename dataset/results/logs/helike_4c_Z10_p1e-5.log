@@ -1,0 +1,29 @@
+it  0  eps = -90.93748531  <J-K> = 6.06249644  Etot = -187.93746706  d_eps = -4.39e+01  nodes = 2080
+it  1  eps = -41.50990205  <J-K> = 7.24252819  Etot = -90.26233229  d_eps = 4.94e+01  nodes = 6624
+it  2  eps = -43.46101761  <J-K> = 6.49509472  Etot = -93.41712995  d_eps = -1.95e+00  nodes = 6880
+it  3  eps = -43.81688671  <J-K> = 6.23935523  Etot = -93.87312866  d_eps = -3.56e-01  nodes = 6880
+it  4  eps = -43.91447220  <J-K> = 6.13128388  Etot = -93.96022827  d_eps = -9.76e-02  nodes = 6112
+it  5  eps = -43.94799118  <J-K> = 6.08229826  Etot = -93.97828062  d_eps = -3.35e-02  nodes = 6240
+it  6  eps = -43.96143538  <J-K> = 6.05946394  Etot = -93.98233469  d_eps = -1.34e-02  nodes = 6240
+it  7  eps = -43.96722073  <J-K> = 6.04869934  Etot = -93.98314081  d_eps = -5.79e-03  nodes = 6240
+it  8  eps = -43.96987019  <J-K> = 6.04359860  Etot = -93.98333897  d_eps = -2.65e-03  nodes = 6240
+it  9  eps = -43.97110284  <J-K> = 6.04117782  Etot = -93.98338351  d_eps = -1.23e-03  nodes = 6240
+it 10  eps = -43.97168266  <J-K> = 6.04002821  Etot = -93.98339354  d_eps = -5.80e-04  nodes = 6240
+it 11  eps = -43.97195680  <J-K> = 6.03948220  Etot = -93.98339580  d_eps = -2.74e-04  nodes = 6240
+it 12  eps = -43.97208672  <J-K> = 6.03922288  Etot = -93.98339631  d_eps = -1.30e-04  nodes = 6240
+it 13  eps = -43.97214835  <J-K> = 6.03909973  Etot = -93.98339643  d_eps = -6.16e-05  nodes = 6240
+it 14  eps = -43.97217760  <J-K> = 6.03904125  Etot = -93.98339645  d_eps = -2.93e-05  nodes = 6240
+it 15  eps = -43.97219149  <J-K> = 6.03901348  Etot = -93.98339646  d_eps = -1.39e-05  nodes = 6240
+it 16  eps = -43.97219808  <J-K> = 6.03900030  Etot = -93.98339646  d_eps = -6.59e-06  nodes = 6240
+it 17  eps = -43.97220121  <J-K> = 6.03899404  Etot = -93.98339646  d_eps = -3.13e-06  nodes = 6240
+it 18  eps = -43.97220269  <J-K> = 6.03899107  Etot = -93.98339646  d_eps = -1.49e-06  nodes = 6240
+CHECK  <b|a> = -7.54e-28 + i 7.16e-28
+RESULT 4c-He Z=10 prec=1e-05 k=7  eps=-43.97220269  Etot(shifted)=-93.98339646  nodes=6240  sizeKB=399360
+STAGE add           5.633 s
+STAGE crop          0.185 s
+STAGE density       3.875 s
+STAGE derivative   20.969 s
+STAGE helmholtz  1431.933 s
+STAGE poisson      22.169 s
+STAGE product      39.795 s
+STAGE transition   33.939 s

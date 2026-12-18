@@ -1,0 +1,22 @@
+ITER 0 eps -2.3375079617 etot -5.7375168174 dE -5.738e+00 update 1.885e-01 nodes 328 rss_now_mb 984 rss_peak_mb 984 wall_s 3.37
+ITER 1 eps -0.6434088456 etot -2.6252967019 dE 3.112e+00 update 2.144e-01 nodes 328 rss_now_mb 1211 rss_peak_mb 1211 wall_s 6.68
+ITER 2 eps -0.9122798359 etot -2.8600407576 dE -2.347e-01 update 8.762e-03 nodes 328 rss_now_mb 1213 rss_peak_mb 1213 wall_s 10.08
+ITER 3 eps -0.9162505117 etot -2.8623644046 dE -2.324e-03 update 2.870e-03 nodes 328 rss_now_mb 1213 rss_peak_mb 1213 wall_s 13.49
+ITER 4 eps -0.9175207539 etot -2.8625797165 dE -2.153e-04 update 9.892e-04 nodes 328 rss_now_mb 1213 rss_peak_mb 1213 wall_s 16.88
+ITER 5 eps -0.9180070040 etot -2.8625919215 dE -1.221e-05 update 3.480e-04 nodes 328 rss_now_mb 1213 rss_peak_mb 1213 wall_s 20.28
+ITER 6 eps -0.9181925937 etot -2.8625902618 dE 1.660e-06 update 1.226e-04 nodes 328 rss_now_mb 1213 rss_peak_mb 1213 wall_s 23.67
+ITER 7 eps -0.9182611553 etot -2.8625890113 dE 1.250e-06 update 4.301e-05 nodes 328 rss_now_mb 1213 rss_peak_mb 1213 wall_s 27.07
+ITER 8 eps -0.9182858784 etot -2.8625884945 dE 5.168e-07 update 1.503e-05 nodes 328 rss_now_mb 1213 rss_peak_mb 1213 wall_s 30.50
+ITER 9 eps -0.9182946604 etot -2.8625883065 dE 1.881e-07 update 5.238e-06 nodes 328 rss_now_mb 1213 rss_peak_mb 1213 wall_s 33.91
+ITER 10 eps -0.9182977509 etot -2.8625882407 dE 6.580e-08 update 1.822e-06 nodes 328 rss_now_mb 1213 rss_peak_mb 1213 wall_s 37.31
+ITER 11 eps -0.9182988319 etot -2.8625882173 dE 2.335e-08 update 6.449e-07 nodes 328 rss_now_mb 1213 rss_peak_mb 1213 wall_s 40.72
+ITER 12 eps -0.9182992086 etot -2.8625882089 dE 8.449e-09 update 2.123e-07 nodes 328 rss_now_mb 1213 rss_peak_mb 1213 wall_s 44.14
+ITER 13 eps -0.9182993401 etot -2.8625882067 dE 2.121e-09 update 1.135e-07 nodes 328 rss_now_mb 1213 rss_peak_mb 1213 wall_s 47.72
+STAGE crop              0.000 s
+STAGE exchange          2.479 s
+STAGE fock              0.783 s
+STAGE h0                0.778 s
+STAGE helmholtz        38.521 s
+STAGE orthonormalise    0.363 s
+STAGE poisson           3.796 s
+STAGE rotate            0.261 s

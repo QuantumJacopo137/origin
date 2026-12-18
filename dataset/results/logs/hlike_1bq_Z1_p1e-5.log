@@ -1,0 +1,15 @@
+it  0  eps = -0.5000137124  d = -1.37e-05  nodes = 392
+ITER 0  wall 5.60 s  peakRSS 2579 MB
+it  1  eps = -0.5000140122  d = -3.00e-07  nodes = 392
+ITER 1  wall 5.48 s  peakRSS 2580 MB
+it  2  eps = -0.5000140197  d = -7.45e-09  nodes = 392
+ITER 2  wall 5.56 s  peakRSS 2580 MB
+it  3  eps = -0.5000140198  d = -1.16e-10  nodes = 392
+ITER 3  wall 5.60 s  peakRSS 2580 MB
+RESULT MVTREE Z=1 prec=1e-05 k=7  eps=-0.5000140198  analytic=-0.5000066566  err=7.36e-06  rel/prec=1.47  nodes=392  sizeKB=100352
+STAGE crop          0.000 s
+STAGE derivative    0.287 s
+STAGE h0            0.612 s
+STAGE helmholtz    19.879 s
+STAGE product       0.511 s
+STAGE project       0.052 s

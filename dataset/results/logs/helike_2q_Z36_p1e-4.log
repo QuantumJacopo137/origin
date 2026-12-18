@@ -1,0 +1,34 @@
+it  0  eps = -636.27725684  <J> = 22.31209371  Etot = -1294.86660739  d_eps = 9.23e-01  nodes = 1424
+ITER 0  wall 10.95 s  peakRSS 3840 MB
+it  1  eps = -636.58346660  <J> = 22.53092114  Etot = -1295.69785434  d_eps = -3.06e-01  nodes = 1424
+ITER 1  wall 10.64 s  peakRSS 3919 MB
+it  2  eps = -636.75070594  <J> = 22.67628846  Etot = -1296.17770034  d_eps = -1.67e-01  nodes = 1424
+ITER 2  wall 10.88 s  peakRSS 3923 MB
+it  3  eps = -636.75266405  <J> = 22.76152111  Etot = -1296.26684921  d_eps = -1.96e-03  nodes = 1424
+ITER 3  wall 11.09 s  peakRSS 3935 MB
+it  4  eps = -636.75255592  <J> = 22.80874308  Etot = -1296.31385492  d_eps = 1.08e-04  nodes = 1424
+ITER 4  wall 11.04 s  peakRSS 3938 MB
+it  5  eps = -636.74463981  <J> = 22.83418410  Etot = -1296.32346372  d_eps = 7.92e-03  nodes = 1424
+ITER 5  wall 10.87 s  peakRSS 3944 MB
+it  6  eps = -636.74045449  <J> = 22.84761320  Etot = -1296.32852217  d_eps = 4.19e-03  nodes = 1424
+ITER 6  wall 11.01 s  peakRSS 3947 MB
+it  7  eps = -636.73766853  <J> = 22.85463628  Etot = -1296.32997334  d_eps = 2.79e-03  nodes = 1424
+ITER 7  wall 11.02 s  peakRSS 3953 MB
+it  8  eps = -636.73616127  <J> = 22.85828020  Etot = -1296.33060273  d_eps = 1.51e-03  nodes = 1424
+ITER 8  wall 10.78 s  peakRSS 3955 MB
+it  9  eps = -636.73535689  <J> = 22.86016259  Etot = -1296.33087637  d_eps = 8.04e-04  nodes = 1424
+ITER 9  wall 10.74 s  peakRSS 3958 MB
+it 10  eps = -636.73496601  <J> = 22.86113215  Etot = -1296.33106417  d_eps = 3.91e-04  nodes = 1424
+ITER 10  wall 11.23 s  peakRSS 3965 MB
+it 11  eps = -636.73476380  <J> = 22.86163084  Etot = -1296.33115843  d_eps = 2.02e-04  nodes = 1424
+ITER 11  wall 11.12 s  peakRSS 3976 MB
+RESULT QQ-He Z=36 prec=0.0001 k=7  eps=-636.73476380  Etot(shifted)=-1296.33115843  nodes=1424  sizeKB=182272
+STAGE crop          0.001 s
+STAGE density       2.827 s
+STAGE derivative    1.996 s
+STAGE h0            1.452 s
+STAGE helmholtz    91.254 s
+STAGE poisson      25.247 s
+STAGE product       5.470 s
+STAGE project       0.055 s
+run_capped: peak RSS 3975 MB (cap 28 GB), exit 0, killed=0

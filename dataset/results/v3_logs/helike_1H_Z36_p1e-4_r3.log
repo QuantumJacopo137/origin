@@ -1,0 +1,23 @@
+ITER 0 eps -1262.8810255836 etot -2548.0741447720 dE -2.548e+03 update 2.088e-01 nodes 776 rss_now_mb 1341 rss_peak_mb 1341 wall_s 6.43
+ITER 1 eps -625.7972529786 etot -1277.8918005551 dE 1.270e+03 update 6.755e-02 nodes 712 rss_now_mb 1500 rss_peak_mb 1500 wall_s 12.22
+ITER 2 eps -633.0986803615 etot -1290.6051909937 dE -1.271e+01 update 2.915e-02 nodes 712 rss_now_mb 1504 rss_peak_mb 1504 wall_s 18.40
+ITER 3 eps -635.7349911406 etot -1295.0635816437 dE -4.458e+00 update 1.360e-02 nodes 712 rss_now_mb 1510 rss_peak_mb 1510 wall_s 24.24
+ITER 4 eps -636.3676016579 etot -1295.9564735863 dE -8.929e-01 update 6.628e-03 nodes 712 rss_now_mb 1512 rss_peak_mb 1512 wall_s 30.04
+ITER 5 eps -636.5761515881 etot -1296.1938376002 dE -2.374e-01 update 3.299e-03 nodes 712 rss_now_mb 1516 rss_peak_mb 1516 wall_s 35.86
+ITER 6 eps -636.6490097089 etot -1296.2505060319 dE -5.667e-02 update 1.661e-03 nodes 712 rss_now_mb 1518 rss_peak_mb 1518 wall_s 41.67
+ITER 7 eps -636.6784378761 etot -1296.2646116175 dE -1.411e-02 update 8.416e-04 nodes 712 rss_now_mb 1522 rss_peak_mb 1522 wall_s 47.57
+ITER 8 eps -636.6911779049 etot -1296.2674271593 dE -2.816e-03 update 4.281e-04 nodes 712 rss_now_mb 1523 rss_peak_mb 1523 wall_s 53.83
+ITER 9 eps -636.6956942318 etot -1296.2649347868 dE 2.492e-03 update 2.188e-04 nodes 712 rss_now_mb 1526 rss_peak_mb 1526 wall_s 59.95
+ITER 10 eps -636.6985843192 etot -1296.2648255043 dE 1.093e-04 update 1.117e-04 nodes 712 rss_now_mb 1528 rss_peak_mb 1528 wall_s 65.84
+ITER 11 eps -636.7000144727 etot -1296.2646786948 dE 1.468e-04 update 5.707e-05 nodes 712 rss_now_mb 1531 rss_peak_mb 1531 wall_s 71.73
+ITER 12 eps -636.7007378168 etot -1296.2645886661 dE 9.003e-05 update 2.918e-05 nodes 712 rss_now_mb 1532 rss_peak_mb 1532 wall_s 77.65
+ITER 13 eps -636.7011039476 etot -1296.2645352324 dE 5.343e-05 update 1.492e-05 nodes 712 rss_now_mb 1532 rss_peak_mb 1532 wall_s 83.61
+ITER 14 eps -636.7012911227 etot -1296.2645077480 dE 2.748e-05 update 7.632e-06 nodes 712 rss_now_mb 1533 rss_peak_mb 1533 wall_s 89.56
+STAGE crop              0.001 s
+STAGE exchange          2.597 s
+STAGE fock              1.772 s
+STAGE h0                1.675 s
+STAGE helmholtz        72.782 s
+STAGE orthonormalise    0.814 s
+STAGE poisson           8.989 s
+STAGE rotate            0.260 s

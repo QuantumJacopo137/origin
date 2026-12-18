@@ -1,0 +1,35 @@
+it  0  eps = -6325.95719317  <J-K> = 49.80351560  Etot = -12701.71790194  d_eps = -3.15e+03  nodes = 712
+ITER 0  wall 5.58 s  peakRSS 4179 MB
+it  1  eps = -3799.17552211  <J-K> = 56.56483545  Etot = -7654.91587968  d_eps = 2.53e+03  nodes = 712
+ITER 1  wall 6.00 s  peakRSS 4373 MB
+it  2  eps = -3491.33219251  <J-K> = 58.66402443  Etot = -7041.32840944  d_eps = 3.08e+02  nodes = 712
+ITER 2  wall 6.01 s  peakRSS 4373 MB
+it  3  eps = -3491.19972458  <J-K> = 58.01692784  Etot = -7040.41637700  d_eps = 1.32e-01  nodes = 712
+ITER 3  wall 6.03 s  peakRSS 4373 MB
+it  4  eps = -3489.51785553  <J-K> = 57.85185086  Etot = -7036.88756193  d_eps = 1.68e+00  nodes = 776
+ITER 4  wall 6.22 s  peakRSS 4470 MB
+it  5  eps = -3470.47476441  <J-K> = 57.81691194  Etot = -6998.76644077  d_eps = 1.90e+01  nodes = 776
+ITER 5  wall 6.23 s  peakRSS 4598 MB
+it  6  eps = -3471.28190169  <J-K> = 57.73566832  Etot = -7000.29947171  d_eps = -8.07e-01  nodes = 776
+ITER 6  wall 7.51 s  peakRSS 4598 MB
+it  7  eps = -3470.96997818  <J-K> = 57.71270400  Etot = -6999.65266037  d_eps = 3.12e-01  nodes = 776
+ITER 7  wall 6.89 s  peakRSS 4598 MB
+it  8  eps = -3471.24487084  <J-K> = 57.70479608  Etot = -7000.19453777  d_eps = -2.75e-01  nodes = 776
+ITER 8  wall 7.16 s  peakRSS 4598 MB
+it  9  eps = -3471.22895441  <J-K> = 57.70619719  Etot = -7000.16410601  d_eps = 1.59e-02  nodes = 776
+ITER 9  wall 6.48 s  peakRSS 4598 MB
+it 10  eps = -3471.13043518  <J-K> = 57.70859775  Etot = -6999.96946811  d_eps = 9.85e-02  nodes = 776
+ITER 10  wall 6.68 s  peakRSS 4598 MB
+it 11  eps = -3471.14543502  <J-K> = 57.71062523  Etot = -7000.00149527  d_eps = -1.50e-02  nodes = 776
+ITER 11  wall 6.60 s  peakRSS 4598 MB
+it 12  eps = -3471.14435660  <J-K> = 57.71228644  Etot = -7000.00099964  d_eps = 1.08e-03  nodes = 776
+ITER 12  wall 6.64 s  peakRSS 4598 MB
+RESULT MV-He Z=80 prec=0.001 k=7  eps=-3471.14435660  Etot(shifted)=-7000.00099964  nodes=776  sizeKB=198656
+STAGE crop          0.001 s
+STAGE density       2.234 s
+STAGE derivative    1.591 s
+STAGE h0            3.625 s
+STAGE helmholtz    40.749 s
+STAGE poisson      29.298 s
+STAGE product       5.245 s
+run_capped: peak RSS 4598 MB (cap 28 GB), exit 0, killed=0

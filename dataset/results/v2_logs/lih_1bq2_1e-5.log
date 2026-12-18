@@ -1,0 +1,90 @@
+it  0  eps = -6.179430 -0.596128  E = -17.513346  dE = -1.75e+01  (Fock asym 1.1e-08, min S eig 7.54e-01)  nodes = 1264
+ITER 0  wall 21.8 s  cpu 79.8 s  stored 316 MB  peakRSS 3820 MB
+it  1  eps = -1.636834 0.133245  E = -7.663184  dE = 9.85e+00  (Fock asym 1.4e-04, min S eig nan)  nodes = 16
+ITER 1  wall 15.4 s  cpu 54.1 s  stored 4 MB  peakRSS 5169 MB
+it  2  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 2  wall 0.1 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it  3  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 3  wall 0.1 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it  4  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 4  wall 0.1 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it  5  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 5  wall 0.1 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it  6  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 6  wall 0.1 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it  7  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 7  wall 0.1 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it  8  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 8  wall 0.1 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it  9  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 9  wall 0.1 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 10  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 10  wall 0.1 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 11  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 11  wall 0.0 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 12  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 12  wall 0.1 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 13  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 13  wall 0.1 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 14  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 14  wall 0.0 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 15  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 15  wall 0.0 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 16  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 16  wall 0.1 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 17  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 17  wall 0.0 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 18  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 18  wall 0.0 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 19  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 19  wall 0.0 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 20  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 20  wall 0.1 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 21  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 21  wall 0.0 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 22  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 22  wall 0.0 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 23  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 23  wall 0.0 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 24  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 24  wall 0.1 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 25  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 25  wall 0.0 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 26  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 26  wall 0.0 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 27  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 27  wall 0.0 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 28  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 28  wall 0.0 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 29  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 29  wall 0.0 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 30  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 30  wall 0.0 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 31  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 31  wall 0.1 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 32  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 32  wall 0.0 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 33  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 33  wall 0.0 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 34  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 34  wall 0.0 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 35  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 35  wall 0.0 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 36  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 36  wall 0.0 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 37  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 37  wall 0.0 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 38  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 38  wall 0.0 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+it 39  eps = nan nan  E = nan  dE = nan  (Fock asym nan, min S eig nan)  nodes = 16
+ITER 39  wall 0.1 s  cpu 0.1 s  stored 4 MB  peakRSS 5169 MB
+RESULT MV2-LiH Z=4 prec=1e-05 k=7 N=2  eps1s=nan eps2s=nan Etot(shifted)=nan  nodes=16  sizeKB=4096  cpu=137.9 s  peakRSS=5169 MB  NOT converged
+STAGE crop              0.000 s
+STAGE derivative        0.379 s
+STAGE exchange          3.472 s
+STAGE fock              0.916 s
+STAGE h0                1.000 s
+STAGE helmholtz        23.052 s
+STAGE orthonormalise    0.249 s
+STAGE poisson          10.373 s
+STAGE rotate            0.423 s

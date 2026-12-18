@@ -1,0 +1,5 @@
+ITER 0 eps -1.0002712078 etot -1.0002712078 dE -1.000e+00 update 1.446e-01 nodes 200 rss_now_mb 768 rss_peak_mb 768 wall_s 1.56
+ITER 1 eps -0.4859835817 etot -0.4859835817 dE 5.143e-01 update 7.919e-02 nodes 136 rss_now_mb 1015 rss_peak_mb 1015 wall_s 2.71
+ITER 2 eps -0.5086591948 etot -0.5086591948 dE -2.268e-02 update 2.892e-02 nodes 136 rss_now_mb 1019 rss_peak_mb 1019 wall_s 3.89
+ITER 3 eps -0.5096643978 etot -0.5096643978 dE -1.005e-03 update 1.412e-02 nodes 136 rss_now_mb 1031 rss_peak_mb 1031 wall_s 5.09
+ITER 4 eps -0.5094087051 etot -0.5094087051 dE 2.557e-04 update 7.238e-03 nodes 136 rss_now_mb 1035 rss_peak_mb 1035 wall_s 6.30

@@ -1,0 +1,20 @@
+it  0  eps = -2.33814200  <J-K> = 1.06242453  Etot = -5.73870854  d_eps = -9.38e-01  nodes = 928
+it  1  eps = -0.65405444  <J-K> = 1.33894457  Etot = -2.64705345  d_eps = 1.68e+00  nodes = 928
+it  2  eps = -0.91387468  <J-K> = 1.04049826  Etot = -2.86824762  d_eps = -2.60e-01  nodes = 1120
+it  3  eps = -0.93942234  <J-K> = 1.03252909  Etot = -2.91137376  d_eps = -2.55e-02  nodes = 1184
+it  4  eps = -0.93821538  <J-K> = 1.03617720  Etot = -2.91260796  d_eps = 1.21e-03  nodes = 1184
+it  5  eps = -0.93763642  <J-K> = 1.03693104  Etot = -2.91220387  d_eps = 5.79e-04  nodes = 1184
+it  6  eps = -0.93752369  <J-K> = 1.03697251  Etot = -2.91201989  d_eps = 1.13e-04  nodes = 1184
+it  7  eps = -0.93751264  <J-K> = 1.03693151  Etot = -2.91195680  d_eps = 1.10e-05  nodes = 1184
+it  8  eps = -0.93751533  <J-K> = 1.03690427  Etot = -2.91193492  d_eps = -2.68e-06  nodes = 1184
+it  9  eps = -0.93751757  <J-K> = 1.03689152  Etot = -2.91192666  d_eps = -2.25e-06  nodes = 1184
+CHECK  <b|a> = -5.93e-28 + i 1.06e-26
+RESULT 4c-He Z=2 prec=0.001 k=7  eps=-0.93751757  Etot(shifted)=-2.91192666  nodes=1184  sizeKB=75776
+STAGE add           0.379 s
+STAGE crop          0.001 s
+STAGE density       0.750 s
+STAGE derivative    0.517 s
+STAGE helmholtz    38.194 s
+STAGE poisson       1.802 s
+STAGE product       6.644 s
+STAGE transition    1.077 s

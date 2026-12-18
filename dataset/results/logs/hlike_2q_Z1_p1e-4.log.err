@@ -1,0 +1,45 @@
+  [stage project 0.06 s]
+  [stage project 0.03 s]
+  [stage derivative 0.03 s]
+init nodes: V 1096 pL 264 (norm 1.000000) pS 328 (norm 1.331e-05)
+  [stage product 0.33 s]
+  [stage helmholtz 5.22 s]
+VL 1160 VS 1160 gL 264 gS 328
+  [stage derivative 0.03 s]
+  [stage derivative 0.03 s]
+  [stage h0 0.08 s]
+nL 264 (3.527e+08) nS 328 (4.695e+03)
+  [stage crop 0.00 s]
+  [stage derivative 0.02 s]
+  [stage derivative 0.02 s]
+  [stage product 0.31 s]
+  [stage helmholtz 5.11 s]
+VL 1160 VS 1160 gL 264 gS 328
+  [stage derivative 0.02 s]
+  [stage derivative 0.03 s]
+  [stage h0 0.07 s]
+nL 264 (3.525e+08) nS 328 (4.694e+03)
+  [stage crop 0.00 s]
+  [stage derivative 0.02 s]
+  [stage derivative 0.02 s]
+  [stage product 0.31 s]
+  [stage helmholtz 5.08 s]
+VL 1160 VS 1160 gL 264 gS 328
+  [stage derivative 0.02 s]
+  [stage derivative 0.03 s]
+  [stage h0 0.07 s]
+nL 264 (3.525e+08) nS 328 (4.694e+03)
+  [stage crop 0.00 s]
+  [stage derivative 0.02 s]
+  [stage derivative 0.02 s]
+  [stage product 0.31 s]
+  [stage helmholtz 5.07 s]
+VL 1160 VS 1160 gL 264 gS 328
+  [stage derivative 0.02 s]
+  [stage derivative 0.03 s]
+  [stage h0 0.07 s]
+nL 264 (3.525e+08) nS 328 (4.694e+03)
+  [stage crop 0.00 s]
+  [stage derivative 0.02 s]
+  [stage derivative 0.02 s]
+run_capped: peak RSS 1445 MB (cap 28 GB), exit 0, killed=0

@@ -1,0 +1,32 @@
+it  0  eps = -324.001656  E = -324.001656  dE = -3.24e+02  (Fock asym 0.0e+00, min S eig 1.00e+00)  nodes = 520
+ITER 0  wall 2.5 s  cpu 9.1 s  stored 130 MB  peakRSS 1298 MB
+it  1  eps = -157.896133  E = -157.896133  dE = 1.66e+02  (Fock asym 2.0e-14, min S eig 1.00e+00)  nodes = 520
+ITER 1  wall 2.5 s  cpu 9.2 s  stored 130 MB  peakRSS 1512 MB
+it  2  eps = -161.794747  E = -161.794747  dE = -3.90e+00  (Fock asym 1.9e-14, min S eig 1.00e+00)  nodes = 520
+ITER 2  wall 2.3 s  cpu 8.5 s  stored 130 MB  peakRSS 1526 MB
+it  3  eps = -163.125014  E = -163.125014  dE = -1.33e+00  (Fock asym 3.6e-14, min S eig 1.00e+00)  nodes = 520
+ITER 3  wall 2.3 s  cpu 8.5 s  stored 130 MB  peakRSS 1526 MB
+it  4  eps = -163.260541  E = -163.260541  dE = -1.36e-01  (Fock asym 4.6e-14, min S eig 1.00e+00)  nodes = 520
+ITER 4  wall 2.4 s  cpu 8.6 s  stored 130 MB  peakRSS 1526 MB
+it  5  eps = -163.260297  E = -163.260297  dE = 2.44e-04  (Fock asym 9.8e-15, min S eig 1.00e+00)  nodes = 520
+ITER 5  wall 2.3 s  cpu 8.5 s  stored 130 MB  peakRSS 1526 MB
+it  6  eps = -163.258107  E = -163.258107  dE = 2.19e-03  (Fock asym 1.9e-14, min S eig 1.00e+00)  nodes = 520
+ITER 6  wall 2.3 s  cpu 8.5 s  stored 130 MB  peakRSS 1526 MB
+it  7  eps = -163.254938  E = -163.254938  dE = 3.17e-03  (Fock asym 2.6e-14, min S eig 1.00e+00)  nodes = 520
+ITER 7  wall 2.3 s  cpu 8.5 s  stored 130 MB  peakRSS 1526 MB
+it  8  eps = -163.252728  E = -163.252728  dE = 2.21e-03  (Fock asym 5.7e-14, min S eig 1.00e+00)  nodes = 520
+ITER 8  wall 2.3 s  cpu 8.5 s  stored 130 MB  peakRSS 1526 MB
+it  9  eps = -163.251277  E = -163.251277  dE = 1.45e-03  (Fock asym 2.8e-14, min S eig 1.00e+00)  nodes = 520
+ITER 9  wall 2.3 s  cpu 8.6 s  stored 130 MB  peakRSS 1526 MB
+it 10  eps = -163.250602  E = -163.250602  dE = 6.75e-04  (Fock asym 3.5e-14, min S eig 1.00e+00)  nodes = 520
+ITER 10  wall 2.3 s  cpu 8.6 s  stored 130 MB  peakRSS 1526 MB
+RESULT MV2-Be Z=18 prec=0.001 k=7 N=1  eps1s=-163.25060213 eps2s=0.00000000 Etot(shifted)=-163.25060213  nodes=520  sizeKB=133120  cpu=95.0 s  peakRSS=1526 MB  converged
+STAGE crop              0.000 s
+STAGE derivative        0.769 s
+STAGE exchange          1.545 s
+STAGE fock              1.285 s
+STAGE h0                1.757 s
+STAGE helmholtz        21.142 s
+STAGE orthonormalise    0.418 s
+STAGE poisson           0.000 s
+STAGE rotate            0.293 s

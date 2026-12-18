@@ -1,0 +1,12 @@
+22:00:45 done  belike_CF-4c_Z36_p1e-4_r2 wall=1059s peak=8157MB exit=0 killed=0 | ITER 17 eps -622.6041568024 -145.7844857039 etot -1593.2562966882 dE 3.948e-06 update 1.883e-05 nodes 4224 rss_now_mb 7063 rss_peak_mb 8243 wall_s 105
+22:00:45 start belike_2q_Z36_p1e-4_r2 (P3, 22:00:45 done  belike_CF-4c_Z36_p1e-4_r2 wall=1059s peak=8157MB exit=0 killed=0 | ITER 17 eps -622.6041568024 -145.7844857039 etot -1593.2562966882 dE 3.948e-06 update 1.883e-05 nodes 4224 rss_now_mb 7063 rss_peak_mb 8243 wall_s 105
+
+22:00:46 crash of belike_2q_Z36_p1e-4_r2 (exit 0), retrying once
+22:00:46 start belike_2q_Z36_p1e-4_r2 (P3, 22:00:45 done  belike_CF-4c_Z36_p1e-4_r2 wall=1059s peak=8157MB exit=0 killed=0 | ITER 17 eps -622.6041568024 -145.7844857039 etot -1593.2562966882 dE 3.948e-06 update 1.883e-05 nodes 4224 rss_now_mb 7063 rss_peak_mb 8243 wall_s 105
+
+ok
+22:00:45 done  belike_CF-4c_Z36_p1e-4_r2 wall=1059s peak=8157MB exit=0 killed=0 | ITER 17 eps -622.6041568024 -145.7844857039 etot -1593.2562966882 dE 3.948e-06 update 1.883e-05 nodes 4224 rss_now_mb 7063 rss_peak_mb 8243 wall_s 105
+22:00:45 start belike_2q_Z36_p1e-4_r2 (P3, 22:00:45 done  belike_CF-4c_Z36_p1e-4_r2 wall=1059s peak=8157MB exit=0 killed=0 | ITER 17 eps -622.6041568024 -145.7844857039 etot -1593.2562966882 dE 3.948e-06 update 1.883e-05 nodes 4224 rss_now_mb 7063 rss_peak_mb 8243 wall_s 105
+
+22:00:46 crash of belike_2q_Z36_p1e-4_r2 (exit 0), retrying once
+22:00:46 start belike_2q_Z36_p1e-4_r2 (P3, 22:00:45 done  belike_CF-4c_Z36_p1e-4_r2 wall=1059s peak=8157MB exit=0 killed=0 | ITER 17 eps -622.6041568024 -145.7844857039 etot -1593.2562966882 dE 3.948e-06 update 1.883e-05 nodes 4224 rss_now_mb 7063 rss_peak_mb 8243 wall_s 105

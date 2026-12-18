@@ -1,0 +1,79 @@
+it  0  eps1s = -6.179431  eps2s = -0.596127  E = -17.513346  dE = -1.75e+01  rot = -2.7e-01 (asym 1.2e-07)  nodes = 4128 (1s 1984, 2s 2144)
+ITER 0  wall 11.1 s  cpu 42.9 s  stored 258 MB  peakRSS 2218 MB
+it  1  eps1s = -1.636841  eps2s = 0.133256  E = -7.663174  dE = 9.85e+00  rot = 3.6e-01 (asym 1.2e-04)  nodes = 8640 (1s 4576, 2s 4064)
+ITER 1  wall 36.6 s  cpu 142.5 s  stored 540 MB  peakRSS 5202 MB
+it  2  eps1s = -2.529007  eps2s = -0.328506  E = -8.917281  dE = -1.25e+00  rot = -7.2e-02 (asym 1.9e-05)  nodes = 8192 (1s 4608, 2s 3584)
+ITER 2  wall 43.4 s  cpu 167.8 s  stored 512 MB  peakRSS 7279 MB
+it  3  eps1s = -2.473488  eps2s = -0.318764  E = -8.973815  dE = -5.65e-02  rot = -6.7e-03 (asym 4.8e-06)  nodes = 7808 (1s 4608, 2s 3200)
+ITER 3  wall 39.3 s  cpu 154.4 s  stored 488 MB  peakRSS 7883 MB
+it  4  eps1s = -2.453572  eps2s = -0.309149  E = -8.981443  dE = -7.63e-03  rot = -1.2e-03 (asym 2.1e-05)  nodes = 7424 (1s 4544, 2s 2880)
+ITER 4  wall 38.5 s  cpu 150.9 s  stored 464 MB  peakRSS 8372 MB
+it  5  eps1s = -2.447936  eps2s = -0.304925  E = -8.982648  dE = -1.21e-03  rot = -2.6e-04 (asym 2.9e-05)  nodes = 7360 (1s 4480, 2s 2880)
+ITER 5  wall 38.0 s  cpu 149.0 s  stored 460 MB  peakRSS 8575 MB
+it  6  eps1s = -2.446372  eps2s = -0.303267  E = -8.982907  dE = -2.59e-04  rot = -5.0e-05 (asym 2.7e-05)  nodes = 7424 (1s 4544, 2s 2880)
+ITER 6  wall 40.7 s  cpu 157.1 s  stored 464 MB  peakRSS 8575 MB
+it  7  eps1s = -2.445896  eps2s = -0.302559  E = -8.982993  dE = -8.59e-05  rot = -4.1e-06 (asym 2.7e-05)  nodes = 7424 (1s 4544, 2s 2880)
+ITER 7  wall 38.9 s  cpu 151.5 s  stored 464 MB  peakRSS 8575 MB
+it  8  eps1s = -2.445721  eps2s = -0.302210  E = -8.983027  dE = -3.41e-05  rot = 4.2e-06 (asym 2.7e-05)  nodes = 7424 (1s 4544, 2s 2880)
+ITER 8  wall 38.6 s  cpu 150.4 s  stored 464 MB  peakRSS 8575 MB
+it  9  eps1s = -2.445639  eps2s = -0.302017  E = -8.983042  dE = -1.46e-05  rot = 3.6e-06 (asym 2.6e-05)  nodes = 7424 (1s 4544, 2s 2880)
+ITER 9  wall 38.2 s  cpu 148.9 s  stored 464 MB  peakRSS 8704 MB
+it 10  eps1s = -2.445594  eps2s = -0.301901  E = -8.983048  dE = -6.36e-06  rot = 1.9e-06 (asym 2.6e-05)  nodes = 7424 (1s 4544, 2s 2880)
+ITER 10  wall 39.7 s  cpu 154.0 s  stored 464 MB  peakRSS 8704 MB
+it 11  eps1s = -2.445566  eps2s = -0.301828  E = -8.983051  dE = -3.06e-06  rot = -1.9e-06 (asym 2.8e-05)  nodes = 7424 (1s 4544, 2s 2880)
+ITER 11  wall 37.6 s  cpu 147.7 s  stored 464 MB  peakRSS 8704 MB
+it 12  eps1s = -2.445548  eps2s = -0.301780  E = -8.983052  dE = -1.18e-06  rot = -2.8e-06 (asym 2.7e-05)  nodes = 7424 (1s 4544, 2s 2880)
+ITER 12  wall 36.8 s  cpu 144.7 s  stored 464 MB  peakRSS 8728 MB
+it 13  eps1s = -2.445536  eps2s = -0.301749  E = -8.983053  dE = -5.69e-07  rot = -4.3e-06 (asym 2.7e-05)  nodes = 7424 (1s 4544, 2s 2880)
+ITER 13  wall 36.6 s  cpu 143.9 s  stored 464 MB  peakRSS 8862 MB
+it 14  eps1s = -2.445529  eps2s = -0.301729  E = -8.983053  dE = -3.30e-07  rot = -5.0e-06 (asym 2.8e-05)  nodes = 7424 (1s 4544, 2s 2880)
+ITER 14  wall 36.7 s  cpu 143.9 s  stored 464 MB  peakRSS 8862 MB
+it 15  eps1s = -2.445524  eps2s = -0.301715  E = -8.983053  dE = -1.43e-07  rot = -5.7e-06 (asym 2.8e-05)  nodes = 7424 (1s 4544, 2s 2880)
+ITER 15  wall 37.0 s  cpu 144.0 s  stored 464 MB  peakRSS 8903 MB
+it 16  eps1s = -2.445520  eps2s = -0.301706  E = -8.983053  dE = -4.74e-08  rot = -6.0e-06 (asym 2.8e-05)  nodes = 7424 (1s 4544, 2s 2880)
+ITER 16  wall 36.8 s  cpu 144.4 s  stored 464 MB  peakRSS 8990 MB
+it 17  eps1s = -2.445518  eps2s = -0.301701  E = -8.983053  dE = -2.88e-08  rot = -6.3e-06 (asym 2.8e-05)  nodes = 7424 (1s 4544, 2s 2880)
+ITER 17  wall 36.6 s  cpu 143.9 s  stored 464 MB  peakRSS 9009 MB
+it 18  eps1s = -2.445517  eps2s = -0.301697  E = -8.983053  dE = -1.39e-08  rot = -6.4e-06 (asym 2.8e-05)  nodes = 7424 (1s 4544, 2s 2880)
+ITER 18  wall 37.0 s  cpu 145.3 s  stored 464 MB  peakRSS 9015 MB
+it 19  eps1s = -2.445516  eps2s = -0.301694  E = -8.983053  dE = -2.23e-09  rot = -6.6e-06 (asym 2.8e-05)  nodes = 7424 (1s 4544, 2s 2880)
+ITER 19  wall 37.0 s  cpu 145.2 s  stored 464 MB  peakRSS 9015 MB
+it 20  eps1s = -2.445515  eps2s = -0.301692  E = -8.983053  dE = -1.63e-09  rot = -6.5e-06 (asym 2.8e-05)  nodes = 7424 (1s 4544, 2s 2880)
+ITER 20  wall 37.1 s  cpu 145.8 s  stored 464 MB  peakRSS 9015 MB
+it 21  eps1s = -2.445515  eps2s = -0.301691  E = -8.983053  dE = -5.47e-10  rot = -6.4e-06 (asym 2.8e-05)  nodes = 7424 (1s 4544, 2s 2880)
+ITER 21  wall 37.1 s  cpu 145.7 s  stored 464 MB  peakRSS 9015 MB
+it 22  eps1s = -2.445514  eps2s = -0.301690  E = -8.983053  dE = -5.00e-10  rot = -6.6e-06 (asym 2.8e-05)  nodes = 7424 (1s 4544, 2s 2880)
+ITER 22  wall 37.8 s  cpu 148.4 s  stored 464 MB  peakRSS 9015 MB
+it 23  eps1s = -2.445514  eps2s = -0.301690  E = -8.983053  dE = -4.12e-09  rot = -6.6e-06 (asym 2.8e-05)  nodes = 7424 (1s 4544, 2s 2880)
+ITER 23  wall 38.4 s  cpu 150.9 s  stored 464 MB  peakRSS 9015 MB
+it 24  eps1s = -2.445514  eps2s = -0.301689  E = -8.983053  dE = -9.64e-11  rot = -6.6e-06 (asym 2.8e-05)  nodes = 7424 (1s 4544, 2s 2880)
+ITER 24  wall 38.5 s  cpu 151.0 s  stored 464 MB  peakRSS 9015 MB
+it 25  eps1s = -2.445514  eps2s = -0.301689  E = -8.983053  dE = -1.28e-10  rot = -6.6e-06 (asym 2.8e-05)  nodes = 7424 (1s 4544, 2s 2880)
+ITER 25  wall 38.1 s  cpu 149.5 s  stored 464 MB  peakRSS 9015 MB
+it 26  eps1s = -2.445514  eps2s = -0.301689  E = -8.983053  dE = 3.34e-11  rot = -6.6e-06 (asym 2.8e-05)  nodes = 7424 (1s 4544, 2s 2880)
+ITER 26  wall 39.1 s  cpu 152.4 s  stored 464 MB  peakRSS 9015 MB
+it 27  eps1s = -2.445514  eps2s = -0.301689  E = -8.983053  dE = 8.16e-11  rot = -6.8e-06 (asym 2.8e-05)  nodes = 7424 (1s 4544, 2s 2880)
+ITER 27  wall 37.0 s  cpu 145.3 s  stored 464 MB  peakRSS 9015 MB
+it 28  eps1s = -2.445514  eps2s = -0.301689  E = -8.983053  dE = -2.68e-11  rot = -6.9e-06 (asym 2.8e-05)  nodes = 7424 (1s 4544, 2s 2880)
+ITER 28  wall 35.9 s  cpu 141.0 s  stored 464 MB  peakRSS 9015 MB
+it 29  eps1s = -2.445514  eps2s = -0.301689  E = -8.983053  dE = 1.02e-10  rot = -6.7e-06 (asym 2.8e-05)  nodes = 7424 (1s 4544, 2s 2880)
+ITER 29  wall 34.9 s  cpu 137.1 s  stored 464 MB  peakRSS 9015 MB
+it 30  eps1s = -2.445514  eps2s = -0.301689  E = -8.983053  dE = -1.18e-11  rot = -6.6e-06 (asym 2.8e-05)  nodes = 7424 (1s 4544, 2s 2880)
+ITER 30  wall 34.1 s  cpu 134.0 s  stored 464 MB  peakRSS 9015 MB
+it 31  eps1s = -2.445514  eps2s = -0.301689  E = -8.983053  dE = -1.71e-11  rot = -6.6e-06 (asym 2.8e-05)  nodes = 7424 (1s 4544, 2s 2880)
+ITER 31  wall 34.7 s  cpu 134.9 s  stored 464 MB  peakRSS 9015 MB
+it 32  eps1s = -2.445514  eps2s = -0.301689  E = -8.983053  dE = 1.35e-10  rot = -6.8e-06 (asym 2.8e-05)  nodes = 7424 (1s 4544, 2s 2880)
+ITER 32  wall 34.1 s  cpu 134.1 s  stored 464 MB  peakRSS 9015 MB
+it 33  eps1s = -2.445514  eps2s = -0.301689  E = -8.983053  dE = -2.80e-10  rot = -6.6e-06 (asym 2.8e-05)  nodes = 7424 (1s 4544, 2s 2880)
+ITER 33  wall 34.1 s  cpu 133.8 s  stored 464 MB  peakRSS 9015 MB
+RESULT 4c-LiH Z=4 prec=1e-05 k=7  eps1s=-2.44551373 eps2s=-0.30168874 Etot(shifted)=-8.98305329  nodes=7424  sizeKB=475136  cpu=4876.9 s  peakRSS=9015 MB  converged
+STAGE add               6.427 s
+STAGE crop              0.018 s
+STAGE derivative       11.012 s
+STAGE exchange         56.339 s
+STAGE fockpot           0.142 s
+STAGE helmholtz       882.466 s
+STAGE orthonormalise    1.586 s
+STAGE poisson         202.945 s
+STAGE product          58.169 s
+STAGE rotate            7.077 s

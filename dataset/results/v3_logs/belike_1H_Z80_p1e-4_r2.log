@@ -1,0 +1,24 @@
+ITER 0 eps -6607.1930043658 -1172.4375814034 etot -15682.5059028696 dE -1.568e+04 update 4.187e-01 nodes 1680 rss_now_mb 2666 rss_peak_mb 2666 wall_s 17.16
+ITER 1 eps -3812.5715667559 -932.3617897512 etot -9632.7255901414 dE 6.050e+03 update 9.887e-02 nodes 1616 rss_now_mb 2428 rss_peak_mb 2866 wall_s 34.33
+ITER 2 eps -3451.1898288584 -857.0803271168 etot -8765.4657687889 dE 8.673e+02 update 2.642e-02 nodes 1680 rss_now_mb 2427 rss_peak_mb 2866 wall_s 52.15
+ITER 3 eps -3433.0304443409 -852.8333944602 etot -8719.0748630840 dE 4.639e+01 update 8.988e-03 nodes 1680 rss_now_mb 2720 rss_peak_mb 2918 wall_s 69.91
+ITER 4 eps -3431.7106693360 -852.5698761290 etot -8715.0474822223 dE 4.027e+00 update 4.570e-03 nodes 1680 rss_now_mb 2472 rss_peak_mb 2918 wall_s 87.76
+ITER 5 eps -3431.6958230743 -852.6230469992 etot -8714.6547207230 dE 3.928e-01 update 2.917e-03 nodes 1680 rss_now_mb 2625 rss_peak_mb 2918 wall_s 105.72
+ITER 6 eps -3431.7313191455 -852.6847780277 etot -8714.5776188268 dE 7.710e-02 update 1.843e-03 nodes 1680 rss_now_mb 2529 rss_peak_mb 2918 wall_s 123.61
+ITER 7 eps -3431.8336863131 -852.6823709912 etot -8714.6250024306 dE -4.738e-02 update 1.190e-03 nodes 1680 rss_now_mb 2327 rss_peak_mb 2963 wall_s 141.53
+ITER 8 eps -3431.8486824966 -852.6999524282 etot -8714.5952708452 dE 2.973e-02 update 7.576e-04 nodes 1680 rss_now_mb 2859 rss_peak_mb 2963 wall_s 159.42
+ITER 9 eps -3431.8944120741 -852.7018463113 etot -8714.6334990519 dE -3.823e-02 update 4.863e-04 nodes 1680 rss_now_mb 2544 rss_peak_mb 2963 wall_s 177.31
+ITER 10 eps -3431.9005516968 -852.7060256610 etot -8714.6180002073 dE 1.550e-02 update 3.105e-04 nodes 1680 rss_now_mb 2818 rss_peak_mb 2963 wall_s 195.19
+ITER 11 eps -3431.9124162659 -852.7088324672 etot -8714.6246776820 dE -6.677e-03 update 1.983e-04 nodes 1680 rss_now_mb 2522 rss_peak_mb 2963 wall_s 213.02
+ITER 12 eps -3431.9163069296 -852.7101975822 etot -8714.6207166420 dE 3.961e-03 update 1.267e-04 nodes 1680 rss_now_mb 2327 rss_peak_mb 2963 wall_s 230.83
+ITER 13 eps -3431.9203982598 -852.7112661444 etot -8714.6218244107 dE -1.108e-03 update 8.098e-05 nodes 1680 rss_now_mb 2862 rss_peak_mb 2963 wall_s 249.09
+ITER 14 eps -3431.9222824729 -852.7118352051 etot -8714.6207983282 dE 1.026e-03 update 5.178e-05 nodes 1680 rss_now_mb 2451 rss_peak_mb 2963 wall_s 266.99
+ITER 15 eps -3431.9238500415 -852.7122480494 etot -8714.6209590953 dE -1.608e-04 update 3.314e-05 nodes 1680 rss_now_mb 2701 rss_peak_mb 2963 wall_s 284.94
+STAGE crop              0.002 s
+STAGE exchange         10.036 s
+STAGE fock              6.106 s
+STAGE h0                4.048 s
+STAGE helmholtz       180.272 s
+STAGE orthonormalise    3.088 s
+STAGE poisson          78.177 s
+STAGE rotate            0.950 s

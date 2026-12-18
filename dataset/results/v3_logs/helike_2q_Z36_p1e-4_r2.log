@@ -1,0 +1,25 @@
+ITER 0 eps -1262.8810255836 etot -2548.0741447720 dE -2.548e+03 update 2.088e-01 nodes 1488 rss_now_mb 1082 rss_peak_mb 1082 wall_s 4.28
+ITER 1 eps -625.7972529786 etot -1277.8918005551 dE 1.270e+03 update 6.755e-02 nodes 1424 rss_now_mb 1395 rss_peak_mb 1395 wall_s 11.85
+ITER 2 eps -633.1084491546 etot -1290.6247179217 dE -1.273e+01 update 2.915e-02 nodes 1424 rss_now_mb 1466 rss_peak_mb 1466 wall_s 19.46
+ITER 3 eps -635.7494832203 etot -1295.0926137800 dE -4.468e+00 update 1.360e-02 nodes 1424 rss_now_mb 1433 rss_peak_mb 1466 wall_s 27.10
+ITER 4 eps -636.3984487134 etot -1296.0183239049 dE -9.257e-01 update 6.620e-03 nodes 1424 rss_now_mb 1433 rss_peak_mb 1466 wall_s 34.72
+ITER 5 eps -636.6108310123 etot -1296.2635695193 dE -2.452e-01 update 3.293e-03 nodes 1424 rss_now_mb 1392 rss_peak_mb 1466 wall_s 42.33
+ITER 6 eps -636.6817366383 etot -1296.3164824079 dE -5.291e-02 update 1.659e-03 nodes 1424 rss_now_mb 1475 rss_peak_mb 1475 wall_s 49.96
+ITER 7 eps -636.7112978963 etot -1296.3309140468 dE -1.443e-02 update 8.404e-04 nodes 1424 rss_now_mb 1475 rss_peak_mb 1475 wall_s 57.58
+ITER 8 eps -636.7234855085 etot -1296.3326571224 dE -1.743e-03 update 4.277e-04 nodes 1424 rss_now_mb 1404 rss_peak_mb 1480 wall_s 65.20
+ITER 9 eps -636.7292006783 etot -1296.3325741651 dE 8.296e-05 update 2.181e-04 nodes 1424 rss_now_mb 1397 rss_peak_mb 1480 wall_s 72.81
+ITER 10 eps -636.7319697357 etot -1296.3322401869 dE 3.340e-04 update 1.114e-04 nodes 1424 rss_now_mb 1481 rss_peak_mb 1481 wall_s 80.43
+ITER 11 eps -636.7333246500 etot -1296.3319508168 dE 2.894e-04 update 5.694e-05 nodes 1424 rss_now_mb 1481 rss_peak_mb 1481 wall_s 88.04
+ITER 12 eps -636.7340188776 etot -1296.3318059458 dE 1.449e-04 update 2.912e-05 nodes 1424 rss_now_mb 1460 rss_peak_mb 1485 wall_s 95.65
+ITER 13 eps -636.7343708994 etot -1296.3317258220 dE 8.012e-05 update 1.490e-05 nodes 1424 rss_now_mb 1434 rss_peak_mb 1485 wall_s 103.26
+ITER 14 eps -636.7345327331 etot -1296.3316483009 dE 7.752e-05 update 7.650e-06 nodes 1424 rss_now_mb 1418 rss_peak_mb 1485 wall_s 110.89
+STAGE crop              0.001 s
+STAGE exchange          3.242 s
+STAGE fock              1.471 s
+STAGE h0                2.330 s
+STAGE helmholtz        94.176 s
+STAGE orthonormalise    0.527 s
+STAGE poisson           9.145 s
+STAGE project           0.057 s
+STAGE rotate            0.000 s
+run_capped: peak RSS 1485 MB (cap 28 GB), exit 0, killed=0, timeout=0
