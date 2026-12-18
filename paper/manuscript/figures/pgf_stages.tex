@@ -1,0 +1,28 @@
+% Stage profile normalised by the 4c wall time of the same cell (data: figures/data/v3/pgf/stages.dat)
+\definecolor{sthelm}{gray}{0.35}
+\definecolor{stpois}{HTML}{56B4E9}
+\definecolor{stexch}{HTML}{F0E442}
+\definecolor{stdirac}{HTML}{E69F00}
+\definecolor{stother}{gray}{0.80}
+\begin{tikzpicture}
+\begin{axis}[mvbase, width=\linewidth, height=5.2cm, ybar stacked, bar width=7pt, ymin=0, ymax=1.3, xmin=0.2, xmax=19.8,
+  xtick={1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19}, xticklabels={4c,2q,1B,1H,4c,2q,1B,1H,4c,2q,1B,1H,4c,2q,1B,1H},
+  xticklabel style={font=\tiny}, x tick style={draw=none}, ylabel={time relative to 4c}, clip=false,
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=5, /tikz/every even column/.append style={column sep=4pt}},
+  area legend]
+\addplot[fill=sthelm, draw=black!60] table[x=x, y=helm] {figures/data/v3/pgf/stages.dat};
+\addplot[fill=stpois, draw=black!60] table[x=x, y=pois] {figures/data/v3/pgf/stages.dat};
+\addplot[fill=stexch, draw=black!60] table[x=x, y=exch] {figures/data/v3/pgf/stages.dat};
+\addplot[fill=stdirac, draw=black!60] table[x=x, y=dirac] {figures/data/v3/pgf/stages.dat};
+\addplot[fill=stother, draw=black!60] table[x=x, y=other] {figures/data/v3/pgf/stages.dat};
+\legend{Helmholtz, Poisson and pair densities, exchange products, Dirac operator and Fock matrix, other}
+\node[font=\scriptsize, anchor=north] at (axis cs:2.5,-0.10) {Kr$^{34+}$ (He-like)};
+\node[font=\scriptsize, anchor=north] at (axis cs:7.5,-0.10) {Kr$^{32+}$ (Be-like)};
+\node[font=\scriptsize, anchor=north] at (axis cs:12.5,-0.10) {Hg$^{76+}$ (Be-like)};
+\node[font=\scriptsize, anchor=north] at (axis cs:17.5,-0.10) {HgH$^{77+}$ (growth)};
+\end{axis}
+\begin{axis}[mvbase, width=\linewidth, height=5.2cm, ymin=0, ymax=1.3, xmin=0.2, xmax=19.8, axis lines=none,
+  nodes near coords, nodes near coords style={font=\tiny, anchor=south}, point meta=explicit symbolic]
+\addplot[only marks, mark=none] table[x=x, y=total, meta=total] {figures/data/v3/pgf/stages_lab.dat};
+\end{axis}
+\end{tikzpicture}

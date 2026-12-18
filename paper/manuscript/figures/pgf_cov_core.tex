@@ -1,0 +1,41 @@
+% Fig. 9: Hg 2s of HgH77+ near its radial node (Hg at the origin, bond along z), MW5, Kramers representative <j_z> = +1/2.
+% Data: figures/data/v3/pgf/cov_f9*.dat (figures/scripts/make_v3_covdata.py).
+\pgfmathsetlength{\covu}{\linewidth/17.8}
+\begin{tikzpicture}[x=\covu, y=\covu]
+\def\D{figures/data/v3/pgf/}
+\pgfplotsset{core/.style={covmap, width=4.2\covu, height=4.2\covu, xmin=-0.0348, xmax=0.0348, ymin=-0.0348, ymax=0.0348,
+  xtick={-0.03,0,0.03}, ytick={-0.03,0,0.03}, scaled ticks=false, tick label style={/pgf/number format/fixed, /pgf/number format/precision=2, font=\scriptsize}, axis background/.style={fill=white}},
+  corebar/.style={colorbar horizontal, colorbar style={width=4.2\covu, height=0.16\covu, scaled x ticks=false, xticklabel pos=upper, xticklabel style={font=\scriptsize}, xlabel style={font=\footnotesize, yshift=-1pt}, at={(0,1.08)}, anchor=south west}}}
+% ---------------------------------------------------------------- (a) xz: Yvon--Takabayasi angle
+\begin{axis}[core, at={(1.5\covu,0\covu)}, anchor=north west, xlabel={$x$ (bohr)}, ylabel={$z$ (bohr)}, ylabel shift=-2pt,
+  colormap name=covCyc, point meta min=-3.14159, point meta max=3.14159, corebar,
+  colorbar style={xtick={-3.14159,-1.5708,0,1.5708,3.14159}, xticklabels={$-\pi$,$-\pi/2$,0,$\pi/2$,$\pi$}, xlabel={$\beta$ (rad)}}]
+\addplot[draw=none, forget plot] coordinates {(0,0)};
+\addplot graphics[xmin=-0.0348, xmax=0.0348, ymin=-0.0348, ymax=0.0348, includegraphics cmd=\pgfimage] {\D cov_f9a.png};
+\addplot[black, dashed, line width=0.6pt, forget plot] table[x=x, y=y] {\D cov_f9_cont_s0.dat};
+\addplot[black, densely dotted, line width=0.9pt, forget plot] table[x=x, y=y] {\D cov_f9_cont_small.dat};
+\fill[white, draw=black, line width=0.4pt] (axis cs:0,0) circle (1.7pt);
+\covpanel{(a)}
+\end{axis}
+% ---------------------------------------------------------------- (b) xz: unit K coloured by the small-component fraction
+\begin{axis}[core, at={(6.6\covu,0\covu)}, anchor=north west, xlabel={$x$ (bohr)}, yticklabels={},
+  colormap name=covSeq, point meta min=0, point meta max=1, corebar, colorbar style={xtick={0,0.5,1}, xlabel={small fraction $(J^0-s)/(2J^0)$}}]
+\addplot[draw=none, forget plot] coordinates {(0,0)};
+\addplot[black!35, line width=0.4pt, forget plot] table[x=x, y=y] {\D cov_f9_cont_dens.dat};
+\addplot[quiver={u=\thisrow{du}, v=\thisrow{dv}, scale arrows=1, every arrow/.append style={-{Stealth[length=4.4pt,width=3.8pt]}}}, white, line width=1.8pt, forget plot] table[x=x, y=z] {\D cov_f9b_arrK.dat};
+\addplot[quiver={u=\thisrow{du}, v=\thisrow{dv}, scale arrows=1, colored=mapped color, every arrow/.append style={-{Stealth[length=3.6pt,width=3.0pt]}}}, point meta=\thisrow{small}, line width=0.8pt, forget plot] table[x=x, y=z] {\D cov_f9b_arrK.dat};
+\fill[white, draw=black, line width=0.4pt] (axis cs:0,0) circle (1.7pt);
+\covpanel{(b)}
+\end{axis}
+% ---------------------------------------------------------------- (c) xy: |J|/J^0 and unit J
+\begin{axis}[core, at={(12.5\covu,0\covu)}, anchor=north west, xlabel={$x$ (bohr)}, ylabel={$y$ (bohr)}, ylabel shift=-2pt,
+  colormap name=covSeq, point meta min=0, point meta max=1, corebar, colorbar style={xtick={0,0.5,1}, xlabel={$|\mathbf J|/J^0=v/c$}}]
+\addplot[draw=none, forget plot] coordinates {(0,0)};
+\addplot graphics[xmin=-0.0348, xmax=0.0348, ymin=-0.0348, ymax=0.0348, includegraphics cmd=\pgfimage] {\D cov_f9c.png};
+\addplot[black, dashed, line width=0.6pt, forget plot] table[x=x, y=y] {\D cov_f9c_circ_chg.dat};
+\addplot[black, line width=0.6pt, forget plot] table[x=x, y=y] {\D cov_f9c_circ_null.dat};
+\covarrowsJ{\D cov_f9c_arrJ.dat}{x}{y}
+\fill[white, draw=black, line width=0.4pt] (axis cs:0,0) circle (1.7pt);
+\covpanel{(c)}
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,19 @@
+% (a) agreement with 4c per cell, (b) H-like ions against the radial Dirac reference (data: figures/data/v3/pgf/agree_*.dat, href_*.dat)
+\begin{tikzpicture}
+\begin{axis}[mvbase, name=a, width=\linewidth, height=4.4cm, xmin=0.4, xmax=53.6, ymode=log, ymin=1e-6, ymax=3,
+  xtick={2.5,6,9,12,15,18,21,24,27,30,33,36,38,40,43,46,49,52}, xticklabels={1,10,18,36,54,80,2,10,18,36,54,80,4,10,36,80,3,80},
+  xticklabel style={font=\tiny}, x tick style={draw=none}, clip=false,
+  extra x ticks={19.5,37.5,47.5,50.5}, extra x tick labels={}, extra x tick style={grid=major, major grid style={black!40, dashed}, tick style={draw=none}},
+  ylabel={$|E-E_{\mathrm{4c}}|/(\epsilon\,|E_{\mathrm{4c}}|)$}, xlabel={$Z$}, ytick={1e-6,1e-4,1e-2,1},
+  legend style={at={(0.5,1.16)}, anchor=south, legend columns=2, draw=none}]
+\draw[black!70, dashed] (axis cs:0.4,1) -- (axis cs:53.6,1);
+\addplot[s2q] table[x=x, y=y] {figures/data/v3/pgf/agree_2q.dat};
+\addplot[color=coneH, mark=diamond*, mark size=1.3pt, only marks] table[x=x, y=y] {figures/data/v3/pgf/agree_1H.dat};
+\legend{2q,1H (1B within $10^{-9}$~Ha)}
+\node[font=\scriptsize, anchor=south] at (axis cs:10,3) {H-like};
+\node[font=\scriptsize, anchor=south] at (axis cs:28.5,3) {He-like};
+\node[font=\scriptsize, anchor=south] at (axis cs:42.5,3) {Be-like};
+\node[font=\tiny, anchor=south] at (axis cs:49,3) {LiH};
+\node[font=\tiny, anchor=south] at (axis cs:52.3,9) {HgH$^{77+}$};
+\end{axis}
+\end{tikzpicture}

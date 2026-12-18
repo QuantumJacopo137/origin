@@ -1,0 +1,56 @@
+system,layout,log_file,stage_group,seconds
+"He-like, Z=2",4c,logs/helike_4c_Z2_p1e-4.log,Helmholtz,156.796
+"He-like, Z=2",4c,logs/helike_4c_Z2_p1e-4.log,Poisson,5.824
+"He-like, Z=2",4c,logs/helike_4c_Z2_p1e-4.log,"exchange, products, densities, Fock",22.298
+"He-like, Z=2",4c,logs/helike_4c_Z2_p1e-4.log,"free Dirac operator (derivatives, $h_0$, linear combinations)",4.519
+"He-like, Z=2",4c,logs/helike_4c_Z2_p1e-4.log,"other (orthonormalisation, rotation, crop, projection)",0.011
+"He-like, Z=2",1B,v2_logs/scan_helike_1B_Z2_p1e-4.log,Helmholtz,49.753
+"He-like, Z=2",1B,v2_logs/scan_helike_1B_Z2_p1e-4.log,Poisson,4.897
+"He-like, Z=2",1B,v2_logs/scan_helike_1B_Z2_p1e-4.log,"exchange, products, densities, Fock",4.472
+"He-like, Z=2",1B,v2_logs/scan_helike_1B_Z2_p1e-4.log,"free Dirac operator (derivatives, $h_0$, linear combinations)",2.571
+"He-like, Z=2",1B,v2_logs/scan_helike_1B_Z2_p1e-4.log,"other (orthonormalisation, rotation, crop, projection)",0.763
+"He-like, Z=2",1H,v2_logs/scan_helike_Z2_p1e-4.log,Helmholtz,41.746
+"He-like, Z=2",1H,v2_logs/scan_helike_Z2_p1e-4.log,Poisson,5.066
+"He-like, Z=2",1H,v2_logs/scan_helike_Z2_p1e-4.log,"exchange, products, densities, Fock",4.065
+"He-like, Z=2",1H,v2_logs/scan_helike_Z2_p1e-4.log,"free Dirac operator (derivatives, $h_0$, linear combinations)",2.767
+"He-like, Z=2",1H,v2_logs/scan_helike_Z2_p1e-4.log,"other (orthonormalisation, rotation, crop, projection)",0.939
+"Be-like, Z=4",4c,belike_logs/4c_1e-4.log,Helmholtz,251.965
+"Be-like, Z=4",4c,belike_logs/4c_1e-4.log,Poisson,129.727
+"Be-like, Z=4",4c,belike_logs/4c_1e-4.log,"exchange, products, densities, Fock",36.976
+"Be-like, Z=4",4c,belike_logs/4c_1e-4.log,"free Dirac operator (derivatives, $h_0$, linear combinations)",7.569
+"Be-like, Z=4",4c,belike_logs/4c_1e-4.log,"other (orthonormalisation, rotation, crop, projection)",2.932
+"Be-like, Z=4",2q,belike_logs/2q_1e-4.log,Helmholtz,134.513
+"Be-like, Z=4",2q,belike_logs/2q_1e-4.log,Poisson,47.548
+"Be-like, Z=4",2q,belike_logs/2q_1e-4.log,"exchange, products, densities, Fock",12.598
+"Be-like, Z=4",2q,belike_logs/2q_1e-4.log,"free Dirac operator (derivatives, $h_0$, linear combinations)",6.529
+"Be-like, Z=4",2q,belike_logs/2q_1e-4.log,"other (orthonormalisation, rotation, crop, projection)",1.527
+"Be-like, Z=4",1B,v2_logs/belike_1B_1e-4.log,Helmholtz,81.309
+"Be-like, Z=4",1B,v2_logs/belike_1B_1e-4.log,Poisson,28.962
+"Be-like, Z=4",1B,v2_logs/belike_1B_1e-4.log,"exchange, products, densities, Fock",9.541
+"Be-like, Z=4",1B,v2_logs/belike_1B_1e-4.log,"free Dirac operator (derivatives, $h_0$, linear combinations)",4.093
+"Be-like, Z=4",1B,v2_logs/belike_1B_1e-4.log,"other (orthonormalisation, rotation, crop, projection)",2.223
+"Be-like, Z=4",1H,v2_logs/belike_1bq2_1e-4.log,Helmholtz,84.174
+"Be-like, Z=4",1H,v2_logs/belike_1bq2_1e-4.log,Poisson,33.457
+"Be-like, Z=4",1H,v2_logs/belike_1bq2_1e-4.log,"exchange, products, densities, Fock",14.236
+"Be-like, Z=4",1H,v2_logs/belike_1bq2_1e-4.log,"free Dirac operator (derivatives, $h_0$, linear combinations)",6.067
+"Be-like, Z=4",1H,v2_logs/belike_1bq2_1e-4.log,"other (orthonormalisation, rotation, crop, projection)",3.847
+LiH,4c,lih_logs/4c_1e-4.log,Helmholtz,316.716
+LiH,4c,lih_logs/4c_1e-4.log,Poisson,78.943
+LiH,4c,lih_logs/4c_1e-4.log,"exchange, products, densities, Fock",62.435
+LiH,4c,lih_logs/4c_1e-4.log,"free Dirac operator (derivatives, $h_0$, linear combinations)",8.605
+LiH,4c,lih_logs/4c_1e-4.log,"other (orthonormalisation, rotation, crop, projection)",4.390
+LiH,2q,lih_logs/2q_1e-4.log,Helmholtz,279.008
+LiH,2q,lih_logs/2q_1e-4.log,Poisson,71.127
+LiH,2q,lih_logs/2q_1e-4.log,"exchange, products, densities, Fock",26.270
+LiH,2q,lih_logs/2q_1e-4.log,"free Dirac operator (derivatives, $h_0$, linear combinations)",11.294
+LiH,2q,lih_logs/2q_1e-4.log,"other (orthonormalisation, rotation, crop, projection)",3.289
+LiH,1B,v2_logs/lih_1B_1e-4.log,Helmholtz,179.628
+LiH,1B,v2_logs/lih_1B_1e-4.log,Poisson,52.650
+LiH,1B,v2_logs/lih_1B_1e-4.log,"exchange, products, densities, Fock",24.516
+LiH,1B,v2_logs/lih_1B_1e-4.log,"free Dirac operator (derivatives, $h_0$, linear combinations)",8.735
+LiH,1B,v2_logs/lih_1B_1e-4.log,"other (orthonormalisation, rotation, crop, projection)",5.520
+LiH,1H,v2_logs/lih_1H_1e-4.log,Helmholtz,168.474
+LiH,1H,v2_logs/lih_1H_1e-4.log,Poisson,56.657
+LiH,1H,v2_logs/lih_1H_1e-4.log,"exchange, products, densities, Fock",30.238
+LiH,1H,v2_logs/lih_1H_1e-4.log,"free Dirac operator (derivatives, $h_0$, linear combinations)",10.914
+LiH,1H,v2_logs/lih_1H_1e-4.log,"other (orthonormalisation, rotation, crop, projection)",9.763

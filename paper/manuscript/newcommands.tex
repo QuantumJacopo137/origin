@@ -1,0 +1,129 @@
+\newcommand{\fixme}[1]{{\small\em \color{red} #1 \normalsize}}
+\newcommand{\error} { {e}}
+\newcommand{\errwav}{ {e}_w}
+\newcommand{\errkern}{{e}_s}
+\newcommand{\erroper}{{e}_o}
+\newcommand{\errband}{{e}_b}
+
+\newcommand{\etaerror} { {\eta}^{\text{obs}}}
+\newcommand{\etaerrwav}{ {\eta}^{\text{obs}}_w}
+\newcommand{\etaerrkern}{{\eta}^{\text{obs}}_s}
+\newcommand{\etaerroper}{{\eta}^{\text{obs}}_o}
+\newcommand{\etaerrband}{{\eta}^{\text{obs}}_b}
+
+\newcommand{\epskern}{\epsilon_s}
+\newcommand{\epsband}{\epsilon_b}
+\newcommand{\epsoper}{\epsilon_o}
+\newcommand{\epswav}{\epsilon_w}
+
+\newcommand{\etakern}{\eta_s}
+\newcommand{\etaband}{\eta_b}
+\newcommand{\etaoper}{\eta_o}
+\newcommand{\etawav}{\eta_w}
+
+\newcommand{\gammakern}{\gamma_s}
+\newcommand{\gammaband}{\gamma_b}
+\newcommand{\gammaoper}{\gamma_o}
+\newcommand{\gammawav} {\gamma_w}
+\newcommand{\gammamax} {\gamma_M}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newcommand{\unitboxd}{\ensuremath{\left[0,1\right]^d}}
+\newcommand{\Exp}[1]  {\ensuremath{\cdot 10^{#1}}}
+\newcommand{\etal}{{\emph{et al.}\ }}
+\newcommand{\mycomment}[1]{{\large \bf #1}}
+\newlength{\dch}
+\newlength{\sch}
+\newcommand{\ud}{\ensuremath{\,\mathrm{d}}}
+\newcommand{\mydef}{\stackrel{\text{def}}{\hbox{=}}}
+\newcommand{\setdch}{\settoheight{\dch}{\nscu{d}}}
+\newcommand{\setsch}{\settoheight{\sch}{\nscucd{s}}}
+\newcommand{\filter}[2]{\ensuremath{F_{(#1,#2)}}}
+\newcommand{\ndfilter}[2]{\ensuremath{\mathcal{F}_{(#1,#2)}}}
+\newcommand{\dsvec}[2]{\ensuremath{\begin{pmatrix} \rule{0mm}{\dch} d \\ \rule{0mm}{\sch} s \end{pmatrix}^{#1}_{#2}}}
+\newcommand{\dsvbu}[2]{\ensuremath{\begin{pmatrix} \rule{0mm}{\dch} \nsbu{d} \\ \rule{0mm}{\sch} \nsbu{s} \end{pmatrix}^{#1}_{#2}}}
+\newcommand{\dsvcu}[2]{\ensuremath{\begin{pmatrix} \rule{0mm}{\dch} \nscu{d} \\ \rule{0mm}{\sch} \nscu{s} \end{pmatrix}^{#1}_{#2}}}
+\newcommand{\dsvcucd}[2]{\ensuremath{\begin{pmatrix} \rule{0mm}{\dch} \nscu{d} \\ \rule{0mm}{\sch} \nscucd{s} \end{pmatrix}^{#1}_{#2}}}
+\newcommand{\nsopABCT}[2][]{\ensuremath{\begin{pmatrix} \rule{0mm}{\dch} A & B \\ \rule{0mm}{\sch} C & T\end{pmatrix}^{#2}_{#1}}}
+\newcommand{\nsopABC}[1]{\ensuremath{\begin{pmatrix} \rule{0mm}{\dch} A & B \\ \rule{0mm}{\sch} C & 0\end{pmatrix}^{#1}}}
+\newcommand{\mwtrans}[2]{\ensuremath{W_{#1\leftarrow #2}}}
+
+\newcommand{\nscf}[1]{\ensuremath{\tilde{#1}}}
+\newcommand{\nsabf}[1]{\ensuremath{\tilde{#1}}}
+\newcommand{\nstf}[1]{\ensuremath{\hat{#1}}}
+
+\newcommand{\nscucd}[1]{\ensuremath{\underset{\circ}{\overset{\circ}{#1}}}}
+\newcommand{\nsbubd}[1]{\ensuremath{\underset{\bullet}{\overset{\bullet}{#1}}}}
+\newcommand{\nscu}[1]{\ensuremath{\overset{\circ}{#1}}}
+\newcommand{\nscd}[1]{\ensuremath{\underset{\circ}{#1}}}
+\newcommand{\nsbu}[1]{\ensuremath{\overset{\bullet}{#1}}}
+\newcommand{\nsbd}[1]{\ensuremath{\underset{\bullet}{#1}}}
+
+\newcommand{\bds}[1]{\ensuremath{\boldsymbol{#1}}}
+\newcommand{\wcoef}[3]{\ensuremath{\bds{#1}_{#2}^{#3}}}
+\newcommand{\wcoefu}[3]{\ensuremath{\hat{\bds{#1}}_{#2}^{#3}}}
+\newcommand{\wcoefd}[3]{\ensuremath{\check{\bds{#1}}_{#2}^{#3}}}
+\newcommand{\wcoefud}[3]{\ensuremath{\tilde{\bds{#1}}_{#2}^{#3}}}
+\newcommand{\wtrans}[2]{\ensuremath{W_{{\left[#1\right]}\leftarrow {\left[#2\right]}}}}
+\newcommand{\scaling}{\phi}
+\newcommand{\wavelet}{\psi}
+\newcommand{\scalwav}{\varphi}
+\newcommand{\scalingnd}{\phi}
+\newcommand{\waveletnd}{\psi}
+\newcommand{\scalwavnd}{\varphi}
+
+\newtheorem{algorithm1}{\newpage\vspace{3mm}\noindent {\sc \bf Algorithm}}[section]
+
+\newcommand{\newton}{\ensuremath{V_{\rho}}}
+\newcommand{\pot}{\ensuremath{V}}
+\newcommand{\potvac}{\ensuremath{V_0}}
+\newcommand{\potsol}{\ensuremath{V_{\textrm{R}}}}
+\newcommand{\permittivity}{\ensuremath{\varepsilon(\vect{r})}}
+\newcommand{\rhoeff}{\ensuremath{\rho_{\textrm{eff}}}}
+\newcommand{\rhoefft}{\ensuremath{\tilde{\rho}_{\textrm{eff}}}}
+\newcommand{\polarization}{\ensuremath{\gamma}}
+\newcommand{\green}{\ensuremath{\mathcal{G}}}
+
+
+\newcommand{\mycite}[1]{\cite{#1}}
+
+%%%%% General
+\newcommand*{\diff}{\mathop{}\!\mathrm{d}} % Differential
+\newcommand*{\Supp}{\mathop{}\!\mathrm{Supp}}
+\newcommand*{\deriv}[3][]{% Derivative
+\frac{\diff^{#1}#2}{\diff #3^{#1}}}
+\newcommand*{\pderiv}[3][]{%
+\frac{\partial^{#1}#2}% Partial derivative
+{\partial #3^{#1}}}
+\newcommand*{\vect}[1]{\boldsymbol{#1}} % Vectorx'
+\newcommand*{\mat}[1]{\boldsymbol{#1}}% Matrix
+\newcommand*{\supp}[1]{\Supp(#1)}
+\newcommand*{\Span}[1]{\mathop{}\!\mathrm{Span}\{#1\}}
+\newcommand*{\sprod}[3]{\left\langle #1, #2 \right\rangle_{#3}}
+
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+
+\newcommand{\opdm}[2]{\rho_{1}\left(#1, #2\right)}
+\newcommand{\rdm}{\opdm{\vect{r}}{\vect{r}^{\prime}}}
+\newcommand{\density}[1]{\rho\left(#1\right)}
+\newcommand{\dens}{\density{\vect{r}}}
+
+\newcommand{\major}{\cellcolor{blue!100}}
+\newcommand{\minor}{\cellcolor{blue!25}}
+
+\newcommand{\vampyr}{\texttt{VAMPyR}}
+\newcommand{\remrchem}{\texttt{ReMRChem}\cite{ReMRChem}}
+\newcommand{\mrchem}{\texttt{MRChem}}
+\newcommand{\mrcpp}{\texttt{MRCPP}}
+\newcommand{\grasp}{\texttt{GRASP}\cite{grasp_ref}}
+\newcommand{\GATL}{\texttt{GATL}}
+
+\newcommand{\dirac}{\texttt{DIRAC}}
+
+\newcommand{\orbright}{\ensuremath{\psi^R}}
+\newcommand{\orbleft}{\ensuremath{\psi^L}}
+\newcommand{\orblarge}{\ensuremath{\psi^\mathcal{L}}}
+\newcommand{\orbsmall}{\ensuremath{\psi^\mathcal{S}}}

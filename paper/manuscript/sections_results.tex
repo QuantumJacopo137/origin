@@ -1,0 +1,180 @@
+\section{Results}\label{sec:results}
+
+\subsection{Computational details}\label{sec:results_settings}
+
+Previous studies have established the use of multiwavelets for four-component calculations~\cite{Anderson2019,masotti2026} and for propagation in the Weyl basis~\cite{Masotti2026SWORD}. Here we take as reference the results obtained with the standard \compfunc{} approach in \mrcpp{} and change the way in which we represent and manipulate the spinors. Throughout this work, 4c denotes this particular implementation. All four retain the eight real degrees of freedom of the Dirac spinor.
+
+We consider the H-, He- and Be-like series up to $Z=80$, together with LiH and HgH$^{77+}$ at internuclear distances of 3.015 and 3.337~bohr, respectively. The latter two systems allow us to compare a light and a heavy two-centre problem while keeping the number of electrons fixed at four. We use Hartree atomic units, the Dirac--Coulomb Hamiltonian and Gaussian nuclear charge distributions (Table~\ref{tab:si_nuclear}). Energies are quoted with the electronic rest energy subtracted. For the molecules we report electronic energies, excluding nuclear repulsion.
+
+All calculations use interpolating multiwavelets of order $k=7$, the ABGV derivative~\cite{Alpert101006jcph20027160} and a box of $[-16,16]^3$~bohr. Following the usual notation~\cite{Jensen2017,masotti2026}, MW$n$ denotes a requested relative precision $\epsilon=10^{-n}$. We use MW3, MW4 and MW5 for each of the 18 systems, and MW6 for hydrogen, giving 55 combinations of system and precision. Each tree is refined and cropped relative to its own norm. The norm setting the relative tolerance is therefore that of a complex component in 4c, a large or small two-spinor in 2q and the entire orbital in 1B and 1H.
+
+We use the Green's-function iteration of Fig.~\ref{fig:mw_dirac_scf} with the same initial guess and stopping thresholds, without damping or acceleration. All timings refer to four OpenMP threads on one workstation. Table~\ref{tab:settings} and the accompanying discussion give the numerical settings and the treatment of Kramers symmetry in each driver.
+
+\subsection{Energy comparison to four-components}\label{sec:results_validation}
+
+To compare hydrogen and a heavy ion on the same scale, we express the difference from the \compfunc{} energy $E_{\mathrm{4c}}$ in units of $\epsilon|E_{\mathrm{4c}}|$,
+\begin{equation}
+    \delta=\frac{|E-E_{\mathrm{4c}}|}{\epsilon |E_{\mathrm{4c}}|}.
+    \label{eq:agreement_measure}
+\end{equation}
+The reference converged in 53 of the 55 cases. Both single-tree representations converged in all 53 and 2q in 51. In every matched comparison $\delta<1$ (Fig.~\ref{fig:agreement}). The largest values are 0.24 for 2q and 0.99 for 1B and 1H (Table~\ref{tab:agreement}). The energies obtained with the two single-tree embeddings differ by at most about $10^{-9}$~Ha. This close agreement is particularly useful as a check of the different representations of the imaginary unit and the Dirac matrices on the same tree.
+
+\begin{figure*}[tbp]
+    \centering
+    \resizebox{\linewidth}{!}{\input{figures/pgf_agreement}}
+    \caption{Energy comparison with 4c. Absolute difference from 4c in units of $\epsilon|E_{\mathrm{4c}}|$ for each matched calculation. Within each $Z$ the precision tightens from left to right. We show 1H for the two single-tree representations. The dashed line marks unity.}
+    \label{fig:agreement}
+\end{figure*}
+
+\subsection{Convergence of the SCF iterations}\label{sec:results_convergence}
+
+The number of iterations differs from that of 4c by at most one in 48 of the 53 comparisons for each single-tree representation and in 48 of 51 for 2q. The exceptions are informative. For Be at MW3 none of the four calculations converges. At MW5 both single-tree calculations converge, while 4c reaches the iteration limit with an energy within $1.6\times10^{-6}$~Ha of theirs and 2q diverges. At MW3, 2q alone fails to converge for Hg$^{76+}$ and HgH$^{77+}$. In the latter case the energy repeatedly returns to a second branch as the grid near Hg changes (Fig.~\ref{fig:scf}b). The individual outcomes are listed in Table~\ref{tab:si_nonconverged}.
+
+\subsection{Gains from the grouping}\label{sec:results_timing}
+
+For each converged comparison we divide the cost of 4c by that of the alternative representation. Thus a time ratio of two means that the latter takes half as long. We use the median of three runs for each implementation and report geometric means of the paired ratios (Table~\ref{tab:ratios}).
+
+\begin{widetable}[tb]
+    \caption{Geometric means of cost ratios (4c divided by the indicated representation). Parentheses give the percentage of comparisons with a ratio above unity. The lower block excludes cases with pronounced 4c grid growth. Stored size counts only the converged representatives. Net memory is the peak resident memory less the value after setup.}
+    \label{tab:ratios}
+    \small
+    \begin{adjustbox}{max width=\linewidth,center}
+    \input{tables/ratios_v3}
+    \end{adjustbox}
+\end{widetable}
+
+Both single-tree representations reach convergence sooner than 4c in 51 of 53 cases. Their mean speedups are 1.87 (1B) and 1.86 (1H). For 2q the mean is 1.44, although it is faster in only 41\% of the comparisons. To understand this apparent discrepancy, it is useful to follow a single atomic orbital through the calculation.
+
+\paragraph{Representation of zeros: a cost overview.}
+For the $1s$ representative of Ar$^{17+}$ with $m_j=+1/2$, the second entry of the large two-spinor, $\psi_{L,\downarrow}$, vanishes by symmetry. In a separate instrumented run at MW5, its complex tree starts with eight nodes and ends with eight nodes. Looking only at the converged orbital, one would hardly suspect that at the third iteration this same tree contained 6\,152 of the 8\,416 nodes of the orbital. The other three components together accounted for the remaining 2\,264.
+
+A small numerical contribution to $\psi_{L,\downarrow}$ is sufficient to make its own norm a poor reference for refinement. To test this explanation, we repeated the calculation with a modified 4c driver. Only components with a norm below $0.1\,\epsilon$ times the norm of the full input were treated differently in the Helmholtz application and final cropping step (Supporting Information). The tree then retained eight nodes throughout. The two 4c energies differed by less than $10^{-10}$~Ha, while the wall time fell from 718 to 122~s. For comparison, 1H took 111~s in the same series of tests. A similar effect was observed for Ne$^{6+}$ at MW3. These additional runs help explain the behaviour of the standard implementation and are kept separate from the timings in Table~\ref{tab:ratios}.
+
+We observed pronounced growth of the 4c orbital grids during the iterations in 14 cases (Fig.~\ref{fig:cost}). Excluding these gives a second comparison in which 1H is faster in 37 of 39 cases, with a mean speedup of 1.35. In this subset 2q and 4c take about the same time on average. The difference between the one- and four-electron calculations, however, remains substantial.
+
+\paragraph{Orbital storage and peak memory.}
+One might expect that storing an orbital on one tree would also make it smaller. For the atomic systems we generally find the opposite. Where one of the four complex components vanishes and the other three occupy similar grids, 4c stores approximately six real coefficients per spatial mode, whereas a single tree stores eight. This simple estimate gives a storage ratio of $6/8$, close to the median for the atoms without grid growth. In LiH, on the other hand, the single-tree orbitals occupy less space at all three precisions.
+
+The peak resident memory of the process is lower for all three alternatives in every matched comparison. Even after excluding the 14 cases with grid growth, the ratio is 2.62 for 1B and 1H and 2.66 for 2q. Peak memory also includes the operators, intermediate functions and, in 4c, explicit Kramers partners. The storage of the converged representatives alone cannot account for the observed difference.
+
+\subsection{Profiling}\label{sec:results_stages}
+
+The one-electron systems provide the simplest comparison, since there is no electron--electron interaction. For the 17 cases without grid growth the mean time ratios are 1.14 for 1H and 0.87 for 2q. With two electrons the Helmholtz convolutions still account for most of the 4c time (Fig.~\ref{fig:stages}). Adding a second Kramers pair changes the picture.
+
+\begin{figure}[tbp]
+    \centering
+    \resizebox{\linewidth}{!}{\input{figures/pgf_stages}}
+    \caption{Wall time at MW4, divided by the total 4c time for the same system. Each bar gives the mean over the repeats, with its total indicated above. The Poisson stage includes density and pair-density construction. HgH$^{77+}$ exhibits pronounced 4c grid growth.}
+    \label{fig:stages}
+\end{figure}
+
+Consider Kr$^{32+}$ at MW4. All four calculations take 18 iterations and none shows anomalous orbital growth. Of the 1\,024~s spent in 4c, 704~s are spent forming the densities and solving the Poisson equations. In 1H the corresponding figures are 268 and 68~s. Thus, about 84\% of the time saved comes from this stage alone. Interestingly, 2q spends 69~s in the same stage, even though it keeps the large and small components on separate grids.
+
+What 2q, 1B and 1H have in common here is the quaternionic pair density of Eq.~\eqref{eq:quaternion_exchange}. For Kr$^{32+}$ the two complex pair-density trees together reach 5\,264 nodes, compared with 840 for the quaternionic tree (Table~\ref{tab:poisson_trees}). The difference is larger still for the potentials. In LiH the pair-density trees also differ considerably, but the potential trees are much closer in size and the Poisson times are comparable. The cost therefore depends on the grids on which the potentials are actually constructed. Counting the number of Poisson equations alone would miss this difference.
+
+\begin{table}[t]
+    \centering
+    \caption{Peak node counts for the interpair densities and the potentials in the Poisson stage. Counts are summed over the corresponding trees at each iteration before taking the maximum. The final two columns give the fraction of the stage spent forming densities. These measurements are from separate instrumented runs.}
+    \label{tab:poisson_trees}
+    \small
+    \begin{adjustbox}{max width=\linewidth,center}
+    \begin{tabular}{lrrrrrr}
+        \toprule
+         & \multicolumn{2}{c}{pair density} & \multicolumn{2}{c}{potential} & \multicolumn{2}{c}{formation} \\
+        system & 4c & 1H & 4c & 1H & 4c & 1H \\
+        \midrule
+        Ne$^{6+}$, MW4 & 2\,960 & 584 & 5\,216 & 984 & 5\% & 7\% \\
+        Kr$^{32+}$, MW4 & 5\,264 & 840 & 23\,264 & 1\,432 & 2\% & 7\% \\
+        HgH$^{77+}$, MW4 & 8\,400 & 968 & 13\,664 & 1\,688 & 15\% & 7\% \\
+        LiH, MW5 & 3\,472 & 744 & 1\,408 & 984 & 24\% & 6\% \\
+        \bottomrule
+    \end{tabular}
+    \end{adjustbox}
+\end{table}
+
+\subsection{Exposing the geometrical structure of spinors}\label{sec:results_cov}
+
+So far, we have made use of the algebra to perform a calculation. Let us now take one of the converged orbitals and use the same algebra to look at its structure. In the Dirac--Hestenes representation, the double-sided action of $\Psi_H$ on $\gamma^0$ and $\gamma_3$ gives the current $J$ and the axial vector $K$, respectively (Eq.~\eqref{eq:hestenes_bilinears}). At a regular point, dividing these two vectors by $\rho=\sqrt{s^2+p^2}$ gives two orthogonal directions of the local spacetime frame carried by the spinor~\cite{Hestenes1975,Gull1993,Doran1996}.
+
+To expose this frame we use a covariant map designed for the multivector trees (Fig.~\ref{fig:covmap}). In one pass over the tree, the components of $\Psi_H$ are recombined quadratically and regrouped by geometric grade into the packed multivector $\Pi=s+\mathbf J+\gamma^{0123}\mathbf K+\gamma^{0123} p$, with the scalar $s$, the pseudoscalar $p$ and the spatial parts $\mathbf J$ and $\mathbf K$ stored as eight real channels of one adaptive tree. The remaining covariants follow pointwise from the Fierz identities, for instance $J^0=\sqrt{s^2+p^2+|\mathbf J|^2}$, and the packed fields can be used directly in tree operations such as integrals and curls. Details and numerical checks are given in the Supporting Information. We choose the representative of each Kramers pair with $\langle\hat j_z\rangle=+1/2$, with $z$ along the bond. Its partner has opposite $\mathbf J$ and $\mathbf K$. The following figures thus describe an individual orbital, since both contributions cancel in the closed shell.
+
+\begin{figure*}[tbp]
+    \centering
+    \input{figures/pgf_cov_map}
+    \caption{The covariant map. A converged Kramers representative $\Psi_H$ (one tree, eight real channels) is recombined in one pass over the tree into the packed covariant tree $\Pi=[s,\mathbf J,\mathbf K,p]$, where the components are grouped by geometric meaning. The other covariants follow pointwise from the Fierz identities.}
+    \label{fig:covmap}
+\end{figure*}
+
+\paragraph{Spin-Current interaction study}
+Consider the valence orbital of LiH in Fig.~\ref{fig:cov}. The spin density $\mathbf K$ points almost everywhere along the bond in the region of appreciable density. The current $c\mathbf J$ circulates around it. If we move away from Li in the plane perpendicular to the bond, however, we find that the current changes direction twice, at 0.89 and 1.87~bohr. Why should this happen?
+
+\begin{figure*}[tbp]
+    \centering
+    \input{figures/pgf_cov}
+    \caption{Bilinears of the 1H Kramers representatives at MW5. (a)--(c) LiH valence orbital. In the $xz$ plane we show (a) the density and unit spin vectors and (b) the angle $\beta$, with low-density points masked in grey. (c) Azimuthal current divided by $J^0$ and unit current vectors in the plane through Li perpendicular to the bond. Dashed circles mark reversals. (d,e) $\beta$ and the small-component fraction along the axis away from H for the two orbitals of each molecule. (f) $|\mathbf J|/J^0$ perpendicular to the axis for Li $1s$ and Hg $1s$ and $2s$. Dotted lines give hydrogenic point-nucleus values.}
+    \label{fig:cov}
+\end{figure*}
+
+In the non-relativistic limit of a real $\sigma$ orbital, the spin contribution to the Gordon decomposition~\cite{Gordon1928} gives $c\mathbf J\simeq\frac12\nabla\times\mathbf K$. With $\mathbf K\simeq J^0\hat{\mathbf z}$ we obtain
+\begin{equation}
+    \frac{J_\varphi}{J^0}\simeq
+    -\frac{1}{2c}\frac{\partial\ln J^0}{\partial r_\perp},
+    \label{eq:spin_curl}
+\end{equation}
+where $r_\perp$ is the distance from the bond axis and $J_\varphi$ the azimuthal component of $\mathbf J$. The sense of circulation should therefore reverse wherever the radial slope of the density changes sign. Indeed, the minimum and maximum of the density in this plane occur at 0.90 and 1.88~bohr, respectively. Figure~\ref{fig:bond} tests the approximation along the bond.
+
+\paragraph{Behaviour at large-component nodes.}
+For the Hg $2s$-like orbital of HgH$^{77+}$, even the direction of the spin density changes appreciably (Fig.~\ref{fig:core}). To understand why, let us first consider an $s_{1/2}$ spinor in a central field. Write $P$ and $Q$ for the real large- and small-component amplitudes, including the common spatial normalisation factor, so that $J^0=P^2+Q^2$ and $s=P^2-Q^2$. The large component has spin along $\hat{\mathbf z}$. The small component contains the additional action of $\boldsymbol\sigma\cdot\hat{\mathbf n}$, where $\hat{\mathbf n}=\mathbf r/r$ is the radial direction.
+
+In the algebra of the space--time split, this has a particularly simple geometrical interpretation. The direction $\hat{\mathbf z}$ is turned through $\pi$ about $\hat{\mathbf n}$. Adding the two contributions gives
+\begin{align}
+    \mathbf K&=P^2\hat{\mathbf z}
+        +Q^2\hat{\mathbf n}\hat{\mathbf z}\hat{\mathbf n}
+        \nonumber\\
+        &=s\hat{\mathbf z}+(J^0-s)
+            (\hat{\mathbf n}\cdot\hat{\mathbf z})\hat{\mathbf n}.
+    \label{eq:cov_Ktexture}
+\end{align}
+Along the axis this rotation leaves the spin direction unchanged. In the equatorial plane it reverses it, so that $\mathbf K=s\hat{\mathbf z}$. We can therefore predict where to look for the reversal in the molecular orbital. It should occur around the node of the large component, in the equatorial region where the small component becomes the larger of the two.
+
+\begin{figure*}[tbp]
+    \centering
+    \input{figures/pgf_cov_core}
+    \caption{The Hg $2s$-like orbital of HgH$^{77+}$ at MW5, with Hg at the origin and the bond along $z$. (a) Yvon--Takabayasi angle $\beta$ in the $xz$ plane. Dashed contours indicate $s=0$ and the dotted contour a small-component fraction of 0.9. (b) Direction of $\mathbf K$ coloured by the small-component fraction. Near the equator, the spin turns against the quantisation axis between the two $s=0$ contours. (c) Normalised current magnitude in the $xy$ plane and direction of circulation (gold arrows). The solid circle marks the inner near-null region and the dashed curves indicate changes in the sense of circulation.}
+    \label{fig:core}
+\end{figure*}
+
+The two $s=0$ contours lie at approximately 0.017 and 0.024~bohr, on either side of the large-component minimum near 0.0207~bohr. On the equatorial cut the small-component fraction reaches 0.9998. The spin density points along $-z$ in this region, although the representative still has $\langle\hat j_z\rangle=+1/2$. The distinction between the local spin density and the angular momentum of the orbital is particularly apparent here.
+
+\paragraph{The Fierz sphere.}
+We can follow the same change without choosing a particular radial cut. Dividing the first Fierz identity in Eq.~\eqref{eq:hestenes_fierz} by $(J^0)^2$ gives
+\begin{eqfit}
+   \left(\frac{s}{J^0}\right)^2+
+   \left(\frac{p}{J^0}\right)^2+
+   \left(\frac{|\mathbf J|}{J^0}\right)^2=1 .
+   \label{eq:fierz_sphere}
+\end{eqfit}
+Each point in space with non-zero density thus gives a point on a unit sphere. We call this the Fierz sphere. Since we retain only the magnitude of the spatial current, the points occupy one hemisphere. The directions of the spin and current are still needed to recover the corresponding frame vectors. Figure~\ref{fig:sphere}a shows the samples of two kinds of orbitals on this hemisphere. The $1s$ orbitals of the H-like ions lie on a single arc for each $Z$, which moves away from the non-relativistic pole $s/J^0=1$ as $Z$ grows. The Hg $2s$-like orbital of HgH$^{77+}$ instead starts near the pole, crosses the equator $s=0$, and comes back across it on the other side of the large-component minimum.
+
+Let $\theta$ be the polar angle measured from $s/J^0=1$. For a Dirac spinor with large and small two-spinors $\psi_L$ and $\psi_S$, stereographic projection from the opposite pole gives
+\begin{eqfit}
+   \begin{gathered}
+   w=\frac{p+I|\mathbf J|}{J^0+s},\\
+   |w|=\tan\frac{\theta}{2}
+   =\sqrt{\frac{J^0-s}{J^0+s}}
+   =\frac{\lVert\psi_S\rVert}{\lVert\psi_L\rVert}.
+   \end{gathered}
+   \label{eq:fierz_stereo}
+\end{eqfit}
+Here $I$ is the ordinary imaginary unit. In Fig.~\ref{fig:sphere}b the $1s$ arcs of panel~a become concentric semicircles, one for each $Z$, and the radius of each is the local ratio of the two components. Figures~\ref{fig:flat} and~\ref{fig:stereo} of the Supporting Information illustrate the projection in more detail. The projected radius is the local ratio of the magnitudes of the two components. The Yvon--Takabayasi angle $\beta=\operatorname{atan2}(p,s)$, on the other hand, depends also on their relative orientation and phase. For a central $s_{1/2}$ state, $|p|=2|PQ\cos\vartheta|$, where $\vartheta$ is the spatial polar angle. Thus $|\beta|=\theta$ on the axis, whereas $p$ vanishes in the equatorial plane.
+
+\begin{figure*}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig_fierz.pdf}
+    \caption{(a) Normalised bilinears $(p,|\mathbf J|,s)/J^0$ for H-like $1s$ orbitals and for the Hg $2s$-like orbital of HgH$^{77+}$. The latter crosses the equator $s=0$ on either side of the large-component minimum (purple, $s>0$, and green, $s<0$). (b) Stereographic images of the $1s$ arcs. The projected radius is $|Q/P|$. The Supporting Information gives a descriptor of the departure from the hydrogenic radius (Fig.~\ref{fig:sigma}).}
+    \label{fig:sphere}
+\end{figure*}
+
+For the hydrogenic $1s$ spinor of a point nucleus, $|Q/P|$ is constant. The image of the entire orbital is then a semicircle of transverse radius $Z\alpha$ on the sphere, where $\alpha=1/c$ is the fine-structure constant in atomic units. Its stereographic image has radius $Z\alpha/(1+\sqrt{1-Z^2\alpha^2})$. For the Hg $2s$-like orbital we instead cross the equator twice as we pass through the region in which the small component dominates. In the central-field limit the large-component node itself maps to the south pole, between the two crossings.
+
+Finally, at a point where $s=p=0$ but $J^0\ne0$, Eq.~\eqref{eq:fierz_sphere} implies $|\mathbf J|=J^0$. The current is then lightlike and the local rest frame is undefined. Near the inner crossing in Fig.~\ref{fig:core}c we find a maximum of $|\mathbf J|/J^0=0.9997$. The molecular calculation thus comes very close to this limit. The value refers to a bilinear of the orbital and does not establish an exact zero of both scalars on the sampled grid.

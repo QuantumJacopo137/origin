@@ -1,0 +1,67 @@
+\section{Implementation}\label{sec:implementation}
+
+\subsection{How many grids for one orbital?}\label{sec:impl_layouts}
+
+Let us take a Dirac orbital in its usual column representation. In \mrcpp{} we can store it directly as a \texttt{Comp\allowbreak Function<3>} with four complex-valued trees, one for each component. This is our reference (4c). Figure~\ref{fig:layouts} illustrates the four storage schemes. We use the public operations supplied by the library~\cite{MRCPP}. The Dirac--Fock driver assembling these operations was written for this work. In particular, operations such as the multiplication of an orbital by a scalar potential are performed on its constituent trees.
+
+What happens if we store the two entries of the large two-spinor on the same grid? The quaternionic representation suggests a way of doing precisely this. We associate one quaternion with the large component and another with the small one, obtaining two independently adaptive trees (2q). Taking this argument one step further, we can store the whole orbital on a single grid, either as the biquaternion of Eq.~\eqref{eq:biquaternion_packing} (1B) or as the Dirac--Hestenes spinor of Eq.~\eqref{eq:hestenes_spinor_embedding} (1H), with the storage convention given after Eq.~\eqref{eq:hestenes_dirac_hamiltonian}.
+
+\begin{widefigure}[tb]
+    \centering
+    \includegraphics[width=\layoutwidth]{fig_layouts}
+    \caption{Four representations of one Dirac orbital. Each block denotes an independently adaptive tree and each cell a real coefficient channel. The two single-tree representations use the same tree type, with different embeddings of the spinor and its operators.}
+    \label{fig:layouts}
+\end{widefigure}
+
+There is a simple way of seeing why this distinction matters. Consider a box $b$ and collect the eight real coefficients of a given wavelet mode $a$ of the orbital in a vector $d_{ba}$. The squared norm of the detail on this box, summed over all modes and channels, is
+\begin{eqfit}
+    D_b^2=\sum_a\lVert d_{ba}\rVert_2^2
+         =\sum_a\lVert U d_{ba}\rVert_2^2,
+    \qquad U^{\mathsf T}U=\mathbb I_8 .
+    \label{eq:joint_detail}
+\end{eqfit}
+Thus, if we change the spinor coordinates by a constant orthogonal transformation $U$, a refinement decision based on $D_b$ and the norm of the orbital is unchanged. The same need no longer hold if we make this decision separately for each component, since a change of coordinates may redistribute the detail among them. This observation concerns a given set of coefficients on the same candidate boxes. In an actual calculation, products and intermediate truncations also enter the construction of the grids.
+
+\subsection{Multivector-valued trees}\label{sec:impl_multivector}
+
+We have extended \mrcpp{} so that the coefficients of a function tree can be multivectors. A quaternionic coefficient has four real channels and an even multivector of spacetime algebra has eight. In both cases a channel is associated with a basis blade. Encoding the generators of each blade by a bit mask allows us to generate the multiplication table at compile time from the metric. We checked the products against the Geometric Algebra Template Library (\GATL{})~\cite{GATL}.
+
+A full product of two eight-channel multivectors requires 64 real multiplications at a point. How often do we actually need the full product? Multiplying an orbital by the nuclear potential, for instance, requires only eight. The action of a Dirac matrix or of time reversal is simpler still. Each coefficient is sent to another channel, possibly with a change of sign (Tables~\ref{tab:si_perm_h} and~\ref{tab:si_perm_b}). We can therefore account for these operations while filling the output tree. Likewise, the real scalar Helmholtz kernel acts on all the channels of a tree in a single traversal, with a convolution for each real channel.
+
+\subsection{What the quaternionic overlap contains}\label{sec:impl_exchange}
+
+In deriving the complex inner product of two quaternionic spinors we projected out two of the four real coefficients. What information did we discard? To answer this question, let $\Psi_i$ and $\Psi_j$ be two representatives of occupied Kramers pairs. At a given point in space define
+\begin{equation}
+    a_{ij}=\Psi_i^\dagger\Psi_j,\qquad
+    b_{ij}=(\hat{\mathcal T}\Psi_i)^\dagger\Psi_j .
+    \label{eq:exchange_overlaps}
+\end{equation}
+For either two-spinor block, let us use the conventions of Sec.~\ref{sec:Quaternionic} and multiply the quaternions $q_i=z_{i\alpha}+\mathbf j z_{i\beta}$ and $q_j=z_{j\alpha}+\mathbf j z_{j\beta}$. We find
+\begin{equation*}
+    \begin{split}
+    \overline q_i q_j={}&(z_{i\alpha}^*z_{j\alpha}+z_{i\beta}^*z_{j\beta})\\
+      &+\mathbf j(z_{i\alpha}z_{j\beta}-z_{i\beta}z_{j\alpha}).
+    \end{split}
+\end{equation*}
+Adding the contributions from the top and bottom spinors, we thus obtain
+\begin{equation}
+    \boxed{\begin{aligned}
+      &\overline q_{i,T}q_{j,T}+\overline q_{i,B}q_{j,B}\\
+      &\quad=a_{ij}+\mathbf j b_{ij}.
+    \end{aligned}}
+    \label{eq:quaternion_exchange}
+\end{equation}
+The two extra real coefficients give precisely the overlap with the Kramers partner. This is the second pair density needed for exchange.
+
+Indeed, writing $\mathcal C[f](\mathbf r)=\int f(\mathbf r')/
+|\mathbf r-\mathbf r'|\,\mathrm d^3r'$ for the Coulomb convolution, the contribution of pair $i$ to the exchange operator acting on $\Psi_j$ is
+\begin{equation}
+    \hat K_i\Psi_j=\Psi_i\,\mathcal C[a_{ij}]
+       +(\hat{\mathcal T}\Psi_i)\,\mathcal C[b_{ij}].
+    \label{eq:pair_exchange}
+\end{equation}
+Since the kernel is real, we can convolve the quaternion in Eq.~\eqref{eq:quaternion_exchange} directly. In 4c the two complex functions are formed and convolved separately. In 2q, 1B and 1H they are formed together on one quaternionic tree. Both procedures involve four real channels, but the grids on which we perform these operations can be quite different.
+
+For $i=j$, $b_{ii}=0$ and $a_{ii}$ is the density of one representative. A doubly occupied Kramers pair therefore leaves one real Coulomb term after cancellation of self-interaction~\cite{SaueJensen1999}. For two occupied pairs we need two such real densities and the interpair density of Eq.~\eqref{eq:quaternion_exchange}. For a single electron the Coulomb and exchange terms cancel altogether.
+
+The drivers exploit the symmetry of the states considered here in slightly different ways. In particular, 4c constructs the partner explicitly during the iteration, whereas the single-tree drivers apply its signed permutation as needed. The treatment of the occupied subspace and the storage convention used for the comparison are described in the Supporting Information.

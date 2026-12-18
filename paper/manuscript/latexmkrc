@@ -1,0 +1,4 @@
+# Compile with XeLaTeX (the engine used for the local test builds of main.tex and main2.tex)
+$pdf_mode = 5;
+$dvi_mode = 0;
+$postscript_mode = 0;

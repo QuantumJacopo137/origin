@@ -1,0 +1,363 @@
+\clearpage
+\begingroup
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\theHequation}{S\arabic{equation}}
+\renewcommand{\theHtable}{S\arabic{table}}
+\renewcommand{\theHfigure}{S\arabic{figure}}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\setcounter{equation}{0}
+
+\section*{Supporting Information}
+
+\subsection*{Computational settings and initial guess}
+
+We used a development build of \mrcpp{} based on commit \texttt{a735501}, including local changes (benchmark build \texttt{7314c377}). The calculations were run on an Apple M4 workstation with 10 cores and 32~GB of memory under macOS 27.2, using Apple clang 21 with \texttt{-O3 -march=native} and four OpenMP threads. Table~\ref{tab:settings} gives the common numerical parameters. The maximum tree depth was 25. The deepest level actually reached was not recorded for each calculation.
+
+\begin{table}[!htbp]
+    \caption{Settings shared by all four representations.}
+    \label{tab:settings}
+    \small
+    \begin{tabular}{@{}lp{0.70\linewidth}@{}}
+        \toprule
+        item & setting \\
+        \midrule
+        Hamiltonian & Dirac--Coulomb, $c=137.035999084$~a.u., Gaussian nuclei, no Breit or quantum-electrodynamics (QED) terms \\
+        Wave function & one propagated representative per occupied Kramers pair for closed shells, one orbital for H-like ions \\
+        Basis & interpolating multiwavelets of order $k=7$, box $[-16,16]^3$~bohr \\
+        Precision & MW3, MW4, MW5 ($\epsilon=10^{-3}$, $10^{-4}$, $10^{-5}$), and MW6 for H, for projections, products, operators and grids \\
+        Initial guess & analytic, large component only, L\"owdin orthonormalisation \\
+        Convergence & relative energy changes below $0.01\,\epsilon$ and orbital update below $10\,\epsilon$ for two consecutive iterations, with a minimum of four and a maximum of 60 iterations \\
+        Acceleration & none \\
+        Repeats & three repeats per matched comparison, using medians \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Only the first large-component amplitude is populated initially. With $r$ measured from the indicated nucleus, the two trial shapes are
+\begin{equation}
+   f_\zeta(r)=\sqrt{\zeta^3/\pi}\,e^{-\zeta r},\qquad
+   g_\zeta(r)=(1-\zeta r)f_\zeta(r).
+\end{equation}
+For the H-like and He-like ions we use $f_Z$ and $f_{Z-0.3}$, respectively. For Be-like ions we supplement $f_{Z-0.3}$ by $g_{(Z-2.05)/2}$. In LiH the two guesses are $f_{2.7}$ on Li and the sum of $f_{0.7}$ on Li and $0.5f_1$ on H. For HgH$^{77+}$ we use the Be-like shapes on Hg and add $0.3f_1$ on H to the second. The same functions are embedded in each representation and orthonormalised before the first iteration.
+
+\paragraph{Occupied subspace.}
+The reference driver (\texttt{b4c\_cf}) builds the partner of each representative by complex conjugation, sign changes and reordering of the component trees. It uses the full set of representatives and partners in the Gram matrix for symmetric L\"owdin orthonormalisation and the real representative block of the Fock matrix for the orbital rotation. The single-tree driver (\texttt{b\_mv2\_belike}) uses the expanded Kramers basis for both matrices and applies the partner operations without storing partner trees. The 2q driver (\texttt{b\_qq\_gen}) uses the scalar parts of the quaternionic overlaps in the Gram and Fock matrices. The real reductions exploit the symmetry and initial orbitals of the atomic $s$ and axial $\sigma$ states considered here.
+
+\paragraph{Iteration and stopping test.}
+Writing $e_i=E_i-mc^2$ for the orbital energy with the rest energy removed, the energy used in constructing the bound-state update is $mc^2+\min(e_i,-0.1~\mathrm{Ha})$. This keeps the Helmholtz parameter real when the trial orbital energy lies above the positive-energy continuum threshold. The reported energies are evaluated before this safeguard. The update is normalised, cropped and orthonormalised. In 4c, 1B and 1H we measure the part of each new representative $u_i'$ outside the previous span of representatives $u_j$ and partners,
+\begin{equation}
+  d=\max_i\sqrt{\max\!\left(0,\,1-\sum_j
+    \left[|\langle u_j|u_i'\rangle|^2+
+          |\langle\hat{\mathcal T}u_j|u_i'\rangle|^2\right]\right)}.
+\end{equation}
+In 2q the sum uses the squared scalar overlaps of the representatives. All drivers test $d<10\epsilon$ and the relative changes of all orbital energies and, for more than one electron, the electronic total energy. The energy changes are measured relative to the magnitude of the current rest-subtracted value. For one electron the additional Kramers direction in the overlap test does not imply a second occupied state.
+
+\subsection*{Benchmark protocol}
+
+For each system and precision the timing comparison uses three converged repeats for each of the two implementations involved. Where 4c did not converge we report the outcome separately. In particular, the converged Be runs at MW5 in 1B and 1H were performed once and are excluded from the ratios. We take the median for each implementation before forming a ratio. The converged repeats agree in printed energies, iteration counts and stored sizes. The time spread is given in Table~\ref{tab:si_noise}.
+
+The wall time includes setup. The time per iteration is the full wall time divided by the iteration count. Peak memory is the peak resident memory of the process. Net memory subtracts the resident memory at the end of setup. Stored size counts the nodes of the converged representatives only, with the size per node appropriate to the coefficient type. This convention permits a comparison of the orbital representations even when a driver constructs additional partner trees during the iteration.
+
+\begin{table}[!htbp]
+    \caption{Spread of the time to convergence between the three repeats of a case, $(\max-\min)/\mathrm{median}$, over the cases with three converged repeats.}
+    \label{tab:si_noise}
+    \centering
+    \small
+    \input{si_tables/v3_noise}
+\end{table}
+
+\paragraph{Reference driver.}
+We also compared the \compfunc{} implementation with an earlier driver which manipulates four complex trees directly (Table~\ref{tab:si_second4c}). The standard \compfunc{} driver was faster on average at each of the three precisions. Its public operations were used throughout the comparison, supplemented by component-wise operations where no direct spinor operation was available. The benchmark driver supplies a local definition of the declared move constructor using the copy constructor.
+
+\begin{table}[!htbp]
+    \caption{Second four-complex-tree implementation against the 4c reference: largest energy difference in units of the requested precision, and geometric means of the ratios reference/second implementation for time to convergence $T$, peak memory $M$ and stored size $S$ (a ratio below one means the reference is faster or smaller). Cases in which the second implementation did not converge, or converged to a wrong state (Be at MW3), are excluded.}
+    \label{tab:si_second4c}
+    \centering
+    \small
+    \input{si_tables/v3_second4c}
+\end{table}
+
+\begin{table}[!htbp]
+    \caption{Calculations that failed to converge and their termination conditions.}
+    \label{tab:si_nonconverged}
+    \centering
+    \small
+    \input{si_tables/v3_nonconverged}
+\end{table}
+
+\subsection*{Nuclear model}
+
+\noindent
+All nuclei are Gaussian charge distributions, $\rho(r)=Z\,(\zeta/\pi)^{3/2}\exp(-\zeta r^2)$, whose nuclear attraction is $V(r)=-Z\,\mathrm{erf}(\sqrt\zeta\,r)/r$ (with the limit $-2Z\sqrt{\zeta/\pi}$ at $r=0$). The exponent follows from the root-mean-square radius, $\langle r^2\rangle=3/(2\zeta)$, for which we use the approximate moment of a Fermi distribution of half-density radius $c_{1/2}$ and skin thickness $t=2.3$~fm. With $a=t/(4\ln3)$ we use the prescription~\cite{VisscherDyall1997}
+\begin{equation}
+    \langle r^2\rangle=\tfrac35\,c_{1/2}^2+\tfrac75\,\pi^2a^2,\qquad \zeta=\frac{3}{2\langle r^2\rangle},
+\end{equation}
+where $a=9.8906\times10^{-6}$~bohr ($0.5234$~fm) is fixed by $t$. Lengths in femtometres are converted with $1~\mathrm{fm}=1.8897261246\times10^{-5}$~bohr. The half-density radii $c_{1/2}$ of Table~\ref{tab:si_nuclear} are the values used in the code, with all the digits given; $\langle r^2\rangle^{1/2}$ and $\zeta$ are derived from them with the formulas above. The same table and the same potential are used by every representation and by the radial Dirac reference.
+For lithium, for which no half-density radius was specified, the root-mean-square radius is set directly to 2.444~fm, an assumed input for $^7$Li, and $\zeta=3/(2\langle r^2\rangle)$. For H, including the proton in both molecules, the $Z=1$ prescription gives an rms radius of 2.0196~fm. This is a numerical model parameter. For atomic H the radial reference and the point-nucleus energy differ by approximately $10^{-9}$~Ha.
+
+\begin{table}[!htbp]
+    \caption{Parameters of the Gaussian nuclear charge distributions.}
+    \label{tab:si_nuclear}
+    \centering
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \input{si_tables/nuclear}
+\end{table}
+
+\subsection*{Agreement, accuracy and convergence}
+
+For the H-like ions we computed the radial Dirac eigenvalue $E_{\mathrm{ref}}$ by shooting with Runge--Kutta integration and bisection, using the same Gaussian nucleus. Table~\ref{tab:si_hlike_ref} gives signed errors relative to this numerical reference. The largest absolute value in these units, 17.72, occurs for H at MW3. An error in units of $\epsilon$ can remain nearly constant even when the absolute error decreases. For Hg$^{79+}$ the absolute 4c error falls from approximately 3.65~Ha at MW4 to 0.35~Ha at MW5, corresponding to $10.33$ and $10.00$ units of the requested precision. These data do not by themselves establish a limiting discretisation error.
+
+For comparison, the largest absolute 1H--4c difference at MW5 is about 0.086~Ha for Hg$^{76+}$. The small relative differences between representations for heavy systems should therefore be interpreted in light of the large total binding energies. Tables~\ref{tab:agreement} and~\ref{tab:si_energies} give the comparisons by system and by precision.
+
+\begin{table}[!htbp]
+    \caption{Error of the 1s orbital energy of H-like ions against the radial reference, in units of the requested precision, for all representations (medians over three repeats).}
+    \label{tab:si_hlike_ref}
+    \centering
+    \small
+    \input{si_tables/v3_hlike_ref}
+\end{table}
+
+\begin{table}[!htbp]
+    \caption{Agreement with 4c. Largest $\delta=|E-E_{\mathrm{4c}}|/(\epsilon|E_{\mathrm{4c}}|)$ over the converged cases of each system, and difference in the number of SCF iterations of 1H with respect to 4c (median and range; 1B is identical).}
+    \label{tab:agreement}
+    \small
+    \input{tables/agreement_v3}
+\end{table}
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\input{si_tables/v3_energies}
+\endgroup
+
+\paragraph{Convergence profiles.}
+Figure~\ref{fig:scf}a shows that the four energy profiles of a typical case lie on top of each other. For HgH$^{77+}$ at MW3 (Fig.~\ref{fig:scf}b), 4c jumps in the first iterations between two branches about seven times the requested precision apart, and 1B and 1H show one such jump; in the 2q run the jumps coincide with a change in the size of the grid near the nucleus, and 2q keeps returning to the lower branch until the iteration limit, while 4c, 1B and 1H settle after a few iterations.
+
+\begin{figure*}[tbp]
+    \centering
+    \resizebox{\linewidth}{!}{\input{figures/pgf_scf}}
+    \caption{SCF profiles. (a) Relative change of the total energy with respect to its final value, Kr$^{32+}$ at MW4; the dashed line shows $0.01\,\epsilon$ for scale. The stopping test uses consecutive energies. (b) Total energy relative to the converged 4c value, in units of $\epsilon$, for HgH$^{77+}$ at MW3; the grey band extends from $-1$ to $+1$ in these units. 2q reaches the band several times but does not satisfy the stopping test within 60 iterations.}
+    \label{fig:scf}
+\end{figure*}
+
+For 1H and 1B, five calculations differ from 4c by more than one iteration. At MW3 these are Hg$^{79+}$ ($+4$), Xe$^{52+}$ ($+2$), Hg$^{76+}$ ($-10$) and HgH$^{77+}$ ($-2$). At MW4, HgH$^{77+}$ takes five fewer iterations. In 2q, the Be runs at MW3 and MW5 trigger the divergence guard before the 60-iteration limit. This guard checks for non-finite values, updates exceeding 0.25 from iteration six onwards or node counts more than eight times the initial count.
+
+\subsection*{Cost, grid growth and additional measurements}
+
+\begin{figure*}[tbp]
+    \centering
+    \resizebox{\linewidth}{!}{\input{figures/pgf_cost}}
+    \caption{Ratio of the 4c cost to that of 2q and 1H for each matched case. From top to bottom, time to convergence, peak memory and stored size. The analogous 1B values are given in Table~\ref{tab:si_cells}. Grey bands mark the 14 cases with pronounced 4c grid growth. Missing 2q points denote failed calculations. The dotted line in the lower panel is the estimate $6/8$ for an atomic orbital with three non-zero complex components on comparable grids.}
+    \label{fig:cost}
+\end{figure*}
+
+The 14 cases marked in Fig.~\ref{fig:cost} and Table~\ref{tab:si_cells} were identified from the orbital node counts during the iterations or, where the history was incomplete, from the final storage. In seven cases the trees shrink back before convergence. Table~\ref{tab:si_nodes} illustrates the distinction between transient and persistent growth. The averages excluding these cases describe a different subset of systems and precisions, particularly at MW5, where only seven of 17 cases remain.
+
+\begin{table}[!htbp]
+    \caption{Number of nodes, summed over all trees of all orbitals, at the first, the largest and the last SCF iteration (repeat 1).}
+    \label{tab:si_nodes}
+    \centering
+    \small
+    \input{si_tables/v3_nodes}
+\end{table}
+
+\paragraph{Component-resolved measurements.}
+We recorded the node counts and squared norms of individual components in nine cases with pronounced growth and four without. In all nine the increase was concentrated in the second amplitude of the large two-spinor. For an atomic $s$ representative chosen along $+z$ this amplitude vanishes by symmetry. In the molecules it can be small but finite. We therefore distinguish these two situations when interpreting the extra nodes.
+
+\paragraph{Selective change of the 4c refinement criterion.}
+We performed a separate control on H at MW3, Ar$^{17+}$ at MW5, Ne$^{6+}$ at MW3 and Kr$^{32+}$ at MW4. In the reference driver, setting \texttt{E2\_WHOLE\_NORM=2} changes the treatment of a component $f_j$ only if
+\begin{equation}
+   \|f_j\|_2 < 0.1\,\epsilon\left(\sum_{k=1}^4\|f_k\|_2^2\right)^{1/2}.
+\end{equation}
+For the Helmholtz application, the test is applied to the source. The component with the largest input norm is convolved first, and its output norm sets the absolute tolerance scale for the selected components. For cropping, the test is repeated on the normalised orbital and the absolute tolerance is set to $\epsilon$ times the whole-orbital norm. Other components retain their own relative tolerances. The Poisson operations are unchanged.
+
+\begin{table}[htbp]
+\centering
+\caption{Additional instrumented runs, one per setting. Times are in seconds. The last column gives the absolute change in the 4c energy relative to the magnitude of the default value. These timings are independent of the three-repeat medians.}
+\label{tab:control}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+System & Default 4c & Selective 4c & 1H & Relative change\\
+\midrule
+Ar$^{17+}$, MW5 & 718.03 & 121.71 & 110.60 & $<10^{-12}$\\
+Ne$^{6+}$, MW3 & 200.66 & 139.74 & 94.36 & $1.7\times10^{-6}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the two cases with growth (Table~\ref{tab:control}) the affected tree stays at eight nodes. For Ar$^{17+}$ the peak number of orbital nodes falls from 8\,416 to 2\,336. The peak-memory ratio relative to 1H falls from 5.0 to 2.3 in this instrumented comparison and from 3.1 to 2.1 for Ne$^{6+}$. H and Kr$^{32+}$ showed no corresponding grid growth with either setting. The distinction is important. A physically small component may contribute appreciably to the kinetic energy through the factor $c$ multiplying its derivative. The selective test leaves the relative tolerances of resolved components unchanged.
+
+\paragraph{Poisson stage.}
+The stage timings in Fig.~\ref{fig:stages} refer to whole runs. In additional instrumented runs we counted the nodes of the interpair densities and the potentials, summing the trees of each category before taking its maximum over iterations. For Kr$^{32+}$ at MW4, the Poisson solves alone took about 688~s in 4c and 66~s in 1H. The selective change to the orbital refinement left the large 4c potential trees in this case essentially unchanged. The origin of the different grids for the pair densities and potentials remains to be isolated.
+
+\paragraph{Cost ratios by system and precision.}
+Table~\ref{tab:si_subsets} gives the geometric means of the time and peak-memory ratios by precision and by system. Table~\ref{tab:si_cells} gives the individual ratios.
+
+\begin{table}[!htbp]
+    \caption{Geometric means of the ratios 4c/representation of the time to convergence $T$ and of the peak memory $M$ by precision and by system, over all cases and excluding the cases with pronounced 4c grid growth. The number of cases refers to 1H.}
+    \label{tab:si_subsets}
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \input{si_tables/v3_subsets}
+\end{table}
+
+For Kr$^{32+}$ at MW4 the peak resident memory is approximately 7~GB for 4c and 2.4~GB for 1H, compared with 0.26 and 0.36~GB for the stored representatives. In the H calculation at MW3 the resident memory of 4c increases over the first three iterations even though the orbital trees remain similar in size. We did not measure the lifetimes of intermediate allocations.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\input{si_tables/v3_cells}
+\endgroup
+
+\subsection*{Operations and signed permutations}
+
+\begin{table}[!htbp]
+    \caption{Pointwise cost of the tree operations for the eight-channel multivector, in real multiplications per grid point relative to a full geometric product. Signed permutations involve sign changes and additions only.}
+    \label{tab:si_relops}
+    \centering
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \input{si_tables/relops}
+\end{table}
+
+\noindent
+The tables below give the signed permutations of the eight channels for the Dirac generators in 1H and 1B.
+Blades are written with lower indices, $\gamma_0=\gamma^0$ and $\gamma_k=-\gamma^k$, so that $\gamma_{0k}=\gamma^{k0}$, $\gamma_{jk}=\gamma^{jk}$ and $\gamma_{0123}=-\gamma^{0123}$.
+The entry below a blade of the header is the blade, with its sign, to which the coefficient of that channel is sent.
+The real matrices representing $I$ and $\hat{\mathcal T}$ are orthogonal and skew-symmetric. Those representing $\beta_{\mathrm D}$ and the three $\alpha_k$ are orthogonal and symmetric. We checked their squares, the Dirac anticommutation relations, the commutation of $I$ with the Dirac Hamiltonian generators and the antilinearity of time reversal.
+
+For 1B the blade dictionary in these tables is $\mathbf i=\gamma_{23}$, $\mathbf j=-\gamma_{13}$, $\mathbf k=\gamma_{12}$ and $I=\gamma_{0123}$. With this choice the tabulated partner has the opposite overall sign to Eq.~\eqref{eq:biquaternion_time_reversal}. Changing the phase of the partner changes both its amplitude and the corresponding overlap in Eq.~\eqref{eq:pair_exchange}, leaving the exchange contribution unchanged.
+
+\begin{table}[!htbp]
+    \caption{Signed permutation of the eight channels for each generator in 1H.}
+    \label{tab:si_perm_h}
+    \centering
+    \scriptsize
+    \setlength{\tabcolsep}{3pt}
+    \input{si_tables/perm_1H}
+\end{table}
+
+\begin{table}[!htbp]
+    \caption{As Table~\ref{tab:si_perm_h} for 1B. The time-reversal row uses the same channel convention as in 1H.}
+    \label{tab:si_perm_b}
+    \centering
+    \scriptsize
+    \setlength{\tabcolsep}{3pt}
+    \input{si_tables/perm_1B}
+\end{table}
+
+\subsection*{Unit tests}
+
+\noindent
+The unit tests of the multivector layer cover the following.
+\begingroup\renewcommand{\labelenumi}{(\roman{enumi})}
+\begin{enumerate}
+    \item Blade products and closure of the algebra against explicit Dirac matrices.
+    \item Projection, evaluation and norm of multivector trees and the product of a real tree with a multivector tree.
+    \item Time reversal and charge conjugation as signed permutations.
+    \item The Dirac generators, overlap, Kramers identities, pair density and exchange in 1H and 1B, and the equality of the two on identical analytic spinors.
+    \item The expanded Gram matrix, the L\"owdin orthonormalisation and the canonicalisation.
+    \item The free Dirac operator against its pointwise form.
+    \item The sixteen covariant forms against explicit $4\times4$ matrix elements.
+    \item Currents, spin--orbit coupling, gauge covariance and rotor covariance of hydrogenic spinors.
+\end{enumerate}
+\endgroup
+
+\subsection*{Bilinear covariants}
+
+\paragraph{Choice of representative and sampling.}
+The freedom to mix two degenerate Kramers partners must be fixed before comparing their local spin densities. We choose the representative with $\langle\hat j_z\rangle=+1/2$ in each pair. For the molecules the heavier nucleus is at the origin and the proton on the positive $z$ axis. The converged MW5 orbitals were sampled through their covariants on the $xz$ and $xy$ planes and on a three-dimensional grid. For the angle, small-component fraction, $K^0$ and Fierz residuals we exclude points with $J^0<10^{-4}J^0_{\max}$. The partner gives the same $s$ and opposite $\mathbf J$, $\mathbf K$ and $p$. The largest residual in the pair sums of $\mathbf J$ and $\mathbf K$ is of order $10^{-14}J^0_{\max}$ for LiH and $1.4\times10^{-9}J^0_{\max}$ for HgH$^{77+}$.
+
+\paragraph{One tree for eight bilinears.}
+Let $\mathcal I=\gamma^{0123}$ be the spacetime pseudoscalar. Using the space--time split with spatial basis $\gamma_k\gamma_0$, the eight entries can be assembled in the even multivector
+\begin{equation}
+    \Pi=s+\mathbf J+\mathcal I\mathbf K+\mathcal I p.
+\end{equation}
+The output is stored in the same tree type as the input spinor (see the scheme in Fig.~\ref{fig:covmap} of the main text). Its grid can refine further, since the bilinears are quadratic in the orbital. For LiH and HgH$^{77+}$ the two output trees together have, respectively, about 1.2 and 3.3 times as many nodes as the two orbital trees. The mapping was not included in the SCF timings.
+
+For $J^0>0$ the time components follow from
+\begin{equation}
+    J^0=\sqrt{s^2+p^2+|\mathbf J|^2},\qquad
+    K^0=\frac{\mathbf J\cdot\mathbf K}{J^0}.
+\end{equation}
+At regular points the tensor is $S=(p-s\mathcal I)(J\wedge K)/(s^2+p^2)$. The identities used to reconstruct $J^0$ and $K^0$ are then satisfied by construction. An independent residual for this tree is $K^2+s^2+p^2$.
+
+For comparison, we also project all sixteen bilinears directly in two groups of eight. The first contains $J^0$, $\mathbf J$, $s$ and $\mathbf K$, and the second contains $K^0$, $p$ and the six tensor components. The operation counts in Table~\ref{tab:si_relops} refer to these two groups. Comparing the shared entries with those from $\Pi$ gives differences of up to $5\times10^{-5}J^0_{\max}$ for HgH$^{77+}$ and coincident values on the common LiH grid. With the \emph{independently projected} $J^0$, the median of $|J^2-s^2-p^2|/(J^0)^2$ is about $4\times10^{-10}$ for LiH and $10^{-6}$ for HgH$^{77+}$. These residuals probe the consistency of the projected fields. Any spinor, converged or otherwise, obeys the underlying algebraic identities pointwise.
+
+\paragraph{Current and spin along the bond.}
+For a stationary state in a local electrostatic potential, the Gordon decomposition~\cite{Gordon1928} in atomic units gives
+\begin{equation}
+    c\mathbf J=\mathbf j_{\mathrm{conv}}
+       +\tfrac12\nabla\times(\Psi_D^\dagger\beta_{\mathrm D}
+       \boldsymbol\Sigma\Psi_D),
+    \label{eq:si_gordon}
+\end{equation}
+where $\mathbf j_{\mathrm{conv}}$ is the convective contribution and $\boldsymbol\Sigma$ contains the Pauli matrices in each diagonal block. For a real non-relativistic $\sigma$ orbital the convective contribution vanishes. Neglecting terms quadratic in the small component gives $c\mathbf J\simeq\frac12\nabla\times\mathbf K$. For our molecular Dirac--Fock orbitals, which include nonlocal exchange, we test this approximation numerically.
+
+In the LiH valence orbital the tilt of $\mathbf K$ from the bond is below $0.2^\circ$ where $J^0>10^{-3}J^0_{\max}$. Along the two lines in Fig.~\ref{fig:bond}, the normalised azimuthal current and the spin curl divided by $2cJ^0$ differ by at most $3\times10^{-4}$ and $9\times10^{-5}$ in this region. We use $r_\perp$ for the cylindrical radius, denoted by $\rho$ in the two bond figures. The local rapidity of the current direction at regular points is $\eta=\operatorname{artanh}(|\mathbf J|/J^0)$.
+
+\begin{figure*}[tbp]
+    \centering
+    \input{figures/pgf_cov_bond}
+    \caption{Local spin frame along the bond of LiH (valence orbital, Kramers representative with $\langle\hat j_z\rangle=+1/2$, Li at $z=0$, H at $z=3.015$~bohr). (a) On two lines parallel to the bond, at $\rho=0.5$ and $1.0$~bohr from it, each sample carries the unit spin vector $\mathbf K/|\mathbf K|$ (ink arrow, filled head) and the unit current $\mathbf J/|\mathbf J|$ (gold arrow, open head; up is counter-clockwise about the bond), drawn in the plane tangent to the cylinder $\rho=\mathrm{const}$. Circles: samples where the direction of $\mathbf J$ is not defined. Background: $\log_{10}(J^0/J^0_{\max})$. (b) $J_\varphi/J^0=v_\varphi/c$ (gold lines) and $(\nabla\times\mathbf K)_\varphi/(2cJ^0)$ from central differences of the sampled $\mathbf K$ (ink markers) on the two lines, on an asinh scale.}
+    \label{fig:bond}
+\end{figure*}
+
+For HgH$^{77+}$ we examine the same quantities much closer to the heavy nucleus (Fig.~\ref{fig:bondhg}). For Hg $1s$, $K_z/|\mathbf K|>0.995$ along both lines. For Hg $2s$ at $r_\perp=0.020$~bohr, the spin points against the quantisation axis near $z=0$. The arrows omit the radial component of the spin density, which can tilt the full vector by up to $53^\circ$ out of the plane shown. Equation~\eqref{eq:cov_Ktexture}, evaluated with the molecular $s$ and $J^0$, reproduces the sampled $\mathbf K$ to within $10^{-2}J^0$ for points within 0.08~bohr of Hg with $J^0>10^{-3}J^0_{\max}$. This is a test of the central-field approximation in the molecular core.
+
+\begin{figure*}[tbp]
+    \centering
+    \input{figures/pgf_cov_bond_hg}
+    \caption{Same construction as Fig.~\ref{fig:bond} for HgH$^{77+}$ along the bond (Hg at $z=0$), on two lines at $\rho=0.010$ and $0.020$~bohr. (a) Hg 1s, (b) Hg 2s: unit spin vector $\mathbf K/|\mathbf K|$ (ink arrows) and unit current $\mathbf J/|\mathbf J|$ (gold arrows), all of the same length; $\mathbf K$ is shown without its radial part. Circles: no direction defined. (c) $J_\varphi/J^0=v_\varphi/c$ and (d) Yvon--Takabayasi angle $\beta$ along the two lines (solid: 1s, dashed: 2s; dark: $\rho=0.010$, light: $\rho=0.020$~bohr); dotted: $Z\alpha=0.584$.}
+    \label{fig:bondhg}
+\end{figure*}
+
+\paragraph{Hydrogenic reference and the Fierz sphere.}
+For a point nucleus set $\lambda=\sqrt{1-(Z\alpha)^2}$. For the $1s$ state, up to the sign convention for $p$, the coordinates in Eq.~\eqref{eq:fierz_sphere} are
+\begin{equation}
+   (s,p,|\mathbf J|)/J^0=(\lambda,\ \pm Z\alpha\cos\vartheta,\ Z\alpha\sin\vartheta).
+\end{equation}
+Hence the small-component fraction is $(1-\lambda)/2$, the on-axis value of $|\beta|$ is $\arcsin(Z\alpha)$ and the equatorial value of $|\mathbf J|/J^0$ is $Z\alpha$. For Hg these values are 0.094, 0.623~rad and 0.584, respectively. In HgH$^{77+}$ we find approximately 0.093, 0.62~rad and 0.582 for the core orbital outside the nuclear region. For a Gaussian nucleus the small component of the central $1s$ solution goes to zero at the centre. The departure from the point-nucleus result is visible in Fig.~\ref{fig:cov}f.
+
+The transverse radius on the sphere is $R(\mathbf r)=\sqrt{p^2+|\mathbf J|^2}/J^0$. In Fig.~\ref{fig:sigma} we summarise the sampled $1s$ radii through $\sigma=Z-\operatorname{median}(R)/\alpha$. For a point-nucleus hydrogenic $1s$ state this quantity is identically zero. With our Gaussian nuclei its magnitude is at most 0.006 up to $Z=54$ and 0.047 for $Z=80$. The corresponding values for the He- and Be-like ions are about 0.32--0.37, with 0.35 for Li $1s$ and 0.33 for Hg $1s$ in the two molecules. This empirical measure of departure from the hydrogenic radius can depend on the sampling of the orbital. We have not established a grid-independent screening constant.
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=0.6\linewidth,keepaspectratio]{figures/fig_fierz_sigma.pdf}
+    \caption{The descriptor $\sigma=Z-R/\alpha$ for the $1s$ orbitals of the H-, He- and Be-like ions and for Li and Hg in the two molecules, where $R$ is the median transverse radius on the Fierz sphere. It vanishes for a point-nucleus hydrogenic $1s$ state.}
+    \label{fig:sigma}
+\end{figure}
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=0.8\linewidth,height=0.55\textheight,keepaspectratio]{figures/fig_fierz_flat.pdf}
+    \caption{(a) Orthogonal projection onto the $(p,|\mathbf J|)/J^0$ plane for H-like $1s$ orbitals. (b) The corresponding Hg $2s$-like orbital of HgH$^{77+}$, with opposite signs of $s$ distinguished by colour and symbol. The boundary of the half disc is $s=0$ along its circular arc. (c) Stereographic image of the same samples. Points with $s<0$ lie outside the unit circle. Of 420 points, 19 have $|w|>2.5$ and fall outside the window.}
+    \label{fig:flat}
+\end{figure}
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth,height=0.55\textheight,keepaspectratio]{figures/fig_fierz_stereo.pdf}
+    \caption{Projection of the normalised sphere from $s/J^0=-1$ onto $s=0$. The rays connect each sample to its stereographic image, drawn in a lighter shade. The $1s$ arcs become concentric semicircles. The Hg $2s$-like samples reach both sides of $|w|=1$. Images with $|w|>2$ are omitted.}
+    \label{fig:stereo}
+\end{figure}
+
+\paragraph{An integral of the current.}
+For a representative with $m_j=+1/2$ we define the orbital magnetic moment about the chosen origin by $\mu_z=-\frac12\int(\mathbf r\times c\mathbf J)_z\,\mathrm d^3r$. With $\mu_{\mathrm B}=1/2$ in atomic units, $\mu_z=-g_J m_j\mu_{\mathrm B}$ gives
+\begin{equation}
+    g_J=2\int(\mathbf r\times c\mathbf J)_z\,\mathrm d^3r,\qquad
+    g_s=\frac23\left(1+2\int s\,\mathrm d^3r\right).
+\end{equation}
+The second expression follows for an $s_{1/2}$ state in a local central electrostatic potential~\cite{Breit1928,Karshenboim2005}. For a point Coulomb field $\int s\,\mathrm d^3r$ equals $\lambda$ for $1s$ and $\sqrt{(1+\lambda)/2}$ for $2s$. For the molecular and many-electron orbitals the comparison is diagnostic, since the molecular potential is not central and exchange is nonlocal. The quantities refer to a selected representative, not to the magnetic response of a closed shell.
+
+For the sampled orbitals $g_J$ and $g_s$ agree to within $9\times10^{-5}$ (Fig.~\ref{fig:g}). The one-electron result at $Z=80$ differs from the point-nucleus result by about $4\times10^{-4}$. For the many-electron cases the differences reach $3\times10^{-3}$. The comparison alone does not separate the effects of finite nuclear size, the other electrons and the numerical integration. The additional calculations at ten times the physical speed of light are included only in this figure.
+
+\begin{figure}[tbp]
+    \centering
+    \input{figures/pgf_cov_g}
+    \caption{Orbital magnetic diagnostics of the Kramers representatives from the packed covariants, against $Z\alpha$ ($\alpha=1/c$) for the $s_{1/2}$ orbitals of the H-like, He-like and Be-like ions and the Hg orbitals of HgH$^{77+}$. (a) $g_J=2\int(\mathbf r\times c\mathbf J)_z\,\mathrm d^3r$ from the current slots; dotted: Breit's point-nucleus values for 1s and 2s. (b) $g_J$ minus Breit's value, in units of $10^{-3}$. (c) $g_J-g_s$ in units of $10^{-5}$, with $g_s$ from the scalar slot. Gold: additional calculations with $c=10\times137.036$.}
+    \label{fig:g}
+\end{figure}
+
+\endgroup

@@ -1,0 +1,20 @@
+% SCF profiles (data: figures/data/v3/pgf/scf_be36_*.dat from the per-iteration records, scf_hgh3_*.dat from the run logs of HgH at 1e-3)
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=2cm}, mvbase, width=0.5\linewidth, height=4.8cm]
+\nextgroupplot[ymode=log, ymin=1e-10, ymax=2, xmin=-0.5, xmax=17.5, xlabel={iteration}, ylabel={$|E^{(n)}-E^{\mathrm{final}}|/|E^{\mathrm{final}}|$},
+  ytick={1e-10,1e-8,1e-6,1e-4,1e-2,1}, legend style={at={(0.98,0.98)}, anchor=north east}, title={(a) Kr$^{32+}$ (Be-like), MW4}, title style={font=\footnotesize}]
+\draw[black!60, dashed] (axis cs:-0.5,1e-6) -- (axis cs:17.5,1e-6);
+\addplot[color=cfour, mark=*, mark size=1.1pt, thin] table[x=it, y=dE] {figures/data/v3/pgf/scf_be36_4c.dat};
+\addplot[color=ctwoq, mark=square*, mark size=1.0pt, thin] table[x=it, y=dE] {figures/data/v3/pgf/scf_be36_2q.dat};
+\addplot[color=coneB, mark=triangle, mark size=1.8pt, thin] table[x=it, y=dE] {figures/data/v3/pgf/scf_be36_1B.dat};
+\addplot[color=coneH, mark=diamond*, mark size=1.3pt, thin, densely dashed] table[x=it, y=dE] {figures/data/v3/pgf/scf_be36_1H.dat};
+\legend{4c,2q,1B,1H}
+\nextgroupplot[ymin=-9.5, ymax=2.5, xmin=-0.5, xmax=60.5, xlabel={iteration}, ylabel={$(E^{(n)}-E_{\mathrm{4c}})/(\epsilon\,|E_{\mathrm{4c}}|)$},
+  title={(b) HgH$^{77+}$, MW3 (2q: limit cycle)}, title style={font=\footnotesize}, restrict y to domain=-12:4, unbounded coords=jump]
+\fill[black!8] (axis cs:-0.5,-1) rectangle (axis cs:60.5,1);
+\addplot[color=ctwoq, mark=square*, mark size=0.8pt, thin] table[x=it, y expr=1000*\thisrow{rel}] {figures/data/v3/pgf/scf_hgh3_2q.dat};
+\addplot[color=cfour, mark=*, mark size=1.1pt, thin] table[x=it, y expr=1000*\thisrow{rel}] {figures/data/v3/pgf/scf_hgh3_4c.dat};
+\addplot[color=coneB, mark=triangle, mark size=1.8pt, thin] table[x=it, y expr=1000*\thisrow{rel}] {figures/data/v3/pgf/scf_hgh3_1B.dat};
+\addplot[color=coneH, mark=diamond*, mark size=1.3pt, thin, densely dashed] table[x=it, y expr=1000*\thisrow{rel}] {figures/data/v3/pgf/scf_hgh3_1H.dat};
+\end{groupplot}
+\end{tikzpicture}

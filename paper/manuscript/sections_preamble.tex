@@ -1,0 +1,87 @@
+% Preamble additions for the new sections (implementation, results, discussion, SI).
+% Input once from main.tex, before \begin{document}. Nothing here changes existing macros.
+\usepackage{booktabs}
+\usepackage{environ}
+\usepackage{adjustbox}
+% numbered display equation that is scaled down only if it would be wider than the column
+\NewEnviron{eqfit}{\begin{equation}\adjustbox{max width=\dimexpr\linewidth-2.4em\relax,center}{$\displaystyle\BODY$}\end{equation}}
+\usepackage{array}
+\usepackage{longtable}
+% compact description list with italic (not bold) labels, used for the computational settings
+\newenvironment{settinglist}{\renewcommand{\descriptionlabel}[1]{\hspace{\labelsep}\normalfont\itshape ##1}%
+  \begin{description}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}}{\end{description}}
+% Short names for the library and reference function type.
+\newcommand{\mrcppname}{\mrcpp}
+% Figures of the results section are drawn with pgfplots from the tables in figures/data/v3/pgf
+% (written by figures/scripts/make_v3_pgfdata.py from the v3 data).
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+% one colour per representation (Okabe--Ito, colour-blind safe), the same in every figure
+\definecolor{cfour}{HTML}{D55E00}
+\definecolor{ctwoq}{HTML}{0072B2}
+\definecolor{coneB}{HTML}{009E73}
+\definecolor{coneH}{HTML}{CC79A7}
+\definecolor{cgrowth}{gray}{0.88}
+\pgfplotsset{
+  mvbase/.style={font=\footnotesize, tick label style={font=\scriptsize}, label style={font=\footnotesize},
+    legend style={font=\scriptsize, draw=none, fill=none}, axis line style={black!70}, tick style={black!70}},
+  s4c/.style={color=cfour, mark=*, mark size=1.3pt, only marks},
+  s2q/.style={color=ctwoq, mark=square*, mark size=1.2pt, only marks},
+  s1B/.style={color=coneB, mark=triangle, mark size=2.0pt, only marks, mark options={line width=0.5pt}},
+  s1H/.style={color=coneH, mark=diamond*, mark size=1.5pt, only marks},
+}
+
+% ---------------------------------------------------------------------------------------------------------------------------
+% Covariant figures (figures/pgf_cov*.tex). Own palette (not the representation colours above): the spin vector K is ink, the
+% current J is gold (lightness 15 vs 72, so they also differ in greyscale), grey-slate is used for density and references,
+% purple/green (ColorBrewer PRGn) for sign-symmetric quantities. Sizes are given in units \covu = \linewidth/17.8, i.e. 1 cm in the
+% two-column layout of the journal, so that fonts are never rescaled.
+\usetikzlibrary{arrows.meta}
+\definecolor{covK}{HTML}{1F2041}
+\definecolor{covJ}{HTML}{E3A21A}
+\definecolor{covJedge}{HTML}{5B3F00}
+\definecolor{covSlate}{HTML}{737F8C}
+\definecolor{covPurple}{HTML}{762A83}
+\definecolor{covGreen}{HTML}{1B7837}
+\definecolor{covGrey}{HTML}{E6E6E6}
+\newlength{\covu}
+\pgfplotsset{
+  % log10(J^0/J^0_max) in [-5,0]: white to light slate (arrows stay visible on the darkest value)
+  colormap={covDensity}{rgb255(0cm)=(255,255,255) rgb255(1cm)=(238,240,243) rgb255(2cm)=(214,219,225) rgb255(3cm)=(184,192,201) rgb255(4cm)=(150,160,172) rgb255(5cm)=(115,127,140)},
+  % diverging, centred at zero (ColorBrewer PRGn 11): beta, J_phi/J^0
+  colormap={covDiv}{rgb255(0cm)=(64,0,75) rgb255(1cm)=(118,42,131) rgb255(2cm)=(153,112,171) rgb255(3cm)=(194,165,207) rgb255(4cm)=(231,212,232) rgb255(5cm)=(247,247,247) rgb255(6cm)=(217,240,211) rgb255(7cm)=(166,219,160) rgb255(8cm)=(90,174,97) rgb255(9cm)=(27,120,55) rgb255(10cm)=(0,68,27)},
+  % cyclic, for beta in [-pi,pi]
+  colormap={covCyc}{rgb255(0cm)=(45,45,45) rgb255(1cm)=(118,42,131) rgb255(2cm)=(153,112,171) rgb255(3cm)=(231,212,232) rgb255(4cm)=(247,247,247) rgb255(5cm)=(217,240,211) rgb255(6cm)=(90,174,97) rgb255(7cm)=(27,120,55) rgb255(8cm)=(45,45,45)},
+  % sequential magnitude in [0,1] (viridis, 9 samples): small-component fraction, |J|/J^0
+  colormap={covSeq}{rgb255(0cm)=(68,1,84) rgb255(1cm)=(71,45,123) rgb255(2cm)=(59,82,139) rgb255(3cm)=(44,114,142) rgb255(4cm)=(33,145,140) rgb255(5cm)=(40,174,128) rgb255(6cm)=(94,201,98) rgb255(7cm)=(173,220,48) rgb255(8cm)=(253,231,37)},
+  covmap/.style={mvbase, scale only axis, axis on top, enlargelimits=false, unbounded coords=jump,
+    axis background/.style={fill=covGrey}},
+  covline/.style={mvbase, scale only axis, enlargelimits=false, clip=true},
+  covpanel/.style={mvbase},
+}
+% arrows from tables with columns (x, y, du, dv): the tail is shifted so that the arrow is centred on the sample point.
+% \covarrowsK{file}{xcol}{ycol} (ink, filled head, white halo); \covarrowsJ (gold, open head, dark edge)
+\newcommand{\covarrowsK}[3]{%
+  \addplot[quiver={u=\thisrow{du}, v=\thisrow{dv}, scale arrows=1, every arrow/.append style={-{Stealth[length=4.2pt,width=3.6pt]}}}, white, line width=1.7pt, forget plot] table[x=#2, y=#3] {#1};
+  \addplot[quiver={u=\thisrow{du}, v=\thisrow{dv}, scale arrows=1, every arrow/.append style={-{Stealth[length=3.4pt,width=2.8pt]}}}, covK, line width=0.7pt, forget plot] table[x=#2, y=#3] {#1};}
+\newcommand{\covarrowsJ}[3]{%
+  \addplot[quiver={u=\thisrow{du}, v=\thisrow{dv}, scale arrows=1, every arrow/.append style={-{Latex[length=4.4pt,width=3.8pt]}}}, covJedge, line width=1.5pt, forget plot] table[x=#2, y=#3] {#1};
+  \addplot[quiver={u=\thisrow{du}, v=\thisrow{dv}, scale arrows=1, every arrow/.append style={-{Latex[open,length=3.4pt,width=2.8pt]}}}, covJ, line width=0.8pt, forget plot] table[x=#2, y=#3] {#1};}
+% panel letter just above the upper left corner of an axis (outside the plot area, nothing under it)
+\newcommand{\covpaneltop}[1]{\node[anchor=south west, inner sep=1pt, font=\small\bfseries] at (rel axis cs:-0.13,1.0) {#1};}
+% panel letter in the upper left corner of an axis, on a white box
+\newcommand{\covpanel}[1]{\node[anchor=north west, inner sep=1.2pt, fill=white, fill opacity=0.85, text opacity=1, font=\small\bfseries] at (rel axis cs:0.02,0.98) {#1};}
+
+\newcommand{\compfunc}{\texttt{CompFunction}}
+
+% float spanning both columns in revtex, ordinary float in achemso
+\ifrevtex
+  \newenvironment{widetable}[1][tb]{\begin{table*}[#1]}{\end{table*}}
+  \newenvironment{widefigure}[1][tb]{\begin{figure*}[#1]}{\end{figure*}}
+  \newcommand{\layoutwidth}{0.75\linewidth}
+\else
+  \newenvironment{widetable}[1][tb]{\begin{table}[#1]}{\end{table}}
+  \newenvironment{widefigure}[1][tb]{\begin{figure}[#1]}{\end{figure}}
+  \newcommand{\layoutwidth}{\linewidth}
+\fi

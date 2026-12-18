@@ -1,0 +1,49 @@
+% Fig. 8: local frame along the bond of LiH (valence orbital): unit K and unit J on two lines parallel to the bond, J_phi/J^0 and (curl K)_phi/(2cJ^0).
+% Data: figures/data/v3/pgf/cov_f8_*.dat (figures/scripts/make_v3_covdata.py). The upper panel is a view from above on two lanes parallel to the
+% bond; one unit of its vertical scale is one unit of its horizontal scale, so that the two arrows of a sample have exactly the same length.
+\pgfmathsetlength{\covu}{\linewidth/17.8}
+\begin{tikzpicture}[x=\covu, y=\covu]
+\def\D{figures/data/v3/pgf/}
+\def\W{15.2}
+% view from above (elevation 90 degrees): both axes of the upper panel have the same scale, so that the unit arrows keep their length
+\pgfmathsetlengthmacro{\Hlane}{\W*1.93/8.5*\covu}
+% ------------------------------------------------------------ key of the two arrow types (inside the figure)
+\draw[-{Stealth[length=4.2pt,width=3.6pt]}, white, line width=1.7pt] (2.4\covu,1.05\covu) -- (3.3\covu,1.05\covu);
+\draw[-{Stealth[length=3.4pt,width=2.8pt]}, covK, line width=0.7pt] (2.4\covu,1.05\covu) -- (3.3\covu,1.05\covu);
+\node[anchor=west, font=\footnotesize] at (3.45\covu,1.05\covu) {$\mathbf K$, spin vector};
+\draw[-{Latex[length=4.4pt,width=3.8pt]}, covJedge, line width=1.5pt] (8.0\covu,0.65\covu) -- (8.0\covu,1.45\covu);
+\draw[-{Latex[open,length=3.4pt,width=2.8pt]}, covJ, line width=0.8pt] (8.0\covu,0.65\covu) -- (8.0\covu,1.45\covu);
+\node[anchor=west, font=\footnotesize] at (8.2\covu,1.05\covu) {$\mathbf J$, current};
+% ------------------------------------------------------------ top: lanes with unit arrows
+\begin{axis}[covmap, at={(2.2\covu,-0.6\covu)}, anchor=north west, width=\W\covu, height=\Hlane, xmin=-2.5, xmax=6, ymin=-0.25, ymax=1.68,
+  xtick={-2,-1,0,1,2,3,4,5,6}, xticklabels={}, ytick={0,1}, yticklabels={$\rho=0.5$,$\rho=1.0$}, clip mode=individual,
+  colormap name=covDensity, point meta min=-5, point meta max=0,
+  colorbar horizontal, colorbar style={width=5\covu, height=0.16\covu, xtick={-5,-4,-3,-2,-1,0}, scaled x ticks=false, xticklabel pos=upper, xticklabel style={font=\scriptsize}, xlabel={$\log_{10}(J^0/J^0_{\max})$}, xlabel style={font=\footnotesize, yshift=-1pt}, at={(1.0,1.30)}, anchor=south east},
+  axis background/.style={fill=white}]
+\addplot[surf, shader=interp, point meta=explicit] table[x=z, y=y, meta=c] {\D cov_f8_bg_rho1.00.dat};
+\addplot[surf, shader=interp, point meta=explicit] table[x=z, y=y, meta=c] {\D cov_f8_bg_rho0.50.dat};
+\draw[covSlate, densely dotted, line width=0.6pt] (axis cs:0,-0.25) -- (axis cs:0,1.68);
+\draw[covSlate, densely dotted, line width=0.6pt] (axis cs:3.015,-0.25) -- (axis cs:3.015,1.68);
+\addplot[only marks, mark=o, mark size=1.4pt, covSlate, line width=0.6pt, forget plot] table[x=x, y=y] {\D cov_f8_undef.dat};
+\covarrowsK{\D cov_f8_arrK.dat}{x}{y}
+\covarrowsJ{\D cov_f8_arrJ.dat}{x}{y}
+\node[anchor=south, font=\small, fill=white, inner sep=1pt] at (axis cs:0,1.67) {Li};
+\node[anchor=south, font=\small, fill=white, inner sep=1pt] at (axis cs:3.015,1.67) {H};
+\covpaneltop{(a)}
+\end{axis}
+% ------------------------------------------------------------ bottom: J_phi/J^0 and half the curl of K, asinh scale
+\begin{axis}[covline, clip=false, at={(2.2\covu,-5.4\covu)}, anchor=north west, width=\W\covu, height=4.3\covu, xmin=-2.5, xmax=6, ymin=-5.9, ymax=5.9,
+  xtick={-2,-1,0,1,2,3,4,5,6}, xlabel={$z$ (bohr)}, ytick={-5.298,-2.998,-0.8814,0,0.8814,2.998,5.298},
+  yticklabels={$-10^{-1}$,$-10^{-2}$,$-10^{-3}$,0,$10^{-3}$,$10^{-2}$,$10^{-1}$}, ylabel={$J_\varphi/J^0$ (asinh scale)}, ylabel shift=-3pt,
+  legend style={at={(0.5,-0.42)}, anchor=north, legend columns=2, font=\scriptsize, /tikz/every even column/.append style={column sep=6pt}}, legend cell align=left]
+\draw[covSlate, densely dotted, line width=0.6pt] (axis cs:0,-5.9) -- (axis cs:0,5.9);
+\draw[covSlate, densely dotted, line width=0.6pt] (axis cs:3.015,-5.9) -- (axis cs:3.015,5.9);
+\draw[black!35, line width=0.4pt] (axis cs:-2.5,0) -- (axis cs:6,0);
+\addplot[covJ!70!black, line width=1.0pt, unbounded coords=jump] table[x=z, y=j05] {\D cov_f8_strip.dat};
+\addplot[covJ!70!black, line width=1.0pt, dash pattern=on 3pt off 1.8pt, unbounded coords=jump] table[x=z, y=j10] {\D cov_f8_strip.dat};
+\addplot[only marks, mark=o, mark size=1.5pt, covK, line width=0.6pt, unbounded coords=discard] table[x=z, y=h05] {\D cov_f8_strip.dat};
+\addplot[only marks, mark=diamond, mark size=1.9pt, covK, line width=0.6pt, unbounded coords=discard] table[x=z, y=h10] {\D cov_f8_strip.dat};
+\legend{$J_\varphi/J^0$ ($\rho=0.5$), $J_\varphi/J^0$ ($\rho=1.0$), $(\nabla\times\mathbf K)_\varphi/(2cJ^0)$ ($\rho=0.5$), $(\nabla\times\mathbf K)_\varphi/(2cJ^0)$ ($\rho=1.0$)}
+\covpaneltop{(b)}
+\end{axis}
+\end{tikzpicture}

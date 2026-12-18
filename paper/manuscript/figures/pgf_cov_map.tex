@@ -1,0 +1,19 @@
+% Fig. 6 (scheme): the covariant map from a converged Dirac--Hestenes orbital to the packed covariant tree Pi = [s, J, K, p].
+% Pure TikZ, no data. Colours: K ink, J gold (as in the covariant maps).
+\pgfmathsetlength{\covu}{\linewidth/17.8}
+\begin{tikzpicture}[x=\covu, y=\covu, font=\footnotesize,
+  box/.style={draw=black!70, line width=0.6pt, rounded corners=2pt, align=center, inner sep=3pt, minimum width=2.9\covu, text width=2.75\covu, minimum height=2.55\covu},
+  note/.style={font=\scriptsize, align=center, text width=3.35\covu, anchor=north, inner sep=1pt},
+  arr/.style={-{Stealth[length=4pt,width=3.4pt]}, line width=0.7pt, black!70}]
+\node[box, fill=covSlate!12] (a) at (0,0) {$\Psi_H$\\[1pt]\scriptsize one tree,\\ 8 real channels};
+\node[box, fill=white] (b) at (3.55,0) {covariant\\ map\\[1pt]\scriptsize one pass over\\ the tree};
+\node[box, fill=covJ!18] (c) at (7.1,0) {$\Pi=[s,\mathbf J,\mathbf K,p]$\\[1pt]\scriptsize one tree,\\ 8 slots};
+\node[box, fill=white] (d) at (10.65,0) {pointwise\\ algebra\\[1pt]\scriptsize Fierz identities};
+\node[box, fill=white] (e) at (14.2,0) {tree\\ operations\\[1pt]\scriptsize integrals, curls,\\ products};
+\foreach \i/\j in {a/b,b/c,c/d,d/e} \draw[arr] (\i.east) -- (\j.west);
+\node[note] at (a.south |- 0,-1.45) {converged Kramers representative, $\langle\hat j_z\rangle=+1/2$};
+\node[note] at (b.south |- 0,-1.45) {eight quadratic forms per point, Eq.~\eqref{eq:hestenes_bilinears}};
+\node[note] at (c.south |- 0,-1.45) {$s+\mathbf J+\mathcal I\mathbf K+\mathcal I p\in\mathrm{Cl}^{+}(1,3)$: $\mathcal I=\gamma^{0123}$};
+\node[note] at (d.south |- 0,-1.45) {$J^0=\sqrt{s^2+p^2+|\mathbf J|^2}$, $K^0=\mathbf J\cdot\mathbf K/J^0$, $\beta=\operatorname{atan2}(p,s)$};
+\node[note] at (e.south |- 0,-1.45) {e.g. $g=2\int(\mathbf r\times c\mathbf J)_z\,\mathrm{d}^3r$};
+\end{tikzpicture}

@@ -1,0 +1,67 @@
+% Fig. 11: magnetic moment of the Kramers representatives from the packed covariants Pi. Single-column figure (8.25 cm in the journal layout).
+% g_J = 2 int (r x cJ)_z (current slots), g_s = (2/3)(1 + 2<beta>) (scalar slot); lines: Breit's point-nucleus values for one-electron 1s and 2s.
+% Data: figures/data/v3/pgf/cov_f11_*.dat (figures/scripts/make_v3_covdata.py from the nested-grid table of the covariant series).
+\pgfmathsetlength{\covu}{\linewidth/17.8}
+\begin{tikzpicture}[x=\covu, y=\covu]
+\def\D{figures/data/v3/pgf/}
+\pgfplotsset{gm/.style={covline, width=6.4\covu, xmin=0, xmax=0.62, xtick={0,0.1,0.2,0.3,0.4,0.5,0.6}, xticklabels={},
+  ylabel shift=-1pt}}
+% ---------------------------------------------------------------- (a) g against Z alpha
+\begin{axis}[gm, at={(1.7\covu,0\covu)}, anchor=north west, height=2.7\covu, ymin=1.72, ymax=2.012, ytick={1.75,1.8,1.85,1.9,1.95,2}, yticklabels={1.75,1.80,1.85,1.90,1.95,2.00},
+  ylabel={$g$}]
+\addplot[covSlate, line width=0.7pt, densely dotted, forget plot] table[x=za, y=g1s] {\D cov_f11_breit.dat};
+\addplot[covSlate, line width=0.7pt, densely dotted, forget plot] table[x=za, y=g2s] {\D cov_f11_breit.dat};
+\addplot[only marks, mark=*, mark size=1.5pt, covK, mark options={fill=covK}] table[x=za, y expr=\thisrow{gJ}*1] {\D cov_f11_h0.dat};
+\addplot[only marks, mark=square, mark size=1.7pt, covPurple, mark options={line width=0.6pt}] table[x=za, y expr=\thisrow{gJ}*1] {\D cov_f11_he0.dat};
+\addplot[only marks, mark=triangle, mark size=2.0pt, covGreen, mark options={line width=0.6pt}] table[x=za, y expr=\thisrow{gJ}*1] {\D cov_f11_be0.dat};
+\addplot[only marks, mark=triangle, mark size=2.0pt, covGreen, mark options={rotate=180,line width=0.6pt}] table[x=za, y expr=\thisrow{gJ}*1] {\D cov_f11_be1.dat};
+\addplot[only marks, mark=diamond, mark size=2.2pt, covPurple, mark options={line width=0.6pt}] table[x=za, y expr=\thisrow{gJ}*1] {\D cov_f11_hg0.dat};
+\addplot[only marks, mark=diamond, mark size=2.2pt, covPurple, mark options={rotate=90,line width=0.6pt}] table[x=za, y expr=\thisrow{gJ}*1] {\D cov_f11_hg1.dat};
+\addplot[only marks, mark=*, mark size=1.5pt, covJ, mark options={draw=covJedge, line width=0.4pt}] table[x=za, y expr=\thisrow{gJ}*1] {\D cov_f11_ch0.dat};
+\addplot[only marks, mark=diamond*, mark size=2.2pt, covJ, mark options={draw=covJedge, line width=0.4pt}] table[x=za, y expr=\thisrow{gJ}*1] {\D cov_f11_chg0.dat};
+\addplot[only marks, mark=diamond*, mark size=2.2pt, covJ, mark options={rotate=90, draw=covJedge, line width=0.4pt}] table[x=za, y expr=\thisrow{gJ}*1] {\D cov_f11_chg1.dat};
+\node[anchor=north east, font=\scriptsize, text=covSlate] at (axis cs:0.30,1.90) {1s, Breit};
+\node[anchor=south east, font=\scriptsize, text=covSlate] at (axis cs:0.60,1.962) {2s, Breit};
+\node[anchor=south west, inner sep=1.2pt, fill=white, fill opacity=0.85, text opacity=1, font=\small\bfseries] at (rel axis cs:0.02,0.03) {(a)};
+\end{axis}
+% ---------------------------------------------------------------- (b) deviation from Breit's point-nucleus value of the same orbital type
+\begin{axis}[gm, at={(1.7\covu,-2.9\covu)}, anchor=north west, height=3.0\covu, ymin=-0.2, ymax=3.5, ytick={0,1,2,3}, yticklabels={0,1,2,3},
+  ylabel={$(g_J-g_{\mathrm{Breit}})\cdot10^{3}$}]
+\draw[covSlate, line width=0.5pt] (axis cs:0,0) -- (axis cs:0.62,0);
+\addplot[only marks, mark=*, mark size=1.5pt, covK, mark options={fill=covK}] table[x=za, y expr=\thisrow{dB}*1000] {\D cov_f11_h0.dat};
+\addplot[only marks, mark=square, mark size=1.7pt, covPurple, mark options={line width=0.6pt}] table[x=za, y expr=\thisrow{dB}*1000] {\D cov_f11_he0.dat};
+\addplot[only marks, mark=triangle, mark size=2.0pt, covGreen, mark options={line width=0.6pt}] table[x=za, y expr=\thisrow{dB}*1000] {\D cov_f11_be0.dat};
+\addplot[only marks, mark=triangle, mark size=2.0pt, covGreen, mark options={rotate=180,line width=0.6pt}] table[x=za, y expr=\thisrow{dB}*1000] {\D cov_f11_be1.dat};
+\addplot[only marks, mark=diamond, mark size=2.2pt, covPurple, mark options={line width=0.6pt}] table[x=za, y expr=\thisrow{dB}*1000] {\D cov_f11_hg0.dat};
+\addplot[only marks, mark=diamond, mark size=2.2pt, covPurple, mark options={rotate=90,line width=0.6pt}] table[x=za, y expr=\thisrow{dB}*1000] {\D cov_f11_hg1.dat};
+\addplot[only marks, mark=*, mark size=1.5pt, covJ, mark options={draw=covJedge, line width=0.4pt}] table[x=za, y expr=\thisrow{dB}*1000] {\D cov_f11_ch0.dat};
+\addplot[only marks, mark=diamond*, mark size=2.2pt, covJ, mark options={draw=covJedge, line width=0.4pt}] table[x=za, y expr=\thisrow{dB}*1000] {\D cov_f11_chg0.dat};
+\addplot[only marks, mark=diamond*, mark size=2.2pt, covJ, mark options={rotate=90, draw=covJedge, line width=0.4pt}] table[x=za, y expr=\thisrow{dB}*1000] {\D cov_f11_chg1.dat};
+\node[anchor=south west, inner sep=1.2pt, fill=white, fill opacity=0.85, text opacity=1, font=\small\bfseries] at (rel axis cs:0.02,0.72) {(b)};
+\end{axis}
+% ---------------------------------------------------------------- (c) current slots against scalar slot
+\begin{axis}[gm, at={(1.7\covu,-6.1\covu)}, anchor=north west, height=2.7\covu, ymin=-11, ymax=11, ytick={-10,-5,0,5,10}, yticklabels={$-10$,$-5$,0,5,10},
+  xticklabels={0,0.1,0.2,0.3,0.4,0.5,0.6}, xlabel={$Z\alpha$}, ylabel={$(g_J-g_s)\cdot10^{5}$}]
+\draw[covSlate, line width=0.5pt] (axis cs:0,0) -- (axis cs:0.62,0);
+\addplot[only marks, mark=*, mark size=1.5pt, covK, mark options={fill=covK}] table[x=za, y expr=\thisrow{dJs}*100000] {\D cov_f11_h0.dat};
+\addplot[only marks, mark=square, mark size=1.7pt, covPurple, mark options={line width=0.6pt}] table[x=za, y expr=\thisrow{dJs}*100000] {\D cov_f11_he0.dat};
+\addplot[only marks, mark=triangle, mark size=2.0pt, covGreen, mark options={line width=0.6pt}] table[x=za, y expr=\thisrow{dJs}*100000] {\D cov_f11_be0.dat};
+\addplot[only marks, mark=triangle, mark size=2.0pt, covGreen, mark options={rotate=180,line width=0.6pt}] table[x=za, y expr=\thisrow{dJs}*100000] {\D cov_f11_be1.dat};
+\addplot[only marks, mark=diamond, mark size=2.2pt, covPurple, mark options={line width=0.6pt}] table[x=za, y expr=\thisrow{dJs}*100000] {\D cov_f11_hg0.dat};
+\addplot[only marks, mark=diamond, mark size=2.2pt, covPurple, mark options={rotate=90,line width=0.6pt}] table[x=za, y expr=\thisrow{dJs}*100000] {\D cov_f11_hg1.dat};
+\addplot[only marks, mark=*, mark size=1.5pt, covJ, mark options={draw=covJedge, line width=0.4pt}] table[x=za, y expr=\thisrow{dJs}*100000] {\D cov_f11_ch0.dat};
+\addplot[only marks, mark=diamond*, mark size=2.2pt, covJ, mark options={draw=covJedge, line width=0.4pt}] table[x=za, y expr=\thisrow{dJs}*100000] {\D cov_f11_chg0.dat};
+\addplot[only marks, mark=diamond*, mark size=2.2pt, covJ, mark options={rotate=90, draw=covJedge, line width=0.4pt}] table[x=za, y expr=\thisrow{dJs}*100000] {\D cov_f11_chg1.dat};
+\node[anchor=south west, inner sep=1.2pt, fill=white, fill opacity=0.85, text opacity=1, font=\small\bfseries] at (rel axis cs:0.02,0.03) {(c)};
+\end{axis}
+% ---------------------------------------------------------------- legend (marker classes)
+\begin{scope}[shift={(1.0,-10.2)}, font=\scriptsize]
+\node[anchor=west] at (0,0) {\tikz[baseline=-0.5ex]\draw[covK, fill=covK] (0,0) circle (1.5pt); H-like 1s};
+\node[anchor=west] at (2.6,0) {\tikz[baseline=-0.5ex]\draw[covPurple, line width=0.6pt] (-1.5pt,-1.5pt) rectangle (1.5pt,1.5pt); He-like 1s};
+\node[anchor=west] at (5.4,0) {\tikz[baseline=-0.5ex]\draw[covGreen, line width=0.6pt] (-2pt,-1.5pt) -- (2pt,-1.5pt) -- (0,2pt) -- cycle; Be-like 1s};
+\node[anchor=west] at (0,-0.5) {\tikz[baseline=-0.5ex]\draw[covGreen, line width=0.6pt] (-2pt,1.5pt) -- (2pt,1.5pt) -- (0,-2pt) -- cycle; Be-like 2s};
+\node[anchor=west] at (2.6,-0.5) {\tikz[baseline=-0.5ex]\draw[covPurple, line width=0.6pt] (0,2.2pt) -- (1.8pt,0) -- (0,-2.2pt) -- (-1.8pt,0) -- cycle; Hg 1s (HgH$^{77+}$)};
+\node[anchor=west] at (5.9,-0.5) {\tikz[baseline=-0.5ex]\draw[covPurple, line width=0.6pt] (2.2pt,0) -- (0,1.8pt) -- (-2.2pt,0) -- (0,-1.8pt) -- cycle; Hg 2s (HgH$^{77+}$)};
+\node[anchor=west] at (0,-1.0) {\tikz[baseline=-0.5ex]\draw[covJ, fill=covJ, draw=covJedge, line width=0.4pt] (0,0) circle (1.6pt); gold: same shapes with $c=10\times137.036$};
+\end{scope}
+\end{tikzpicture}

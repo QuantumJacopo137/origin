@@ -1,0 +1,227 @@
+% main2.tex: same content as main.tex in a two-column journal layout, built on the plain article class
+% (no revtex), with the text width of a 17.8 cm full-width figure so that the figures keep their design size.
+\documentclass[10pt,twocolumn]{article}
+\usepackage[letterpaper,top=1.9cm,bottom=2.2cm,left=1.9cm,right=1.9cm,columnsep=0.6cm]{geometry}
+\usepackage{newtxtext}
+\usepackage{titlesec}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[english]{babel}
+% Set page size and margins
+% Replace `letterpaper' with `a4paper' for UK/EU standard size
+%\usepackage[letterpaper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Useful packages
+\usepackage[utf8]{inputenc} % We want æøå for bibliography
+%\usepackage[ascii]{inputenc}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{graphicx}
+\usepackage{physics}
+\usepackage{cancel}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{circuitikz}
+\usetikzlibrary{fit}
+\usetikzlibrary{positioning}
+\usetikzlibrary{decorations.pathmorphing, decorations.pathreplacing, decorations.markings, backgrounds}
+\usepackage{tikz-network}
+%\usepackage[caption=false]{subfig}
+\usepackage{makecell}
+% needed so that a stale .aux written by main.tex (which uses acronym) can still be read
+\usepackage[nohyperlinks, nolist]{acronym}
+\usepackage{afterpage}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage[version=4]{mhchem}
+
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+
+% Diagram colours
+\definecolor{swordblue}{RGB}{36,74,210}
+\definecolor{lightblue}{RGB}{235,241,255}
+\definecolor{softgray}{RGB}{246,246,246}
+\definecolor{successgreen}{RGB}{225,246,231}
+\definecolor{decisionyellow}{RGB}{255,247,214}
+
+% ---------- Global styles ----------
+\tikzset{
+  flowarrow/.style={
+    -{Stealth[length=3.2mm,width=2.2mm]},
+    line width=1.15pt,
+    draw=swordblue,
+    rounded corners=4pt
+  },
+  process/.style={
+    rectangle,
+    rounded corners=3pt,
+    draw=swordblue,
+    line width=1.15pt,
+    fill=lightblue,
+    text width=10.6cm,
+    minimum height=1.35cm,
+    align=center,
+    inner sep=7pt,
+    font=\large
+  },
+  state/.style={
+    rectangle,
+    rounded corners=3pt,
+    draw=black!70,
+    line width=1.15pt,
+    fill=softgray,
+    text width=10.6cm,
+    minimum height=1.25cm,
+    align=center,
+    inner sep=7pt,
+    font=\large
+  },
+  decision/.style={
+    diamond,
+    aspect=2.3,
+    draw=black!75,
+    line width=1.15pt,
+    fill=decisionyellow,
+    text width=5.4cm,
+    align=center,
+    inner sep=3pt,
+    font=\large
+  },
+  terminal/.style={
+    rectangle,
+    rounded corners=6pt,
+    draw=green!45!black,
+    line width=1.3pt,
+    fill=successgreen,
+    minimum width=4.2cm,
+    minimum height=1.15cm,
+    align=center,
+    font=\bfseries\Large
+  },
+  smalllabel/.style={
+    fill=white,
+    inner sep=2pt,
+    font=\normalsize
+  }
+}
+
+\graphicspath{{figures/}}
+\makeatletter
+\def\input@path{{figures/}}
+\makeatother
+
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+
+\newcommand{\emptyorb}{\tikz\draw (0,0) circle (1.5mm);}
+\newcommand{\fullorb}{\tikz\draw[fill=black] (0,0) circle (1.5mm);}
+
+\setlength{\emergencystretch}{3em}
+
+% double line tikz tensors
+\pgfdeclaredecoration{simple line}{start}
+{
+  \state{start}[width = +0pt,
+                next state=step]{
+    \pgfpathmoveto{\pgfpoint{0pt}{0pt}}
+  }
+  \state{step}[auto end on length    = 3pt,
+               auto corner on length = 3pt,               
+               width=+1pt]
+  {
+    \pgfpathlineto{\pgfpoint{1pt}{0pt}}
+  }
+  \state{final}
+  {}
+}
+
+\makeatletter
+\def\pgf@stroke@inner@line@if@needed{%
+  \ifdim\pgfinnerlinewidth>0pt\relax%
+    \let\pgf@temp@save=\pgf@strokecolor@global
+    \pgfsys@beginscope%
+    {%
+      \pgfsetrectcap%   <-- adding this line
+      \pgfsys@setlinewidth{\pgfinnerlinewidth}%
+      \pgfsetstrokecolor{\pgfinnerstrokecolor}%
+      \pgfsyssoftpath@invokecurrentpath%
+      \pgfsys@stroke%
+    }%
+    \pgfsys@endscope%
+    \global\let\pgf@strokecolor@global=\pgf@temp@save
+  \fi%
+}
+
+\makeatother
+% hyperref is loaded by achemso in main.tex; si.tex needs \theHequation
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newif\ifrevtex \revtextrue
+\input{newcommands}
+\input{sections_preamble}
+%\input{acronyms.tex}
+\makeatletter
+\renewcommand\thesection{\Roman{section}}
+\renewcommand\thesubsection{\Alph{subsection}}
+\titleformat{\section}{\centering\normalfont\small\scshape}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\centering\normalfont\small\itshape}{\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}{\normalfont\small\itshape}{\thesubsubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.6ex plus .5ex}{1.0ex}
+\titlespacing*{\subsection}{0pt}{1.4ex plus .4ex}{0.8ex}
+\setlength{\parindent}{1.2em}
+% front matter in the style of a physics journal
+\newcommand\affiliation[1]{\gdef\@affil{#1}}
+\newcommand\email[1]{\gdef\@emailaddr{#1}}
+\newcommand\keywords[1]{}
+\RenewEnviron{abstract}{\global\let\@abstracttext\BODY}
+\renewcommand\maketitle{%
+  \twocolumn[\begin{@twocolumnfalse}%
+    \begin{center}{\Large\bfseries\@title\par}\vskip 1.2ex
+    {\normalsize\@author\par}\vskip 0.6ex
+    {\small\itshape\@affil\par}{\small\@emailaddr\par}\end{center}\vskip 0.8ex
+    \begin{center}\begin{minipage}{0.88\textwidth}\small\@abstracttext\end{minipage}\end{center}\vskip 2ex
+  \end{@twocolumnfalse}]}
+\newenvironment{acknowledgments}{\section*{Acknowledgments}}{}
+\makeatother
+\title{The Cost of Equivalent Exchange Law: Complex, Hypercomplex and Dirac–Hestenes Spinors on Adaptive Multiwavelet Grids.}
+
+\newcommand\orcid[1]{\,\href{https://orcid.org/#1}{\begingroup\setlength{\fboxsep}{0pt}\colorbox[HTML]{A6CE39}{\raisebox{0pt}[0.8em][0.15em]{\scriptsize\bfseries\color{white}\,iD\,}}\endgroup}}
+\author{Jacopo Masotti\orcid{0009-0000-5240-2499}}
+\email{jacopo.masotti@uit.no}
+%\author{Quentin Pitteloud}
+%\email{quentin.pitteloud@uit.no}
+%\author{Luca Frediani}
+%\email{luca.frediani@uit.no}
+\affiliation{Hylleraas Centre, Department of Chemistry, UiT University of Troms\o{}, The Arctic University of Norway, N-9037 Troms\o{}, Norway}
+
+\keywords{Dirac equation, relativity, multiwavelets, Clifford algebra, geometric algebra, spacetime algebra, spinors, quaternions, Dirac--Hestenes}
+
+\begin{document}
+
+
+\input{intro_theory_alg}
+\input{sections_implementation}
+\input{sections_results}
+\input{sections_discussion_conclusion}
+
+\section*{Supporting Information}
+Computational settings, Kramers symmetry and convergence criteria, benchmark tables, component-resolved measurements, signed permutations, tests of the multivector operations and supplementary maps of the bilinear covariants.
+
+\begin{acknowledgments}
+The author warmly thanks Prof. Luca Frediani for his contributions to the development of the multiwavelet computational infrastructure, his scientific curiosity, and the intellectual freedom to explore ideas beyond the conventional formulations of electronic structure theory. The author also gratefully acknowledges Prof. Frediani's role in securing funding for this research and the financial support of the Research Council of Norway through its Centres of Excellence scheme (grant no. 262695) and the FRIPRO project ReMRChem (grant no. 324590).
+\end{acknowledgments}
+
+% Confirm available model/version identifiers and disclosure wording before submission.
+\paragraph{Use of generative AI.}
+Claude Code (Anthropic) assisted with the implementation and debugging of the code and provided an initial draft of the implementation details, which the author subsequently revised. ChatGPT (OpenAI) assisted with revising the text and structure of the manuscript and Supporting Information, including the exposition of the spinor algebra and numerical results, and with checking consistency against the implementation, benchmark records and references.
+
+% Confirm the final author list and CRediT roles before submission.
+% references cited only in the Supporting Information, which follows the bibliography
+\nocite{VisscherDyall1997,Breit1928,Karshenboim2005}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\clearpage
+\onecolumn
+\input{si}
+
+\end{document}

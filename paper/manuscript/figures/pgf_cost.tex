@@ -1,0 +1,33 @@
+% Ratios 4c/type per cell (data: figures/data/v3/pgf/cost_*.dat, cells.dat; script make_v3_pgfdata.py)
+% grey bands: the 14 cells with 4c grid growth (cells.dat, column growth)
+\pgfplotsset{costpanel/.style={mvbase, width=\linewidth, height=4.4cm, xmin=0.4, xmax=53.6, ymode=log,
+  log basis y=10, xtick={2.5,6,9,12,15,18,21,24,27,30,33,36,38,40,43,46,49,52}, xticklabels={1,10,18,36,54,80,2,10,18,36,54,80,4,10,36,80,3,80}, xticklabel style={font=\tiny}, x tick style={draw=none},
+  ylabel style={align=center}, clip=false,
+  extra x ticks={19.5,37.5,47.5,50.5}, extra x tick labels={}, extra x tick style={grid=major, major grid style={black!40, dashed}, tick style={draw=none}}}}
+\newcommand{\growthbands}[2]{%
+  \pgfplotsinvokeforeach{10,16,25,28,31,34,38,39,40,44,47,50,52,53}{\fill[cgrowth] (axis cs:##1-0.48,#1) rectangle (axis cs:##1+0.48,#2);}%
+  \draw[black!60] (axis cs:0.4,1) -- (axis cs:53.6,1);}
+\newcommand{\costpoints}[1]{%
+  \addplot[s2q] table[x=x, y=#1] {figures/data/v3/pgf/cost_2q.dat};
+  \addplot[color=coneH, mark=diamond*, mark size=1.3pt, only marks] table[x=x, y=#1] {figures/data/v3/pgf/cost_1H.dat};}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=1 by 3, vertical sep=0.5cm, xticklabels at=edge bottom}, costpanel]
+\nextgroupplot[ymin=0.5, ymax=25, ylabel={time to\\convergence}, ytick={0.5,1,2,5,10,20}, yticklabels={0.5,1,2,5,10,20},
+  legend style={at={(0.5,1.26)}, anchor=south, legend columns=2, draw=none}]
+\growthbands{0.5}{25}
+\costpoints{T}
+\legend{2q,1H (1B similar)}
+\node[font=\scriptsize, anchor=south] at (axis cs:10,25) {H-like};
+\node[font=\scriptsize, anchor=south] at (axis cs:28.5,25) {He-like};
+\node[font=\scriptsize, anchor=south] at (axis cs:42.5,25) {Be-like};
+\node[font=\tiny, anchor=south] at (axis cs:49,25) {LiH};
+\node[font=\tiny, anchor=south] at (axis cs:52.3,25) {HgH$^{77+}$};
+\nextgroupplot[ymin=1, ymax=10, ylabel={peak\\memory}, ytick={1,2,5,10}, yticklabels={1,2,5,10}]
+\growthbands{1}{10}
+\costpoints{M}
+\nextgroupplot[ymin=0.5, ymax=4, ylabel={stored\\size}, ytick={0.5,0.75,1,2,4}, yticklabels={0.5,0.75,1,2,4}, xlabel={$Z$ (increasing precision within each system)}]
+\growthbands{0.5}{4}
+\draw[black!60, dotted] (axis cs:0.4,0.75) -- (axis cs:53.6,0.75);
+\costpoints{S}
+\end{groupplot}
+\end{tikzpicture}

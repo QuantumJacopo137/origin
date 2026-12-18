@@ -1,0 +1,71 @@
+% Fig. 10: local frame along the bond of HgH77+ on the length scale of the Hg orbitals (Hg 1s and Hg 2s): unit K and unit J on two lanes parallel to the bond,
+% J_phi/J^0 = v/c and the Yvon--Takabayasi angle beta along the same lanes.
+% Data: figures/data/v3/pgf/cov_f8hg_*.dat (figures/scripts/make_v3_covdata.py, f8_hg). The upper panels are views from above on two lanes; the vertical
+% position of a lane is schematic (the lanes are 0.01 bohr apart, too close for arrows of visible length), the two axes of each panel have the same scale.
+\pgfmathsetlength{\covu}{\linewidth/17.8}
+\begin{tikzpicture}[x=\covu, y=\covu]
+\def\D{figures/data/v3/pgf/}
+\def\W{15.2}
+\pgfmathsetlengthmacro{\Hlane}{\W*0.0232/0.16*\covu}
+\pgfplotsset{hglane/.style={covmap, at={(2.4\covu,#1\covu)}, anchor=north west, width=\W\covu, height=\Hlane, xmin=-0.08, xmax=0.08, ymin=-0.0030, ymax=0.0202,
+    xtick={-0.08,-0.06,-0.04,-0.02,0,0.02,0.04,0.06,0.08}, xticklabels={}, ytick={0,0.0135}, yticklabels={$\rho=0.010$,$\rho=0.020$}, clip mode=individual, scaled ticks=false,
+    colormap name=covDensity, point meta min=-5, point meta max=0, axis background/.style={fill=white}},
+  hgline/.style={covline, clip=false, width=\W\covu, xmin=-0.08, xmax=0.08, xtick={-0.08,-0.06,-0.04,-0.02,0,0.02,0.04,0.06,0.08}, scaled x ticks=false,
+    x tick label style={/pgf/number format/fixed, /pgf/number format/precision=2, font=\scriptsize}}}
+% ------------------------------------------------------------ key of the two arrow types
+\draw[-{Stealth[length=4.2pt,width=3.6pt]}, white, line width=1.7pt] (2.4\covu,1.05\covu) -- (3.3\covu,1.05\covu);
+\draw[-{Stealth[length=3.4pt,width=2.8pt]}, covK, line width=0.7pt] (2.4\covu,1.05\covu) -- (3.3\covu,1.05\covu);
+\node[anchor=west, font=\footnotesize] at (3.45\covu,1.05\covu) {$\mathbf K$, spin vector};
+\draw[-{Latex[length=4.4pt,width=3.8pt]}, covJedge, line width=1.5pt] (8.0\covu,0.65\covu) -- (8.0\covu,1.45\covu);
+\draw[-{Latex[open,length=3.4pt,width=2.8pt]}, covJ, line width=0.8pt] (8.0\covu,0.65\covu) -- (8.0\covu,1.45\covu);
+\node[anchor=west, font=\footnotesize] at (8.2\covu,1.05\covu) {$\mathbf J$, current};
+% ------------------------------------------------------------ (a) Hg 1s
+\begin{axis}[hglane=-0.8,
+  colorbar horizontal, colorbar style={width=5\covu, height=0.16\covu, xtick={-5,-4,-3,-2,-1,0}, scaled x ticks=false, xticklabel pos=upper, xticklabel style={font=\scriptsize}, xlabel={$\log_{10}(J^0/J^0_{\max})$}, xlabel style={font=\footnotesize, yshift=-1pt}, at={(1.0,1.30)}, anchor=south east}]
+\addplot[surf, shader=interp, point meta=explicit] table[x=z, y=y, meta=c] {\D cov_f8hg_bg_o0_l1.dat};
+\addplot[surf, shader=interp, point meta=explicit] table[x=z, y=y, meta=c] {\D cov_f8hg_bg_o0_l0.dat};
+\draw[covSlate, densely dotted, line width=0.6pt] (axis cs:0,-0.0030) -- (axis cs:0,0.0202);
+\addplot[only marks, mark=o, mark size=1.4pt, covSlate, line width=0.6pt, forget plot] table[x=x, y=y] {\D cov_f8hg_undef_o0.dat};
+\covarrowsK{\D cov_f8hg_arrK_o0.dat}{x}{y}
+\covarrowsJ{\D cov_f8hg_arrJ_o0.dat}{x}{y}
+\node[anchor=south, font=\small, fill=white, inner sep=1pt] at (axis cs:0,0.0202) {Hg};
+\covpaneltop{(a) Hg 1s}
+\end{axis}
+% ------------------------------------------------------------ (b) Hg 2s
+\begin{axis}[hglane=-4.2]
+\addplot[surf, shader=interp, point meta=explicit] table[x=z, y=y, meta=c] {\D cov_f8hg_bg_o1_l1.dat};
+\addplot[surf, shader=interp, point meta=explicit] table[x=z, y=y, meta=c] {\D cov_f8hg_bg_o1_l0.dat};
+\draw[covSlate, densely dotted, line width=0.6pt] (axis cs:0,-0.0030) -- (axis cs:0,0.0202);
+% (no undefined-direction samples on the second lane: the data file has no points)
+%\addplot[only marks, mark=o, mark size=1.4pt, covSlate, line width=0.6pt, forget plot] table[x=x, y=y] {\D cov_f8hg_undef_o1.dat};
+\covarrowsK{\D cov_f8hg_arrK_o1.dat}{x}{y}
+\covarrowsJ{\D cov_f8hg_arrJ_o1.dat}{x}{y}
+\covpaneltop{(b) Hg 2s}
+\end{axis}
+% ------------------------------------------------------------ (c) v/c = J_phi/J^0
+\begin{axis}[hgline, at={(2.4\covu,-8.4\covu)}, anchor=north west, height=3.0\covu, ymin=-1, ymax=1, ytick={-1,-0.5,0,0.5,1}, xticklabels={},
+  ylabel={$J_\varphi/J^0=v_\varphi/c$}, ylabel shift=-2pt, tick label style={font=\scriptsize}]
+\draw[black!35, line width=0.4pt] (axis cs:-0.08,0) -- (axis cs:0.08,0);
+\draw[covSlate, densely dotted, line width=0.6pt] (axis cs:0,-1) -- (axis cs:0,1);
+\draw[covSlate, densely dotted, line width=0.6pt] (axis cs:-0.08,0.5838) -- (axis cs:0.08,0.5838);
+\node[anchor=south east, font=\scriptsize, covSlate] at (axis cs:0.079,0.5838) {$Z\alpha$};
+\addplot[covPurple, line width=1.0pt, unbounded coords=jump] table[x=z, y=j1] {\D cov_f8hg_strip_o0.dat};
+\addplot[covPurple!50!white, line width=1.0pt, unbounded coords=jump] table[x=z, y=j2] {\D cov_f8hg_strip_o0.dat};
+\addplot[covPurple, line width=1.0pt, dash pattern=on 3pt off 1.8pt, unbounded coords=jump] table[x=z, y=j1] {\D cov_f8hg_strip_o1.dat};
+\addplot[covPurple!50!white, line width=1.0pt, dash pattern=on 3pt off 1.8pt, unbounded coords=jump] table[x=z, y=j2] {\D cov_f8hg_strip_o1.dat};
+\covpaneltop{(c)}
+\end{axis}
+% ------------------------------------------------------------ (d) beta
+\begin{axis}[hgline, at={(2.4\covu,-12.4\covu)}, anchor=north west, height=3.0\covu, ymin=-3.5, ymax=3.5, ytick={-3.14159,-1.5708,0,1.5708,3.14159}, yticklabels={$-\pi$,$-\pi/2$,0,$\pi/2$,$\pi$},
+  xlabel={$z$ (bohr)}, ylabel={$\beta$ (rad)}, ylabel shift=-2pt, tick label style={font=\scriptsize},
+  legend style={at={(0.5,-0.42)}, anchor=north, legend columns=4, font=\scriptsize, /tikz/every even column/.append style={column sep=6pt}}, legend cell align=left]
+\draw[black!35, line width=0.4pt] (axis cs:-0.08,0) -- (axis cs:0.08,0);
+\draw[covSlate, densely dotted, line width=0.6pt] (axis cs:0,-3.5) -- (axis cs:0,3.5);
+\addplot[covPurple, line width=1.0pt, unbounded coords=jump] table[x=z, y=b1] {\D cov_f8hg_strip_o0.dat};
+\addplot[covPurple!50!white, line width=1.0pt, unbounded coords=jump] table[x=z, y=b2] {\D cov_f8hg_strip_o0.dat};
+\addplot[covPurple, line width=1.0pt, dash pattern=on 3pt off 1.8pt, unbounded coords=jump] table[x=z, y=b1] {\D cov_f8hg_strip_o1.dat};
+\addplot[covPurple!50!white, line width=1.0pt, dash pattern=on 3pt off 1.8pt, unbounded coords=jump] table[x=z, y=b2] {\D cov_f8hg_strip_o1.dat};
+\legend{{1s, $\rho=0.010$}, {1s, $\rho=0.020$}, {2s, $\rho=0.010$}, {2s, $\rho=0.020$}}
+\covpaneltop{(d)}
+\end{axis}
+\end{tikzpicture}

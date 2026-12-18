@@ -1,0 +1,92 @@
+% Fig. 7: bilinear covariants of the 1H orbitals of LiH (a-c) and of the core orbitals of Li and Hg (d-f); MW5, Kramers representative <j_z> = +1/2.
+% Data: figures/data/v3/pgf/cov_f7*.dat and cut_*.dat, written by figures/scripts/make_v3_covdata.py and make_v3_pgfdata.py.
+% All lengths in units of \covu (= 1 cm for a 17.8 cm wide figure); positions are explicit, so nothing is rescaled.
+\pgfmathsetlength{\covu}{\linewidth/17.8}
+\begin{tikzpicture}[x=\covu, y=\covu]
+\def\D{figures/data/v3/pgf/}
+% ---------------------------------------------------------------- (a) xz plane: density and unit K
+\begin{axis}[covmap, at={(1.2\covu,0\covu)}, anchor=north west, width=3.6\covu, height=5.4\covu, xmin=-3, xmax=3, ymin=-3, ymax=6,
+  xtick={-2,0,2}, ytick={-2,0,2,4,6}, xlabel={$x$ (bohr)}, ylabel={$z$ (bohr)}, ylabel shift=-2pt, colormap name=covDensity, point meta min=-5, point meta max=0,
+  colorbar horizontal, colorbar style={width=3.6\covu, height=0.16\covu, xtick={-5,-4,-3,-2,-1,0}, scaled x ticks=false, xticklabel pos=upper, xticklabel style={font=\scriptsize}, xlabel={$\log_{10}(J^0/J^0_{\max})$}, xlabel style={font=\footnotesize, yshift=-1pt}, at={(0,1.08)}, anchor=south west}]
+\addplot[draw=none, forget plot] coordinates {(0,0)};
+\addplot graphics[xmin=-3, xmax=3, ymin=-3, ymax=6, includegraphics cmd=\pgfimage] {\D cov_f7a.png};
+\addplot[black!60, line width=0.4pt, forget plot] table[x=x, y=y] {\D cov_f7ab_cont.dat};
+\covarrowsK{\D cov_f7a_arrK.dat}{x}{z}
+\fill[white, draw=black, line width=0.4pt] (axis cs:0,0) circle (1.7pt);
+\fill[white, draw=black, line width=0.4pt] (axis cs:0,3.015) circle (1.7pt);
+\node[anchor=west, font=\scriptsize, fill=white, fill opacity=0.7, text opacity=1, inner sep=1pt] at (axis cs:0.2,0.0) {Li};
+\node[anchor=west, font=\scriptsize, fill=white, fill opacity=0.7, text opacity=1, inner sep=1pt] at (axis cs:0.2,3.015) {H};
+\covpanel{(a)}
+\end{axis}
+% ---------------------------------------------------------------- (b) xz plane: beta
+\begin{axis}[covmap, at={(6.3\covu,0\covu)}, anchor=north west, width=3.6\covu, height=5.4\covu, xmin=-3, xmax=3, ymin=-3, ymax=6,
+  xtick={-2,0,2}, ytick={-2,0,2,4,6}, xlabel={$x$ (bohr)}, colormap name=covDiv, point meta min=-0.02, point meta max=0.02,
+  colorbar horizontal, colorbar style={width=3.6\covu, height=0.16\covu, xtick={-0.02,0,0.02}, xticklabels={$-0.02$,0,0.02}, scaled x ticks=false, xticklabel pos=upper, xticklabel style={font=\scriptsize}, xlabel={$\beta$ (rad), clipped at $\pm0.02$}, xlabel style={font=\footnotesize, yshift=-1pt}, at={(0,1.08)}, anchor=south west}]
+\addplot[draw=none, forget plot] coordinates {(0,0)};
+\addplot graphics[xmin=-3, xmax=3, ymin=-3, ymax=6, includegraphics cmd=\pgfimage] {\D cov_f7b.png};
+\addplot[black!60, line width=0.4pt, forget plot] table[x=x, y=y] {\D cov_f7ab_cont.dat};
+\fill[white, draw=black, line width=0.4pt] (axis cs:0,0) circle (1.7pt);
+\fill[white, draw=black, line width=0.4pt] (axis cs:0,3.015) circle (1.7pt);
+\covpanel{(b)}
+\end{axis}
+% ---------------------------------------------------------------- (c) xy plane through Li: J_phi/J^0 and unit J
+\begin{axis}[covmap, at={(11.5\covu,0\covu)}, anchor=north west, width=5.4\covu, height=5.4\covu, xmin=-3, xmax=3, ymin=-3, ymax=3,
+  xtick={-2,0,2}, ytick={-2,0,2}, xlabel={$x$ (bohr)}, ylabel={$y$ (bohr)}, ylabel shift=-2pt, colormap name=covDiv, point meta min=-0.03, point meta max=0.03,
+  colorbar horizontal, colorbar style={width=5.4\covu, height=0.16\covu, xtick={-0.03,0,0.03}, xticklabels={$-0.03$,0,0.03}, scaled x ticks=false, xticklabel pos=upper, xticklabel style={font=\scriptsize}, xlabel={$J_\varphi/J^0=v_\varphi/c$, clipped at $\pm0.03$}, xlabel style={font=\footnotesize, yshift=-1pt}, at={(0,1.08)}, anchor=south west}]
+\addplot[draw=none, forget plot] coordinates {(0,0)};
+\addplot graphics[xmin=-3, xmax=3, ymin=-3, ymax=3, includegraphics cmd=\pgfimage] {\D cov_f7c.png};
+\addplot[black, dashed, line width=0.6pt, forget plot] table[x=x, y=y] {\D cov_f7c_circ.dat};
+\covarrowsJ{\D cov_f7c_arrJ.dat}{x}{y}
+\fill[white, draw=black, line width=0.4pt] (axis cs:0,0) circle (1.7pt);
+\node[anchor=west, font=\scriptsize, fill=white, fill opacity=0.7, text opacity=1, inner sep=1pt] at (axis cs:0.15,-0.25) {Li};
+\covpanel{(c)}
+\end{axis}
+% ---------------------------------------------------------------- (d) beta along the axis
+\begin{axis}[covline, at={(1.2\covu,-7.0\covu)}, anchor=north west, width=4.0\covu, height=3.3\covu, xmode=log, xmin=3e-4, xmax=3, xtick={1e-3,1e-2,1e-1,1}, xticklabels={$10^{-3}$,$10^{-2}$,$10^{-1}$,1}, xlabel={$r$ (bohr)},
+  ymin=-3.3, ymax=3.3, ytick={-3.1416,-1.5708,0,1.5708,3.1416}, yticklabels={$-\pi$,$-\pi/2$,0,$\pi/2$,$\pi$}, ylabel={$\beta$ (rad)}, ylabel shift=-2pt]
+\addplot[covSlate, densely dotted, line width=0.6pt] coordinates {(3e-4,0.021894) (3,0.021894)};
+\addplot[covSlate, densely dotted, line width=0.6pt] coordinates {(3e-4,0.62339) (3,0.62339)};
+\addplot[covK, line width=0.9pt, mark=none] table[x=r, y=beta] {\D cut_lih_orb0.dat};
+\addplot[covK, line width=0.9pt, dash pattern=on 3pt off 1.5pt] table[x=r, y=beta] {\D cut_lih_orb1.dat};
+\addplot[covPurple, line width=0.9pt] table[x=r, y=beta] {\D cut_hgh_orb0.dat};
+\addplot[covPurple, line width=0.9pt, dash pattern=on 3pt off 1.5pt] table[x=r, y=beta] {\D cut_hgh_orb1.dat};
+\node[anchor=south east, font=\scriptsize, text=covSlate] at (axis cs:2.6,0.64) {$\arcsin(80\alpha)$};
+\node[anchor=north east, font=\scriptsize, text=covSlate] at (axis cs:2.6,-0.04) {$\arcsin(3\alpha)$};
+\covpanel{(d)}
+\end{axis}
+% ---------------------------------------------------------------- (e) small-component fraction along the axis
+\begin{axis}[covline, at={(6.9\covu,-7.0\covu)}, anchor=north west, width=4.0\covu, height=3.3\covu, xmode=log, xmin=3e-4, xmax=3, xtick={1e-3,1e-2,1e-1,1}, xticklabels={$10^{-3}$,$10^{-2}$,$10^{-1}$,1}, xlabel={$r$ (bohr)},
+  ymode=log, ymin=1e-8, ymax=2, ytick={1e-8,1e-6,1e-4,1e-2,1}, ylabel={$(J^0-s)/(2J^0)$}, ylabel shift=-2pt]
+\addplot[covSlate, densely dotted, line width=0.6pt] coordinates {(3e-4,1.1983e-4) (3,1.1983e-4)};
+\addplot[covSlate, densely dotted, line width=0.6pt] coordinates {(3e-4,0.094047) (3,0.094047)};
+\addplot[covK, line width=0.9pt] table[x=r, y=small] {\D cut_lih_orb0.dat};
+\addplot[covK, line width=0.9pt, dash pattern=on 3pt off 1.5pt] table[x=r, y=small] {\D cut_lih_orb1.dat};
+\addplot[covPurple, line width=0.9pt] table[x=r, y=small] {\D cut_hgh_orb0.dat};
+\addplot[covPurple, line width=0.9pt, dash pattern=on 3pt off 1.5pt] table[x=r, y=small] {\D cut_hgh_orb1.dat};
+\node[anchor=south east, font=\scriptsize, text=covSlate] at (axis cs:2.6,1.2e-1) {$Z=80$};
+\node[anchor=south east, font=\scriptsize, text=covSlate] at (axis cs:2.6,3e-4) {$Z=3$};
+\covpanel{(e)}
+\end{axis}
+% ---------------------------------------------------------------- (f) equatorial velocity
+\begin{axis}[covline, at={(12.7\covu,-7.0\covu)}, anchor=north west, width=4.0\covu, height=3.3\covu, xmode=log, xmin=1e-5, xmax=3, xtick={1e-5,1e-4,1e-3,1e-2,1e-1,1}, xticklabels={$10^{-5}$,,$10^{-3}$,,$10^{-1}$,1}, xlabel={$r$ (bohr)},
+  ymode=log, ymin=1e-2, ymax=1.6, ytick={1e-2,1e-1,1}, ylabel={$|\mathbf J|/J^0=v/c$}, ylabel shift=-2pt]
+\fill[black!8] (axis cs:1e-5,1e-2) rectangle (axis cs:1.03e-4,1.6);
+\addplot[covSlate, densely dotted, line width=0.6pt] coordinates {(1e-5,0.021892) (3,0.021892)};
+\addplot[covSlate, densely dotted, line width=0.6pt] coordinates {(1e-5,0.583788) (3,0.583788)};
+\addplot[covK, line width=0.9pt] table[x=r, y=v] {\D cov_f7f_li1s.dat};
+\addplot[covPurple, line width=0.9pt] table[x=r, y=v] {\D cov_f7f_hg1s.dat};
+\addplot[covPurple, line width=0.9pt, dash pattern=on 3pt off 1.5pt] table[x=r, y=v] {\D cov_f7f_hg2s.dat};
+\node[anchor=north west, font=\scriptsize, text=covSlate] at (axis cs:2.5e-3,0.52) {$80\alpha$};
+\node[anchor=south west, font=\scriptsize, text=covSlate] at (axis cs:1.6e-1,0.0245) {$3\alpha$};
+\node[anchor=south west, font=\scriptsize, text=black!60, rotate=90] at (axis cs:1.2e-5,1.2e-2) {nucleus};
+\covpanel{(f)}
+\end{axis}
+% ---------------------------------------------------------------- legend of (d)-(f)
+\begin{scope}[shift={(1.2,-12.3)}, font=\scriptsize]
+\draw[covK, line width=0.9pt] (0,0) -- (0.8,0); \node[anchor=west] at (0.9,0) {Li 1s};
+\draw[covK, line width=0.9pt, dash pattern=on 3pt off 1.5pt] (3.0,0) -- (3.8,0); \node[anchor=west] at (3.9,0) {LiH valence};
+\draw[covPurple, line width=0.9pt] (7.2,0) -- (8.0,0); \node[anchor=west] at (8.1,0) {Hg 1s (HgH$^{77+}$)};
+\draw[covPurple, line width=0.9pt, dash pattern=on 3pt off 1.5pt] (11.6,0) -- (12.4,0); \node[anchor=west] at (12.5,0) {Hg 2s (HgH$^{77+}$)};
+\draw[covSlate, densely dotted, line width=0.6pt] (3.0,-0.5) -- (3.8,-0.5); \node[anchor=west] at (3.9,-0.5) {point-nucleus hydrogenic values};
+\end{scope}
+\end{tikzpicture}
