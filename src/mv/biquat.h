@@ -28,7 +28,7 @@
 /** @file biquat.h
  *  @brief Point-level algebra of the biquaternion packing of the Dirac spinor: physical i = central pseudoscalar I.
  *
- * @details Reference: claude_docs/theory_biquaternion.md, claude_docs/biquaternion_plan.md.
+ * @details Reference: see the theory section of the paper.
  * A Dirac column psi = (a, b, d, f) is stored as the complex quaternion B = z0 + z_k e_k with M(B) = [[a, d], [b, f]], e_k -> -i sigma_k, I -> i:
  *   z0 = (a+f)/2, z1 = i(b+d)/2, z2 = (b-d)/2, z3 = i(a-f)/2,
  * multiplied by sqrt(2) in storage (orthonormal coefficients: sum of the eight squared channels = psi^dagger psi, so g(X,Y) = Re psi^dagger phi).

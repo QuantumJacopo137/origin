@@ -46,6 +46,7 @@
  *   DiracSetB    N = 8 : gamma5, i beta gamma5, i beta alpha_k, beta Sigma_k  (the other 8 Hermitian matrices)
  * Output channel c holds the c-th matrix of the set. Sigma_k = -i alpha_i alpha_j (cyclic), gamma5 = alpha_1 Sigma_1, with the Dirac-Pauli
  * matrices; the signs are checked against explicit 4x4 matrices in tests/mv/mv_covariants.cpp for both packings.
+ *   CovariantPackSet N = 8 : packed covariants Pi = s + J^k sigma_k + K^k I sigma_k + p I (convention G), see below.
  * Not covered: transition densities psi_a^dagger M psi_b (complex) and the Kramers partner T psi (use perm_add with T_perm).
  */
 
@@ -54,11 +55,14 @@
 #include "mv/hestenes.h"
 #include "treebuilders/TreeBuilder.h"
 #include "treebuilders/TreeCalculator.h"
+#include "treebuilders/grid.h"
 #include "treebuilders/WaveletAdaptor.h"
 #include "trees/FunctionTree.h"
 #include "utils/Printer.h"
 
 #include <array>
+#include <cmath>
+#include <type_traits>
 
 namespace mrcpp {
 namespace mv {
@@ -175,10 +179,19 @@ private:
     }
 };
 
-/** @brief out[c] = Re psi^dagger M_c psi for the matrices of `Set`, all in one pass. `out` must be empty; precision as in multiply(): wavelet norm of the output. */
-template <class Set> void covariants(double prec, FunctionTree<3, typename Set::Out> &out, FunctionTree<3, Biquaternion> &X, int maxIter = -1, bool absPrec = false) {
+/** @brief out[c] = Re psi^dagger M_c psi for the matrices of `Set`, all in one pass. `out` must be empty; precision as in multiply(): wavelet norm of the output.
+ *
+ * @details With `fromGrid` the grid of X is copied into `out` first, so the adaptor starts from the refinement of the spinor and not from the root nodes
+ * (a guard against under-refinement of the small slots at a tiny nucleus; the precision is relative to the whole output, which its largest channel dominates).
+ */
+template <class Set> void covariants(double prec, FunctionTree<3, typename Set::Out> &out, FunctionTree<3, Biquaternion> &X, int maxIter = -1, bool absPrec = false, bool fromGrid = false) {
     using Tout = typename Set::Out;
     if (out.getMRA() != X.getMRA()) MSG_ABORT("Incompatible MRA");
+    if constexpr (std::is_same<Tout, Biquaternion>::value) {
+        if (fromGrid) copy_grid(out, X);
+    } else if (fromGrid) {
+        MSG_ABORT("fromGrid needs a Biquaternion output");
+    }
     const int maxScale = out.getMRA().getMaxScale();
     TreeBuilder<3, Tout> builder;
     WaveletAdaptor<3, Tout> adaptor(prec, maxScale, absPrec);
@@ -191,6 +204,116 @@ template <class Set> void covariants(double prec, FunctionTree<3, typename Set::
 
 /// out = (rho, j_x, j_y, j_z) in the four channels of a Quaternion tree
 template <class Pk = hestenes::HestenesPacking> inline void current_density(double prec, FunctionTree<3, Quaternion> &out, FunctionTree<3, Biquaternion> &X) { covariants<CurrentSet<Pk>>(prec, out, X); }
+
+// ---------------------------------------------------------------------------------------------------------------------------------
+// Packed covariants Pi (for plotting only): s, -J, K and p in the eight slots of an even multivector, convention "G":
+//   Pi = s + J^k sigma_k + K^k (I sigma_k) + p I,   sigma_k = gamma_k gamma_0,   stored in the Even13 blades 1, g01, g02, g03, g12, g13, g23, I.
+//   slot 0: s   slots 1..3: -J^x, -J^y, -J^z   slot 4: -K^z   slot 5: +K^y   slot 6: -K^x   slot 7: p_H = sigma_beta p_code
+// p_H is the I-coefficient of psi psi~ (Hestenes: psi psi~ = rho e^{I beta}); p_code = Re psi^dagger i beta gamma5 psi (DiracSetB channel 1).
+// ---------------------------------------------------------------------------------------------------------------------------------
+namespace pack_detail {
+/// Quadratic form of the scalar part of psi~ psi in the Even13 channels: a0^2 - (a1^2 + a2^2 + a3^2) + (a4^2 + a5^2 + a6^2) - a7^2
+constexpr QuadForm scalar_form() {
+    QuadForm f;
+    const double sg[8] = {1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, -1.0};
+    for (int a = 0; a < 8; a++) f.t[f.n++] = {a, a, sg[a]};
+    return f;
+}
+/// Quadratic form of the I-coefficient of psi psi~: 2 a0 a7 - 2 (a1 a6 - a2 a5 + a3 a4)
+constexpr QuadForm pseudoscalar_form() {
+    QuadForm f;
+    f.t[f.n++] = {0, 7, 2.0};
+    f.t[f.n++] = {1, 6, -2.0};
+    f.t[f.n++] = {2, 5, 2.0};
+    f.t[f.n++] = {3, 4, -2.0};
+    return f;
+}
+/// +1 if a equals sign * b term by term (both sorted by (a, b), as reduce_form produces them), else 0
+constexpr bool form_equals(const QuadForm &x, const QuadForm &y, double sign) {
+    if (x.n != y.n) return false;
+    for (int k = 0; k < x.n; k++) {
+        if (x.t[k].a != y.t[k].a or x.t[k].b != y.t[k].b or x.t[k].c != sign * y.t[k].c) return false;
+    }
+    return true;
+}
+/// sigma_beta with p_H = sigma_beta p_code, fixed at compile time from the Hestenes packing (the covariants are physical, so it holds for every packing)
+constexpr double find_sigma_beta() {
+    const QuadForm p_code = reduce_form(CovariantMatrices<hestenes::HestenesPacking>::ibg5);
+    if (form_equals(p_code, pseudoscalar_form(), 1.0)) return 1.0;
+    if (form_equals(p_code, pseudoscalar_form(), -1.0)) return -1.0;
+    return 0.0; // neither: the packing tables are inconsistent with psi psi~ (caught by the static_assert below)
+}
+} // namespace pack_detail
+
+/// p_H = sigma_beta p_code (closes the open sign of beta against Hestenes' psi psi~ = rho e^{I beta})
+inline constexpr double sigma_beta = pack_detail::find_sigma_beta();
+static_assert(sigma_beta != 0.0, "p_code is not +-(I-part of psi psi~): the packing tables and the Hestenes convention disagree");
+static_assert(pack_detail::form_equals(reduce_form(hestenes::HestenesPacking::beta_perm), pack_detail::scalar_form(), 1.0), "s_code is not the scalar part of psi~ psi");
+
+template <class Pk = hestenes::HestenesPacking> struct CovariantPackSet {
+    using C = CovariantMatrices<Pk>;
+    using Out = Biquaternion;
+    static constexpr int N = 8;
+    static constexpr std::array<SignedPerm<8>, 8> M = {
+        Pk::beta_perm,                                                    // s
+        negated(Pk::alpha_perm[0]), negated(Pk::alpha_perm[1]), negated(Pk::alpha_perm[2]), // -J
+        negated(C::S3),                                                   // -K^z
+        C::S2,                                                            // +K^y
+        negated(C::S1),                                                   // -K^x
+        sigma_beta > 0.0 ? C::ibg5 : negated(C::ibg5)};                   // p_H
+};
+
+/// Pi at one point from the eight channels of a spinor (the same quadratic forms the tree pass uses)
+template <class Pk = hestenes::HestenesPacking> constexpr Biquaternion covariant_pack_point(const Biquaternion &x) {
+    constexpr std::array<QuadForm, 8> forms = make_forms<CovariantPackSet<Pk>>();
+    Biquaternion r;
+    for (int c = 0; c < 8; c++) r[c] = eval_form(forms[c], x);
+    return r;
+}
+
+/** @brief Pi = packed covariants of one spinor tree (any packing Pk), for plotting. `out` must be empty.
+ *
+ * @details One pass of eight quadratic forms. The grid of X is copied first (a cheap guard against under-refinement at a tiny nucleus,
+ * because the adaptor starts from the end nodes of `out`); `prec` is relative to the whole Pi, which s dominates, so callers build Pi at 0.1 prec.
+ * X must be the gauge-fixed Kramers representative (fix_kramers_gauge), since mixing it with its partner changes every slot.
+ */
+template <class Pk = hestenes::HestenesPacking> void covariant_pack(double prec, FunctionTree<3, Biquaternion> &out, FunctionTree<3, Biquaternion> &X, bool absPrec = false) {
+    covariants<CovariantPackSet<Pk>>(prec, out, X, -1, absPrec, true);
+}
+
+/// Values at one point recovered from Pi (the ONLY place that knows the slot signs); fierz is the absolute residual | |K|^2 - K0^2 - rho^2 |
+struct CovariantPoint {
+    double s, p, Jx, Jy, Jz, Kx, Ky, Kz, rho, beta, J0, K0, small, fierz;
+    bool masked;
+};
+
+/** @brief Unpack one point of Pi. Where J0 < maskThreshold (absolute) beta, small, K0 and fierz are NaN and `masked` is true (beta = atan2(0, 0) means nothing). */
+inline CovariantPoint unpack_covariant_pack(const Biquaternion &P, double maskThreshold) {
+    CovariantPoint r;
+    r.s = P[0];
+    r.Jx = -P[1];
+    r.Jy = -P[2];
+    r.Jz = -P[3];
+    r.Kz = -P[4];
+    r.Ky = P[5];
+    r.Kx = -P[6];
+    r.p = P[7];
+    r.rho = std::sqrt(r.s * r.s + r.p * r.p);
+    const double j2 = r.Jx * r.Jx + r.Jy * r.Jy + r.Jz * r.Jz;
+    r.J0 = std::sqrt(r.rho * r.rho + j2);
+    r.masked = not(r.J0 >= maskThreshold) or r.J0 <= 0.0;
+    const double nan = std::nan("");
+    if (r.masked) {
+        r.beta = r.K0 = r.small = r.fierz = nan;
+        return r;
+    }
+    const double jk = r.Jx * r.Kx + r.Jy * r.Ky + r.Jz * r.Kz;
+    r.beta = std::atan2(r.p, r.s);
+    r.K0 = jk / r.J0;
+    r.small = (r.J0 - r.s) / (2.0 * r.J0);
+    r.fierz = std::fabs(r.Kx * r.Kx + r.Ky * r.Ky + r.Kz * r.Kz - r.K0 * r.K0 - r.rho * r.rho);
+    return r;
+}
 
 } // namespace mv
 } // namespace mrcpp

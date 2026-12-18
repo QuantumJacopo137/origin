@@ -26,8 +26,10 @@
 #include "catch2/catch_all.hpp"
 
 #include "factory_functions.h"
+#include "hestenes_fixtures.h"
 
 #include "functions/AnalyticFunction.h"
+#include "mv/Covariants.h"
 #include "mv/Multivector.h"
 #include "operators/ABGVOperator.h"
 #include "operators/HelmholtzOperator.h"
@@ -38,6 +40,10 @@
 #include "treebuilders/project.h"
 #include "trees/FunctionTree.h"
 #include "trees/FunctionTreeVector.h"
+#include "trees/TreeIterator.h"
+
+#include <cstdio>
+#include <unistd.h>
 
 using namespace mrcpp;
 using BQ = mv::Biquaternion;
@@ -223,6 +229,50 @@ TEST_CASE("Real-tree product, real-coefficient shortcuts and non-zeroed allocati
         scaled.rescale(q);
         scaled.rescale(q);
         for (int i = 0; i < QT::N; i++) REQUIRE(scaled.evalf(p)[i] == Catch::Approx(-a.evalf(p)[i]).margin(1.0e-6));
+    }
+}
+
+TEST_CASE("saveTree and loadTree of a Biquaternion tree are an exact round trip", "[mv_tree], [mv_tree_saveload]") {
+    std::unique_ptr<MultiResolutionAnalysis<3>> mra(hs_fix::make_mra());
+    hs_fix::RandSpinor rs(23);
+    FunctionTree<3, BQ> a(*mra);
+    {
+        AnalyticFunction<3, BQ> f(rs);
+        project<3, BQ>(hs_fix::prec, a, f);
+    }
+    const std::string file = "mv_tree_saveload_" + std::to_string(static_cast<long>(::getpid())) + ".tree";
+    a.saveTree(file);
+    FunctionTree<3, BQ> b(*mra);
+    b.loadTree(file);
+    std::remove(file.c_str());
+    b.mwTransform(BottomUp); // idempotent for a compressed tree
+    b.calcSquareNorm();
+
+    SECTION("same nodes and identical coefficients") {
+        REQUIRE(b.getNNodes() == a.getNNodes());
+        REQUIRE(b.getSquareNorm() == Catch::Approx(a.getSquareNorm()).epsilon(1.0e-14));
+        TreeIterator<3, BQ> it(a);
+        it.setReturnGenNodes(false);
+        int compared = 0;
+        while (it.next()) {
+            MWNode<3, BQ> &na = it.getNode();
+            if (not na.hasCoefs()) continue;
+            MWNode<3, BQ> *nb = b.findNode(na.getNodeIndex());
+            REQUIRE(nb != nullptr);
+            REQUIRE(nb->hasCoefs());
+            REQUIRE(nb->getNCoefs() == na.getNCoefs());
+            for (int j = 0; j < na.getNCoefs(); j++) REQUIRE(nb->getCoefs()[j] == na.getCoefs()[j]); // exact
+            compared++;
+        }
+        REQUIRE(compared > 0);
+    }
+    SECTION("identical covariants") {
+        FunctionTree<3, BQ> ca(*mra), cb(*mra), d(*mra);
+        mv::covariants<mv::DiracSetA<>>(hs_fix::prec, ca, a);
+        mv::covariants<mv::DiracSetA<>>(hs_fix::prec, cb, b);
+        REQUIRE(cb.getNNodes() == ca.getNNodes());
+        add(hs_fix::prec * 0.01, d, BQ(1.0), ca, BQ(-1.0), cb);
+        REQUIRE(std::sqrt(d.getSquareNorm()) <= 1.0e-12 * std::sqrt(ca.getSquareNorm()));
     }
 }
 

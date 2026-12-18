@@ -32,6 +32,8 @@
 #include "trees/MultiResolutionAnalysis.h"
 #include "mv_test_utils.h"
 
+#include <array>
+#include <complex>
 #include <random>
 
 namespace hs_fix {
@@ -62,6 +64,23 @@ struct RandSpinor {
 };
 
 inline const double prec = 1.0e-4;
+
+/// Ratio f/g of the point-nucleus Dirac 1s (lower = i f sigma.r_hat chi, upper = g chi, Dirac-Pauli representation): kappa = sqrt((1 - gamma)/(1 + gamma)), gamma = sqrt(1 - (Z/c)^2).
+/// Non-relativistic check: lower = (sigma.p / 2c) upper = i (Z g / 2c) sigma.r_hat chi, so kappa -> Z/(2c) > 0.
+inline double dirac_1s_kappa(double Z) {
+    const double gam = std::sqrt(1.0 - (Z / c_light) * (Z / c_light));
+    return std::sqrt((1.0 - gam) / (1.0 + gam));
+}
+
+/// Dirac column of the 1s state with m_j = +1/2 and the radial shape exp(-Z r) in both components (the Yvon-Takabayasi angle only depends on the ratio f/g)
+inline std::array<std::complex<double>, 4> dirac_1s_column(double Z, const Coord<3> &r) {
+    using Cx = std::complex<double>;
+    const double rr = std::sqrt(r[0] * r[0] + r[1] * r[1] + r[2] * r[2]);
+    const double g = std::exp(-Z * rr), f = dirac_1s_kappa(Z) * g;
+    const Cx up = (rr > 1.0e-14) ? Cx(r[2] / rr, 0.0) : Cx(0.0, 0.0);          // (sigma.r_hat chi)_up   = cos(theta)
+    const Cx dn = (rr > 1.0e-14) ? Cx(r[0] / rr, r[1] / rr) : Cx(0.0, 0.0);    // (sigma.r_hat chi)_down = sin(theta) e^{i phi}
+    return {Cx(g, 0.0), Cx(0.0, 0.0), Cx(0.0, 1.0) * f * up, Cx(0.0, 1.0) * f * dn};
+}
 
 inline MultiResolutionAnalysis<3> *make_mra() {
     BoundingBox<3> box(-4, {-1, -1, -1}, {2, 2, 2});

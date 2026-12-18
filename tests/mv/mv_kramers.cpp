@@ -26,8 +26,14 @@
 #include "catch2/catch_all.hpp"
 
 #include "factory_functions.h"
+#include "hestenes_fixtures.h"
+#include "mv/Covariants.h"
+#include "mv/KramersGauge.h"
+#include "mv/biquat.h"
 #include "mv_test_utils.h"
+#include "operators/ABGVOperator.h"
 #include "operators/PoissonOperator.h"
+#include "packing_ref4c.h"
 
 #include <chrono>
 
@@ -232,6 +238,101 @@ static void run(double prec) {
 TEST_CASE("Kramers pair exchange as one quaternion product agrees with the 4-complex two-path exchange", "[mv_kramers]") {
     SECTION("prec 1e-4") { run(1.0e-4); }
     SECTION("prec 1e-5") { run(1.0e-5); }
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------------
+// Kramers gauge: keep the member of the pair with J_z = +1/2 (src/mv/KramersGauge.h)
+// ---------------------------------------------------------------------------------------------------------------------------------
+using HPk = mv::hestenes::HestenesPacking;
+using BPk = mv::biquat::BiquatPacking;
+using Cx = std::complex<double>;
+using BTree = mv::BTree;
+
+/// U z + (T U) w with the complex scalars acting through the physical i of the packing
+template <class Pk> static BQ comb(const BQ &U, Cx z, const BQ &TU, Cx w) {
+    if constexpr (std::is_same<Pk, HPk>::value) return mv::hestenes::complex_combination(U, z, TU, w);
+    else return mv::biquat::complex_combination(U, z, TU, w);
+}
+
+/// all 16 real covariants (DiracSetA then DiracSetB) of one spinor
+template <class Pk> static std::array<double, 16> covariants16(const BQ &X) {
+    constexpr auto fa = mv::make_forms<mv::DiracSetA<Pk>>();
+    constexpr auto fb = mv::make_forms<mv::DiracSetB<Pk>>();
+    std::array<double, 16> r{};
+    for (int c = 0; c < 8; c++) {
+        r[c] = mv::eval_form(fa[c], X);
+        r[8 + c] = mv::eval_form(fb[c], X);
+    }
+    return r;
+}
+
+template <class Pk> static void check_gauge_algebra() {
+    std::mt19937 rng(515);
+    for (int n = 0; n < 20; n++) {
+        const ref4c::Col v = ref4c::random_column(rng);
+        const BQ X = Pk::pack(v);
+        const BQ TX = mv::hestenes::apply_perm(Pk::T_perm, X);
+        const auto c0 = covariants16<Pk>(X);
+        // (1) a right phase rotation e^{i gamma} leaves every covariant (J, K, s, p, hence beta) unchanged
+        for (double gam : {0.3, 1.7, -2.4}) {
+            const BQ Y = comb<Pk>(X, Cx(std::cos(gam), std::sin(gam)), TX, Cx(0.0, 0.0));
+            const auto c1 = covariants16<Pk>(Y);
+            for (int c = 0; c < 16; c++) REQUIRE(c1[c] == Catch::Approx(c0[c]).margin(1.0e-10));
+        }
+        // (2) the partner T X: J^0, s are even; J (A[1..3]), K (A[5..7]) and p (B[1] = c[9]) are odd, so the pair sums of J, K and p vanish
+        const auto c2 = covariants16<Pk>(TX);
+        REQUIRE(c2[0] == Catch::Approx(c0[0]).margin(1.0e-10));
+        REQUIRE(c2[4] == Catch::Approx(c0[4]).margin(1.0e-10));
+        for (int c : {1, 2, 3, 5, 6, 7, 9}) REQUIRE(c2[c] + c0[c] == Catch::Approx(0.0).margin(1.0e-10));
+    }
+}
+
+TEST_CASE("Kramers gauge: phase invariance and time-reversal parity of the covariants (algebra)", "[mv_kramers_gauge], [kramers_gauge_algebra]") {
+    SECTION("Hestenes packing") { check_gauge_algebra<HPk>(); }
+    SECTION("Biquaternion packing") { check_gauge_algebra<BPk>(); }
+}
+
+template <class Pk> static void check_gauge_trees() {
+    // Omega = +1/2 state with smooth shapes: (g, 0, i k z g, i k (x + i y) g), g = exp(-r^2); lower = i k g sigma.r chi_up
+    const double kap = 0.3, p = 1.0e-4;
+    std::unique_ptr<MultiResolutionAnalysis<3>> mra(hs_fix::make_mra());
+    auto column = [kap](const Coord<3> &r) {
+        const double g = std::exp(-(r[0] * r[0] + r[1] * r[1] + r[2] * r[2]));
+        return ref4c::Col{Cx(g, 0.0), Cx(0.0, 0.0), Cx(0.0, kap * g * r[2]), Cx(-kap * g * r[1], kap * g * r[0])};
+    };
+    const Cx z(0.6 * std::cos(0.4), 0.6 * std::sin(0.4)), w(0.8 * std::cos(-1.1), 0.8 * std::sin(-1.1)); // |z|^2 + |w|^2 = 1
+    BTree plus(*mra), mixed(*mra);
+    {
+        AnalyticFunction<3, BQ> fp([&](const Coord<3> &r) { return Pk::pack(column(r)); });
+        project<3, BQ>(p, plus, fp);
+        AnalyticFunction<3, BQ> fm([&](const Coord<3> &r) {
+            const BQ X = Pk::pack(column(r));
+            return comb<Pk>(X, z, mv::hestenes::apply_perm(Pk::T_perm, X), w);
+        });
+        project<3, BQ>(p, mixed, fm);
+    }
+    const double nrm = mixed.getSquareNorm();
+    mixed.rescale(BQ(1.0 / std::sqrt(nrm)));
+    plus.rescale(BQ(1.0 / std::sqrt(plus.getSquareNorm())));
+    ABGVOperator<3> D(*mra, 0.0, 0.0);
+    std::vector<mv::GaugeInfo> info;
+    std::vector<std::unique_ptr<BTree>> fixed = mv::fix_kramers_gauge<Pk>(p, D, {&mixed}, &info);
+    // <J_z> before = (|z|^2 - |w|^2) / 2, after = +1/2
+    REQUIRE(info[0].jz_before == Catch::Approx(0.5 * (0.36 - 0.64)).margin(50 * p));
+    REQUIRE(info[0].jz_after == Catch::Approx(0.5).margin(50 * p));
+    // the fixed representative is the Omega = +1/2 state up to a phase: |<plus|fixed>| = 1, <T plus|fixed> = 0
+    const mv::ZW ov = mv::hdot<Pk>(plus, *fixed[0]);
+    REQUIRE(std::abs(ov.z) == Catch::Approx(1.0).margin(50 * p));
+    REQUIRE(std::abs(ov.w) == Catch::Approx(0.0).margin(50 * p));
+    // and J_z of the result is +1/2 again when measured on the result itself
+    BTree JzU(*mra);
+    mv::apply_Jz<Pk>(p, JzU, D, *fixed[0]);
+    REQUIRE(mv::hdot<Pk>(*fixed[0], JzU).z.real() == Catch::Approx(0.5).margin(50 * p));
+}
+
+TEST_CASE("Kramers gauge: the representative with J_z = +1/2 is found on trees", "[mv_kramers_gauge], [kramers_gauge_tree]") {
+    SECTION("Hestenes packing") { check_gauge_trees<HPk>(); }
+    SECTION("Biquaternion packing") { check_gauge_trees<BPk>(); }
 }
 
 } // namespace mv_kramers

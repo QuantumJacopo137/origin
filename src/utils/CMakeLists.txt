@@ -19,6 +19,7 @@ get_filename_component(_dirname ${CMAKE_CURRENT_LIST_DIR} NAME)
 list(APPEND ${_dirname}_h
   ${CMAKE_CURRENT_SOURCE_DIR}/details.h
   ${CMAKE_CURRENT_SOURCE_DIR}/math_utils.h
+  ${CMAKE_CURRENT_SOURCE_DIR}/scalar_ops.h
   ${CMAKE_CURRENT_SOURCE_DIR}/mpi_utils.h
   ${CMAKE_CURRENT_SOURCE_DIR}/omp_utils.h
   ${CMAKE_CURRENT_SOURCE_DIR}/periodic_utils.h

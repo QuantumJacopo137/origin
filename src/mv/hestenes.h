@@ -28,7 +28,7 @@
 /** @file hestenes.h
  *  @brief Point-level algebra of the Dirac-Hestenes (1bq) spinor: generators, packing, overlap, Kramers pair density, module product.
  *
- * @details Reference: claude_docs/theory_hestenes.md (code convention X = X_H^* = g0 X_H g0).
+ * @details Reference: see the theory section of the paper (code convention X = X_H^* = g0 X_H g0).
  * Everything that depends on how the four complex components are stored in the 8 channels is collected in this file:
  *   - the generators i, beta, alpha_k, T as signed permutations (`i_perm`, `beta_perm`, `alpha_perm`, `T_perm`),
  *   - the packing (`pack`, `unpack`) and the split of a spinor into the two quaternions (P, Q) (`split`, `join`),

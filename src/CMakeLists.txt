@@ -43,6 +43,7 @@ target_link_libraries(mrcpp
 
 add_subdirectory(core)
 add_subdirectory(functions)
+add_subdirectory(mv)
 add_subdirectory(operators)
 add_subdirectory(treebuilders)
 add_subdirectory(trees)
